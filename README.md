@@ -35,6 +35,8 @@ uv run --with build123d python cad/storycube.py    # export the enclosure to cad
 python cad/slice.py                                # slice it for the Elegoo Centauri Carbon 2
 ```
 
+The enclosure was printed on an Elegoo Centauri Carbon 2, but any printer with at least 135 × 135 mm of build plate that handles PETG and TPU works. Load the STL files into your own slicer, see [Enclosure](docs/enclosure.md#print).
+
 ## Status
 
 | Part | Status |

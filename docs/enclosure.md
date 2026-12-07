@@ -15,6 +15,17 @@ The script writes to `cad/out/`: one STEP and one STL file per part (STL in prin
 
 ## Print
 
+The enclosure was printed on an Elegoo Centauri Carbon 2. Any other printer works too if it has:
+
+- a build plate of at least 135 × 135 mm (the body is 130 × 130 × 125 mm, the bumpers 134.4 × 134.4 mm)
+- PETG and TPU 95A support. TPU prints best with a direct drive extruder.
+
+The STL files in `cad/out/` are already in print orientation and need no supports. Load them into your own slicer and use the settings listed under the table below. Only `slice.py` is specific to the Elegoo printer.
+
+Hole sizes vary a little between printers. Print `1_test_petg` (or the `test_*.stl` parts) first and check the heat-set inserts, the buttons and the USB-C pocket. If they are too tight or too loose, adjust `INSERT_M3_D`, `INSERT_M25_D` or the other hole sizes at the top of `cad/storycube.py` and export again.
+
+### With ElegooSlicer
+
 ```
 uv run --with build123d python cad/storycube.py
 python cad/slice.py

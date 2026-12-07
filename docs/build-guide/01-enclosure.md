@@ -18,6 +18,7 @@ Body, lid, speaker chamber, RFID clamp and both bumpers are printed. All 18 heat
 ### Print
 
 1. Generate the files: `uv run --with build123d python cad/storycube.py`, then `python cad/slice.py`. Details in [enclosure.md](../enclosure.md).
+   With a printer other than the Elegoo Centauri Carbon 2, skip `slice.py` and load the STL files from `cad/out/` into your own slicer with the settings from [enclosure.md](../enclosure.md). The printer needs at least 135 × 135 mm of build plate and must handle TPU 95A.
 2. Open `cad/out/print/3_body_petg.3mf` in ElegooSlicer, check the filament profile matches your spool, and print. 7.8 h.
 3. Print `4_lid_cup_clamp_petg.3mf` (lid and RFID clamp; skip or discard the old chamber on this plate) and `4b_speaker_cup_v2_petg.3mf` (the chamber with tabs).
 4. Print `2_test_tpu.3mf` and press the TPU corner onto the body corner with the lid in place. If it holds, print `5_bumper_top_tpu.3mf` and `6_bumper_bottom_tpu.3mf`.
