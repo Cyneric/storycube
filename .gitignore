@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+cad/out/
+*.log
+__pycache__/

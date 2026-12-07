@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: crimping JST-XH and Dupont contacts</title>
+<style>
+:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--card:#1c1f24;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--chart-1:#4c8dff;--chart-2:#30a46c;--chart-3:#f5a524;--chart-4:#e5484d;--chart-5:#a78bfa;--chart-6:#22c3c3;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:900px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}h2{font-size:1rem;margin-top:1.8em;margin-bottom:.3em}
+svg{width:100%;height:auto;display:block}
+text{font-family:var(--font-sans);fill:var(--foreground)}
+.s{font-size:11px}.m{font-size:13px}.l{font-size:15px}.b{font-weight:700}.mut{fill:var(--muted-foreground)}
+p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<h1>Crimping JST-XH and Dupont contacts (SN-28B, 26 AWG silicone wire)</h1>
+<p>Side views, not to scale. JST-XH and Dupont female contacts have the same four parts; only the size differs.</p>
+
+<h2>a) Anatomy of a female contact</h2>
+<svg id="ca" viewBox="0 0 860 230"></svg>
+<p>The front wire barrel grips the bare strands (about 2.5 mm). The rear insulation barrel grips the insulation. The locking tab holds the contact in the housing.</p>
+
+<h2>b) Correct and wrong</h2>
+<svg id="cb" viewBox="0 0 860 410"></svg>
+<p>Strip about 2.5 mm. Bare strands sit under the front barrel only, insulation under the rear barrel. Never tin the wire end before crimping.</p>
+
+<h2>c) Step by step</h2>
+<svg id="cc" viewBox="0 0 860 380"></svg>
+
+<h2>d) Pin 1 rule for XH cables</h2>
+<svg id="cd" viewBox="0 0 860 216"></svg>
+<p>Plug the empty housing onto the header on the board, mark pin 1 on both, and only then fill it. Filled in your hand first, the cable easily ends up mirrored.</p>
+
+<script>
+const MET='#c9ced6',METE='#7d848e',CU='#d4874a',CUE='#9a5a2a',INS='#d9534f',INSE='#8f2f2c',OK='#30a46c',BAD='#e5484d',WARN='#f5a524',CREAM='#e8e2d0',CREAME='#b9b2a0';
+const R=(x,y,w,h,st,rx=0)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${rx}' style='${st}'/>`;
+const T=(x,y,t,cls='m',a='start',fill='')=>`<text class='${cls}' x='${x}' y='${y}' text-anchor='${a}'${fill?` style='fill:${fill}'`:''}>${t}</text>`;
+const Ln=(x1,y1,x2,y2,st)=>`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' style='${st}'/>`;
+function lead(x1,y1,x2,y2,txt,a='start',cls='m',col=''){const dx=a=='end'?-4:a=='start'?4:0,dy=a=='middle'?16:4;return Ln(x1,y1,x2,y2,'stroke:var(--muted-foreground);stroke-width:1')+`<circle cx='${x1}' cy='${y1}' r='2' style='fill:var(--muted-foreground)'/>`+T(x2+dx,y2+dy,txt,cls,a,col)}
+const arrow=(x1,y1,x2,y2,col)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return Ln(x1,y1,x2,y2,`stroke:${col};stroke-width:2`)+`<path d='M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)} Z' style='fill:${col}'/>`};
+const card=(x,y,w,h)=>R(x,y,w,h,'fill:var(--card);stroke:var(--border)',6);
+const num=(x,y,n)=>`<circle cx='${x}' cy='${y}' r='11' style='fill:var(--chart-1)'/>`+T(x,y+4.5,n,'m b','middle','#fff');
+
+// crimped contact, side view, wire from the right. Units: contact is 222 long, centre line y=0.
+// w: {cs: copper start, ce: copper end / insulation start, tinned, short}
+function crimped(ox,oy,s,w){const X=v=>ox+v*s,Y=v=>oy+v*s;let o='';
+ // box + tab
+ o+=R(X(0),Y(-16),100*s,32*s,`fill:${MET};stroke:${METE}`,2*s)+R(X(0),Y(-10),5*s,20*s,'fill:#2a2d33');
+ o+=`<path d='M${X(50)} ${Y(-16)} L${X(80)} ${Y(-16)} L${X(80)} ${Y(-24)} Z' style='fill:${MET};stroke:${METE}'/>`;
+ o+=R(X(100),Y(4),122*s,6*s,`fill:${MET};stroke:${METE}`);
+ // wire
+ if(w){const ce=w.ce,cs=w.cs;
+  o+=R(X(ce),Y(-9),(310-ce)*s,18*s,`fill:${INS};stroke:${INSE}`,2*s);
+  if(w.tinned)o+=`<path d='M${X(cs)} ${Y(-5)} Q${X(cs-4)} ${Y(0)} ${X(cs)} ${Y(5)} L${X(ce)} ${Y(5)} L${X(ce)} ${Y(-5)} Z' style='fill:#b8bec7;stroke:#7d848e'/>`;
+  else{o+=R(X(cs),Y(-5),(ce-cs)*s,10*s,`fill:${CU};stroke:${CUE}`);for(const d of[-2.5,0,2.5])o+=Ln(X(cs),Y(d),X(ce),Y(d),`stroke:${CUE};stroke-width:.8`)}
+ }
+ // barrels drawn see-through so the wire underneath stays visible
+ o+=R(X(115),Y(-9),45*s,19*s,`fill:${MET};fill-opacity:.45;stroke:${METE};stroke-width:1.5`,2);
+ o+=R(X(172),Y(-13),50*s,23*s,`fill:${MET};fill-opacity:.45;stroke:${METE};stroke-width:1.5`,2);
+ return o}
+
+// a) anatomy, open contact before crimping
+(function(){const s=2.2,ox=170,oy=128,X=v=>ox+v*s,Y=v=>oy+v*s;let o='';
+ o+=R(X(0),Y(-16),100*s,32*s,`fill:${MET};stroke:${METE};stroke-width:1.5`,4)+R(X(0),Y(-10),6*s,20*s,'fill:#2a2d33');
+ o+=`<path d='M${X(48)} ${Y(-16)} L${X(82)} ${Y(-16)} L${X(82)} ${Y(-27)} Z' style='fill:${MET};stroke:${METE};stroke-width:1.5'/>`;
+ o+=R(X(100),Y(8),122*s,7*s,`fill:${MET};stroke:${METE};stroke-width:1.5`);
+ o+=R(X(117),Y(-14),42*s,22*s,`fill:${MET};stroke:${METE};stroke-width:1.5`,3);
+ o+=R(X(174),Y(-24),46*s,32*s,`fill:${MET};stroke:${METE};stroke-width:1.5`,3);
+ o+=lead(X(66),Y(-22),X(30),36,'locking tab','end','m b');
+ o+=lead(X(138),Y(-12),X(138)-30,36,'front wire barrel','end','m b')+T(X(138)-34,56,'grips the bare strands','s mut','end');
+ o+=lead(X(197),Y(-20),X(197)+40,36,'rear insulation barrel','start','m b')+T(X(197)+44,56,'grips the insulation','s mut','start');
+ o+=lead(X(50),Y(14),X(50),182,'front box (receptacle)','middle','m b');
+ o+=T(X(50),214,'the header pin goes in here','s mut','middle');
+ o+=arrow(X(-36),oy,X(-4),oy,'var(--chart-1)')+T(X(-38),oy+4,'pin','s','end','var(--chart-1)');
+ o+=arrow(X(264),oy,X(228),oy,INS)+T(X(266),oy+4,'wire','s','start',INS);
+ // dimension under the front barrel
+ const dy=Y(26);o+=Ln(X(117),dy-6,X(117),dy+6,'stroke:var(--warning)')+Ln(X(159),dy-6,X(159),dy+6,'stroke:var(--warning)')+Ln(X(117),dy,X(159),dy,'stroke:var(--warning);stroke-width:1.5');
+ o+=T((X(117)+X(159))/2,dy+20,'about 2.5 mm','m b','middle','var(--warning)');
+ document.getElementById('ca').innerHTML=o})();
+
+// b) correct and wrong
+(function(){let o='';const cells=[
+ {t:'Correct',c:OK,w:{cs:108,ce:166},l:['strands under the front barrel, not in the box','insulation under the rear barrel'],mark:null},
+ {t:'Wrong: stripped too long',c:BAD,w:{cs:108,ce:232},l:['rear barrel squeezes bare copper','the wire breaks behind the contact'],mark:[172,222]},
+ {t:'Wrong: strands poke into the box',c:BAD,w:{cs:62,ce:166},l:['the header pin cannot go in all the way','or the contact sits loose'],mark:[50,108]},
+ {t:'Wrong: tinned wire end',c:BAD,w:{cs:108,ce:166,tinned:1},l:['solder does not deform, the crimp works loose','always crimp bare, twisted strands'],mark:[110,166]}];
+ cells.forEach((k,i)=>{const x=10+(i%2)*425,y=10+Math.floor(i/2)*200;o+=card(x,y,415,188);
+  o+=T(x+16,y+28,k.t,'l b','start',k.c);
+  const s=1.22,ox=x+22,oy=y+90;o+=crimped(ox,oy,s,k.w);
+  if(k.mark)o+=`<ellipse cx='${ox+(k.mark[0]+k.mark[1])/2*s}' cy='${oy}' rx='${(k.mark[1]-k.mark[0])/2*s+10}' ry='${24*s}' style='fill:none;stroke:${BAD};stroke-width:2;stroke-dasharray:5 3'/>`;
+  if(i==0){const dy=oy+24*s;o+=Ln(ox+108*s,dy,ox+166*s,dy,'stroke:var(--warning);stroke-width:1.5')+Ln(ox+108*s,dy-5,ox+108*s,dy+5,'stroke:var(--warning)')+Ln(ox+166*s,dy-5,ox+166*s,dy+5,'stroke:var(--warning)')+T(ox+137*s,dy+15,'about 2.5 mm bare','s','middle','var(--warning)')}
+  k.l.forEach((l,j)=>o+=T(x+16,y+152+j*18,l,'m'));
+ });
+ document.getElementById('cb').innerHTML=o})();
+
+// c) steps
+(function(){let o='';
+ const jaw=(x,y,closed)=>{let r='';const g=closed?2:10;r+=R(x,y-18-g,150,18,'fill:#4a4f57;stroke:#6b7280',3)+R(x,y+g,150,18,'fill:#4a4f57;stroke:#6b7280',3);return r};
+ const steps=[
+  ['Pick the die','smallest die the contact fits in',(x,y)=>{let r=R(x,y-8,220,34,'fill:#4a4f57;stroke:#6b7280',3);const w=[34,28,22,16];let cx=x+20;w.forEach((d,i)=>{r+=R(cx,y-8,d,d/2+4,'fill:var(--card);stroke:#6b7280');if(i==2)r+=R(cx+3,y-6,d-6,8,`fill:${MET};stroke:${METE}`);cx+=d+28});r+=arrow(x+160,y+44,x+138,y+16,OK)+T(x+164,y+48,'fits','s','start',OK)+T(x+200,y-14,'too tight','s','middle',BAD);return r}],
+  ['Hold the contact','close the tool 1 or 2 clicks',(x,y)=>{let r=jaw(x+30,y+8,true)+crimped(x+48,y+8,.5,null);r+=T(x+200,y+4,'click','s','start','var(--warning)')+T(x+200,y+20,'click','s','start','var(--warning)');return r}],
+  ['Insert the wire','from the back, strands under the front barrel',(x,y)=>{let r=jaw(x+10,y+8,true)+crimped(x+30,y+8,.45,{cs:108,ce:166});r+=arrow(x+232,y+8,x+190,y+8,INS);return r}],
+  ['Squeeze fully','until the ratchet releases by itself',(x,y)=>{let r=`<path d='M${x+30} ${y-14} L${x+210} ${y-2} M${x+30} ${y+30} L${x+210} ${y+18}' style='stroke:#6b7280;stroke-width:12;stroke-linecap:round'/>`;r+=`<circle cx='${x+30}' cy='${y+8}' r='16' style='fill:#4a4f57;stroke:#6b7280'/>`;r+=arrow(x+170,y-34,x+170,y-14,OK)+arrow(x+170,y+52,x+170,y+32,OK);return r}],
+  ['Pull test','pull gently, nothing may slip',(x,y)=>{let r=crimped(x+30,y+8,.5,{cs:108,ce:166});r+=arrow(x+40,y+8,x+4,y+8,OK)+arrow(x+180,y+8,x+226,y+8,OK);return r}],
+  ['Into the housing','locking tab faces the window, push until it clicks',(x,y)=>{let r=R(x+10,y-16,90,48,`fill:${CREAM};stroke:${CREAME}`,3)+R(x+40,y-16,30,8,'fill:#2a2d33');r+=T(x+55,y-22,'window','s','middle');r+=crimped(x+118,y+8,.4,{cs:108,ce:166});r+=arrow(x+200,y+40,x+120,y+40,OK);r+=lead(x+148,y-3,x+180,y-24,'tab up','start','s');return r}]];
+ steps.forEach((st,i)=>{const x=10+(i%3)*283,y=10+Math.floor(i/3)*184;o+=card(x,y,273,174);o+=num(x+22,y+24,i+1);o+=T(x+40,y+29,st[0],'l b');o+=T(x+16,y+154,st[1],'s mut');o+=st[2](x+14,y+88)});
+ document.getElementById('cc').innerHTML=o})();
+
+// d) pin 1 rule
+(function(){let o='';
+ const pcb=(x,y,w)=>R(x,y,w,64,'fill:#24496d;stroke:#4c8dff',3);
+ const header=(x,y)=>{let r=R(x,y,96,30,'fill:#f3f1ea;stroke:#b9b2a0',2);for(let i=0;i<3;i++)r+=R(x+18+i*30-4,y+11,8,8,'fill:#c9a227');return r};
+ const housing=(x,y,wires,mark)=>{let r=R(x-4,y-4,104,38,`fill:${CREAM};fill-opacity:.85;stroke:${CREAME}`,3);for(let i=0;i<3;i++)r+=R(x+18+i*30-6,y+9,12,12,'fill:#4a4f57');if(mark)r+=R(x-4,y-4,10,38,`fill:${WARN}`,2);if(wires)wires.forEach((c,i)=>r+=`<path d='M${x+18+i*30} ${y+34} L${x+18+i*30} ${y+70}' style='stroke:${c};stroke-width:4'/>`);return r};
+ const star=(x,y)=>T(x,y,'&#9733;','l b','middle',WARN);
+ const cards=[
+  ['Plug the empty housing','onto the header on the board',(x,y)=>pcb(x,y,170)+header(x+36,y+16)+housing(x+36,y+16,null,false)+T(x+54,y-6,'pin 1','s','middle')],
+  ['Mark pin 1','on the board and on the housing',(x,y)=>pcb(x,y,170)+header(x+36,y+16)+housing(x+36,y+16,null,true)+star(x+20,y+38)],
+  ['Unplug, then fill','pin 1 wire into the marked slot',(x,y)=>housing(x+36,y+4,['#e5484d','#9aa0a6','#4c8dff'],true)+T(x+18,y+64,'pin 1','s','end','#e5484d')],
+  ['Wrong: filled first','order ends up mirrored',(x,y)=>pcb(x,y,170)+header(x+36,y+16)+housing(x+36,y+16,['#4c8dff','#9aa0a6','#e5484d'],false)+star(x+20,y+38)]];
+ cards.forEach((c,i)=>{const x=10+i*213,y=10;o+=card(x,y,203,196);o+=num(x+22,y+24,i<3?i+1:'!');o+=T(x+40,y+29,c[0],'m b','start',i==3?BAD:'');o+=T(x+16,y+184,c[1],'s mut');o+=c[2](x+10,y+62)});
+ document.getElementById('cd').innerHTML=o})();
+</script>
+</body>
+</html>

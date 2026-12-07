@@ -1,0 +1,104 @@
+# Enclosure
+
+Parametric model in `cad/storycube.py` (build123d). All part dimensions were measured on the delivered parts.
+
+![Enclosure with bumpers](img/enclosure-preview.png)
+
+## Generate the model
+
+```
+uv run --with build123d python cad/storycube.py
+uv run --with build123d --with matplotlib python cad/storycube.py --preview
+```
+
+The script writes to `cad/out/`: one STEP and one STL file per part (STL in print orientation), small test parts, `assembly.step` with every part in place, and with `--preview` a preview image.
+
+## Print
+
+```
+uv run --with build123d python cad/storycube.py
+python cad/slice.py
+```
+
+`slice.py` takes the system profiles of the installed ElegooSlicer (Centauri Carbon 2, 0.4 mm nozzle, 0.20mm Standard, Textured PEI Plate), applies the settings below and writes one sliced project file per plate to `cad/out/print/`. Open the file in ElegooSlicer, check it and send it to the printer from there.
+
+| File | Parts | Filament | Time | Material |
+|---|---|---|---|---|
+| `1_test_petg.3mf` | Test parts: top corner, lid corner, back wall, lid strip, standoff | Elegoo PETG | 1.2 h | 30 g |
+| `2_test_tpu.3mf` | Corner of the top bumper | Elegoo TPU 95A | 0.4 h | 5 g |
+| `3_body_petg.3mf` | Body | Elegoo PETG | 7.8 h | 280 g |
+| `4_lid_cup_clamp_petg.3mf` | Lid, speaker chamber (v1), RFID clamp | Elegoo PETG | 3.4 h | 111 g |
+| `4b_speaker_cup_v2_petg.3mf` | Speaker chamber with tabs, replaces the chamber from plate 4 | Elegoo PETG | 1.6 h | 60 g |
+| `5_bumper_top_tpu.3mf` | Top bumper | Elegoo TPU 95A | 2.4 h | 32 g |
+| `6_bumper_bottom_tpu.3mf` | Bottom bumper | Elegoo TPU 95A | 2.3 h | 31 g |
+
+PETG: 4 walls, 15 % gyroid, no supports, brim on the test parts and the body. TPU: 3 walls, 20 % gyroid. Times and weights are the slicer's estimates. The slicer warns that the bed temperature is too high for the filament on every plate. That warning comes from Elegoo's own profiles.
+
+## Parts
+
+| Part | File | Print orientation |
+|---|---|---|
+| Body, 130 × 130 × 125 mm | `body` | floor on the bed, no supports |
+| Lid, 5 mm | `lid` | underside on the bed, no supports |
+| Speaker chamber, 220 ml | `speaker_cup` | closed end on the bed |
+| RFID clamp | `rfid_clamp` | flat side on the bed |
+| Top bumper, TPU | `bumper_top` | flat side (later on the lid) on the bed |
+| Bottom bumper, TPU | `bumper_bottom` | flat side (the feet) on the bed |
+
+With both bumpers the box measures 134.4 × 134.4 × 135 mm.
+
+## Design
+
+- **Body.** A cube with 130 mm edges, 3 mm walls and a 20 mm radius on the vertical edges. Posts in the four corners carry M3 inserts for the lid screws.
+- **Bumpers.** Two TPU 95A rings protect the eight corners and all horizontal edges. They sit in a 0.8 mm rebate, stand 2.2 mm proud and snap into a groove with a bead. The top bumper hooks under the lid edge and covers the four lid screws. To open the box, pull off the top bumper first. The bottom bumper is also the non-slip base.
+- **Front.** Speaker grille of 3.5 mm holes. Around the speaker the front wall is 6 mm thick and carries the inserts for the speaker and the chamber.
+- **Speaker chamber.** A separate cup (220 ml) screwed over the speaker from the inside and sealed with foam, so the lid needs no sealing surface. The cup has a flange with four tabs at the front. The M3 × 8 screws sit in 10 mm deep bores that an Allen key reaches. The first version with deep guide tubes was almost impossible to screw down.
+- **Lid.** Card recess 88 × 56.5 mm, 3.5 mm deep, with a finger scoop on the right. In front of it the encoder in the middle and one button on each side. Four countersunk M3 screws in the corners.
+- **RFID.** The RC522 lies under the card recess with its smooth side up, with 1 mm foam in between. The clamp is held by two M3 screws in inserts in the lid. 1.5 mm of material remains under the card.
+- **Floor.** A cradle for the battery pack, above it four standoffs for a 70 × 50 mm perfboard with the ESP32, amp and SD module.
+- **Back wall.** USB-C breakout on the left, rocker switch on the right (seen from the front).
+
+![Speaker chamber v2](img/speaker-cup-v2.png)
+
+## Heat-set inserts
+
+| Where | Count | Insert (Bolatus kit) |
+|---|---|---|
+| Lid, RFID clamp | 2 | M3×4×5, the hole is exactly 4 mm deep |
+| Body, corner posts | 4 | M3×5×5 |
+| Body, front wall (speaker and chamber) | 8 | M3×5×5 |
+| Body, standoffs | 4 | M2.5×5×3.5 |
+
+The screw in the RFID clamp may be at most M3 × 8, a longer one pushes through the card recess.
+
+## Measured
+
+Speaker hole spacing 43.5 mm, USB-C breakout hole spacing 16 mm, battery pack 70 × 37.5 × 19 mm including the cable exit (cradle 71 mm with a cable cut-out), perfboard hole spacing 66 × 46 mm, antenna 10 mm off the board center. Inserts, switch and KY-040 match the assumed values.
+
+## Open
+
+- The perfboard has 2 mm holes. Drill the four corner holes to 2.7 mm for M2.5 screws.
+- Depending on the model, the rocker switch only latches in walls up to about 2 mm. With the 3 mm wall, relieve the hole from the inside if needed.
+- A larger printed knob is still missing.
+- Check the fit of the bumpers on the test print. If they are loose, increase `BEAD` or scale the rings down by 0.5 %. The bead in the top bumper prints as a 0.8 mm overhang in TPU.
+- At the top edge the groove leaves the body wall only 1.2 mm thick over 3.5 mm height. If that is too soft on the test print, increase `WALL`.
+- The power section (charger, converter) has no holder in the enclosure yet. For now, use double-sided tape or hot glue on the back wall.
+- The ESP32's COM socket is inside the box. Until USB drive mode works through the box socket, the box has to be opened to flash it.
+
+## Requirements
+
+- **RFID.** The RC522 sits as close to the card as possible, about 4 mm to the antenna in this design. A test on the breadboard read reliably at that distance. No metal between reader and card.
+- **Card recess.** 1–2 mm clearance around the card so laminated cards fit too.
+- **Speaker.** Grille printed into the front. Sealed volume of about 150–300 ml behind the speaker, sealed with foam. Some damping wool reduces boominess.
+- **Buttons.** 12 mm holes in the 5 mm lid. The encoder gets a counterbore on top so its nut still grips.
+- **USB-C.** One socket for charging and data. The breakout (flange 20 × 6.8 × 1.5 mm) sits from the outside in a 1.6 mm pocket in the back wall, the socket flush with the wall, so plugs with thick overmolds fit too. Two M2 screws with nuts hold it. Solder the wires only after the board is pushed through the wall.
+- **Battery bay.** Keep the pack from sliding and away from sharp edges and screws.
+- **Power switch.** Round rocker, mounting hole about 20 mm. Reachable from outside but hard to flip by accident.
+- **Child-safe.** Nothing sticking out, rounded edges, screws that only open with a tool.
+
+## Material
+
+- PETG for the enclosure
+- TPU 95A for the two bumpers
+- M2.5 and M3 heat-set inserts so the enclosure can be opened often
+- Stainless countersunk screws

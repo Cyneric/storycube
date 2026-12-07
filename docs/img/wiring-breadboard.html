@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: breadboard prototype wiring</title>
+<style>
+:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--card:#1c1f24;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--chart-1:#4c8dff;--chart-2:#30a46c;--chart-3:#f5a524;--chart-4:#e5484d;--chart-5:#a78bfa;--chart-6:#22c3c3;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:900px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}
+svg{width:100%;height:auto;display:block}
+.t{font-family:var(--font-sans);font-size:11px;fill:var(--foreground)}
+.m{fill:var(--muted-foreground)}.b{font-weight:700}.mono{font-family:var(--font-mono)}
+p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<h1>Storycube: breadboard prototype wiring</h1>
+<svg id="s" viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg"></svg>
+<p>Pin order follows the original DevKitC-1, USB ports at the bottom. The IOxx labels on the expansion board are what counts. Do not use greyed-out pins. RC522, SD module and KY-040 go to 3V3, never to 5V.</p>
+<script>
+const L=["3V3","3V3","RST","4","5","6","7","15","16","17","18","8","3","46","9","10","11","12","13","14","5V","GND"];
+const R=["GND","43","44","1","2","42","41","40","39","38","37","36","35","0","45","48","47","21","20","19","GND","GND"];
+const bad=["0","3","45","46","19","20","35","36","37","43","44"];
+const power=["3V3","5V","GND"];
+const y=i=>70+i*22;
+const M=[
+{n:"MAX98357A",s:"L",c:"var(--chart-1)",info:["Vin → 5V","GND → GND","Speaker + / −"],p:[["BCLK","4"],["LRC","5"],["DIN","6"],["SD","7"]]},
+{n:"RC522",s:"L",c:"var(--chart-2)",info:["3.3V → 3V3 (never 5V)","GND → GND","Leave IRQ unconnected"],p:[["SCK","15"],["MISO","16"],["MOSI","17"],["SDA","18"],["RST","8"]]},
+{n:"microSD module",s:"L",c:"var(--chart-3)",info:["3V3 → 3V3","GND → GND"],p:[["CS","10"],["MOSI","11"],["CLK","12"],["MISO","13"]]},
+{n:"2 buttons",s:"R",c:"var(--chart-4)",info:["other wire → GND"],p:[["Back","2"],["Next","42"]]},
+{n:"KY-040",s:"R",c:"var(--chart-5)",info:["+ → 3V3","GND → GND"],p:[["SW","41"],["DT","40"],["CLK","39"]]}
+];
+const used={};M.forEach(m=>m.p.forEach(([a,g])=>used[g]=m.c));
+let o='';
+const T=(x,yy,txt,cls='',anchor='start',extra='')=>`<text class="t ${cls}" x="${x}" y="${yy}" text-anchor="${anchor}" ${extra}>${txt}</text>`;
+o+=`<rect x="270" y="50" width="180" height="500" rx="10" style="fill:var(--muted);stroke:var(--border)"/>`;
+o+=T(360,36,"ESP32-S3 DevKitC-1 (on the expansion board)","b","middle");
+const pin=(x,i,lab,side)=>{const yy=y(i);const c=used[lab]||(power.includes(lab)?"var(--foreground)":"var(--border)");const dim=bad.includes(lab)?'opacity="0.35"':'';o+=`<circle cx="${x}" cy="${yy}" r="4.5" style="fill:${c}" ${dim}/>`;o+=T(side=='L'?296:424,yy+4,(power.includes(lab)||lab=='RST'?lab:'IO'+lab),(power.includes(lab)||used[lab]?'b mono':'mono'),side=='L'?'start':'end',dim);};
+L.forEach((l,i)=>pin(284,i,l,'L'));R.forEach((l,i)=>pin(436,i,l,'R'));
+M.forEach(m=>{const ys=m.p.map(([a,g])=>y((m.s=='L'?L:R).indexOf(g)));const top=Math.min(...ys)-11,bot=Math.max(...ys)+11;const bx=m.s=='L'?10:520;o+=`<rect x="${bx}" y="${top}" width="190" height="${bot-top}" rx="6" style="fill:var(--card);stroke:${m.c};stroke-width:1.5"/>`;
+const ix=m.s=='L'?18:702,ia=m.s=='L'?'start':'end';const rows=[m.n,...m.info];rows.forEach((r,k)=>{if(k<ys.length)o+=T(ix,ys[k]+4,r,k==0?'b':'m',ia)});
+m.p.forEach(([a,g],k)=>{const yy=ys[k];if(m.s=='L'){o+=T(192,yy+4,a,'b mono','end');o+=`<line x1="200" y1="${yy}" x2="280" y2="${yy}" style="stroke:${m.c};stroke-width:2.5"/>`}else{o+=T(528,yy+4,a,'b mono','start');o+=`<line x1="440" y1="${yy}" x2="520" y2="${yy}" style="stroke:${m.c};stroke-width:2.5"/>`}})});
+o+=T(360,572,"↓ USB ports: flash through the one labelled \"COM\"","m","middle");
+o+=T(360,592,"Power the modules from the labelled 3V3, 5V and GND pins, ideally through the breadboard rails","m","middle");
+document.getElementById('s').innerHTML=o;
+</script>
+</body>
+</html>

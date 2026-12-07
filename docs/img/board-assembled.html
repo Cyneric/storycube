@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube board, assembled</title>
+<style>
+:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--card:#1c1f24;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--chart-1:#4c8dff;--chart-2:#30a46c;--chart-3:#f5a524;--chart-4:#e5484d;--chart-5:#a78bfa;--chart-6:#22c3c3;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:900px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}h2{font-size:1rem;margin-top:1.6em}
+svg{width:100%;height:auto;display:block}
+text{font-family:var(--font-sans);fill:var(--foreground)}
+.s{font-size:8px}.m{font-size:10px}.l{font-size:12px}.b{font-weight:700}.mono{font-family:var(--font-mono)}.mut{fill:var(--muted-foreground)}
+p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<h1>Storycube board, assembled (sketch)</h1>
+<p>Dimensions from product specs and the original DevKitC-1 (62.7 × 25.4 mm), not measured on the finished build. Pinout and wire list: <code>docs/board.md</code>.</p>
+
+<h2>Top view</h2>
+<svg id="top" viewBox="0 0 702 722"></svg>
+<p>Top = back wall, bottom = speaker chamber. MAX98357A and microSD module stand upright in their female headers, component side facing the speaker chamber. For that they need a right-angle pin header like the RC522.</p>
+
+<h2>Side view in the enclosure</h2>
+<svg id="side" viewBox="0 0 760 480"></svg>
+<p>Section from the side, front (speaker) on the left, back (back wall) on the right. Heights above the outside bottom of the body. The lid sits at 125 mm, outside the picture.</p>
+
+<script>
+const PX=24/2.54, X=c=>74.5+c*24, Y=r=>52+r*24, mm=v=>v*PX;
+const CREAM='#e8e2d0', PCB='#1f3a2b';
+let o='';
+const rect=(x,y,w,h,st)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' style='${st}'/>`;
+const txt=(x,y,t,cls='m',anchor='start',fill='')=>`<text class='${cls}' x='${x}' y='${y}' text-anchor='${anchor}' ${fill?`style='fill:${fill}'`:''}>${t}</text>`;
+function arrowUp(x,y0,y1,label,col,anchor='middle'){return `<line x1='${x}' y1='${y0}' x2='${x}' y2='${y1}' style='stroke:${col};stroke-width:4;stroke-linecap:round'/><path d='M${x-6} ${y1+6} L${x} ${y1-3} L${x+6} ${y1+6}' style='fill:none;stroke:${col};stroke-width:2.5'/>`+txt(x,y1-8,label,'m b',anchor,col)}
+
+// --- top view ---
+o+=rect(20,40,661,472,`fill:${PCB};stroke:#3d6b52;stroke-width:2`).replace("rect","rect rx='6'");
+[[39,59],[662,59],[39,493],[662,493]].forEach(([x,y])=>o+=`<circle cx='${x}' cy='${y}' r='10' style='fill:var(--background);stroke:#3d6b52'/><circle cx='${x}' cy='${y}' r='5' style='fill:#888'/>`);
+const Yt=r=>Y(r)+20;
+for(let r=0;r<18;r++)for(let c=0;c<24;c++)o+=`<circle cx='${X(c)}' cy='${Yt(r)}' r='2' style='fill:#4f7a62'/>`;
+// female headers under ESP (visible edges)
+[4,13].forEach(r=>o+=rect(X(1)-12,Yt(r)-12,X(22)-X(1)+24,24,'fill:#0b0b0b;stroke:#333'));
+// R1/R2 under ESP
+// ESP32 board
+const ex0=X(1)-mm(5), ex1=X(22)+mm(4.4), ey0=(Yt(4)+Yt(13))/2-mm(12.7), ey1=ey0+mm(25.4);
+o+=rect(ex0,ey0,ex1-ex0,ey1-ey0,'fill:#121212;stroke:#555;stroke-width:1.5');
+const wm0=ex0+mm(0.3), wm1=wm0+mm(18);
+o+=rect(wm0,ey0+mm(0.2),mm(6),ey1-ey0-mm(0.4),'fill:#1d2a44;stroke:#3a4a6a');
+let z='';for(let i=0;i<6;i++){const yy=ey0+mm(3)+i*mm(3.3);z+=`M${wm0+mm(1)} ${yy} L${wm0+mm(5)} ${yy} L${wm0+mm(5)} ${yy+mm(1.6)} L${wm0+mm(1)} ${yy+mm(1.6)} `}
+o+=`<path d='${z}' style='fill:none;stroke:#c9a227;stroke-width:1.5'/>`;
+o+=rect(wm0+mm(6),ey0+mm(1),mm(12),ey1-ey0-mm(2),'fill:#b8bcc2;stroke:#888');
+o+=txt(wm0+mm(12),(ey0+ey1)/2-4,'ESP32-S3','m b','middle','#222')+txt(wm0+mm(12),(ey0+ey1)/2+10,'WROOM-1','s','middle','#333');
+o+=txt((wm1+ex1)/2,(ey0+ey1)/2-6,'ESP32-S3 DevKitC-1','l b','middle')+txt((wm1+ex1)/2,(ey0+ey1)/2+10,'plugged into 2 × 22-pin female headers','s mut','middle');
+// buttons + LED
+[[ex1-mm(13),ey0+mm(4),'BOOT'],[ex1-mm(13),ey1-mm(6.5),'RST']].forEach(([x,y,l])=>{o+=rect(x,y,mm(3.5),mm(2.5),'fill:#ddd;stroke:#999');o+=txt(x+mm(1.75),y-3,l,'s','middle')});
+// USB-C x2
+[[ey0+mm(2.5),'USB'],[ey1-mm(2.5)-mm(8.9),'COM']].forEach(([y,l])=>{o+=rect(ex1-mm(7.3),y,mm(8.3),mm(8.9),'fill:#9aa0a6;stroke:#ccc');o+=txt(ex1+mm(2),y+mm(4.45)+3,l,'m b','start')});
+o+=txt(ex1-mm(9),ey1+26,'for flashing: COM','s mut','end');
+// R1 R2 hint
+o+=txt((wm1+ex1)/2,ey1-12,'R1/R2 (later) sit below, under the radio module','s','middle','var(--warning)');
+// JST headers with plugs and cable bundles
+function jst(c0,n,r,latchUp,label,dest,col){const w=mm(n*2.5+2.4),d=mm(5.75),cx=(X(c0)+X(c0+n-1))/2,cy=Yt(r);let s=rect(cx-w/2,cy-d/2,w,d,`fill:${CREAM};stroke:#b5ad94`);s+=rect(cx-w/2+3,cy-d/2+3,w-6,d-6,'fill:#f4f0e4;stroke:#c9c1a8');s+=rect(cx-mm(2),latchUp?cy-d/2-4:cy+d/2,mm(4),4,`fill:${CREAM};stroke:#b5ad94`);for(let i=0;i<n;i++)s+=`<circle cx='${X(c0+i)}' cy='${cy}' r='4' style='fill:${col};stroke:#222'/>`;s+=latchUp?txt(cx,cy+d/2+12,label,'m b','middle',col):txt(cx-w/2-6,cy+4,label,'m b','end',col);return {s,cx,cy,d}}
+const J=[jst(3,7,1,1,'J1','2 buttons + KY-040 (lid)','var(--chart-5)'),jst(12,3,1,1,'J2','power section','var(--chart-4)'),jst(18,3,1,1,'J3','USB-C port','var(--chart-6)')];
+J.forEach(j=>o+=j.s);
+o+=arrowUp(J[0].cx,J[0].cy-12,22,'to the lid: 2 buttons + KY-040','var(--chart-5)');
+o+=arrowUp(J[1].cx,J[1].cy-12,22,'power section','var(--chart-4)');
+o+=arrowUp(J[2].cx,J[2].cy-12,22,'USB-C (back wall)','var(--chart-6)');
+const J4=jst(8,7,15,0,'J4','RC522','var(--chart-2)');o+=J4.s;
+// U2/U3 female headers
+o+=rect(X(1)-12,Yt(17)-12,X(7)-X(1)+24,24,'fill:#0b0b0b;stroke:#333');
+o+=rect(X(15)-12,Yt(17)-12,X(20)-X(15)+24,24,'fill:#0b0b0b;stroke:#333');
+// standing MAX98357A (edge-on)
+function standing(c0,n,len,col,face,name,sub){const cx=(X(c0)+X(c0+n-1))/2,y=Yt(17);let s=rect(cx-mm(len/2),y+mm(1.2),mm(len),mm(1.6),`fill:${col};stroke:#000`);s+=rect(X(c0)-10,y-6,X(c0+n-1)-X(c0)+20,mm(1.4)+6,'fill:#222;stroke:#444');s+=face(cx,y+mm(2.8));s+=txt(cx,y+mm(20)+4,name,'m b','middle',col==='#6b3fa0'?'#b48cff':'#7fa4ff')+txt(cx,y+mm(20)+16,sub,'s mut','middle');return s}
+o+=standing(1,7,17.8,'#6b3fa0',(cx,y)=>rect(cx-mm(5),y,mm(10),mm(7.6),'fill:#3fa34d;stroke:#1d6b2a')+txt(cx,y+mm(4)+3,'terminal','s','middle','#fff')+rect(cx-mm(2),y,mm(4),mm(1),'fill:#222'),'U2 MAX98357A','stands upright, terminal faces the speaker');
+o+=standing(15,6,18,'#2a4d9b',(cx,y)=>rect(cx-mm(7),y,mm(14),mm(2.2),'fill:#b8bcc2;stroke:#888')+txt(cx,y+mm(2.2)+10,'card slot, opening at the top','s','middle','#ddd'),'U3 microSD','stands upright, slot faces the speaker');
+// speaker cable
+const u2x=(X(1)+X(7))/2, u2y=Yt(17)+mm(2.8)+mm(7.6);
+o+=`<path d='M${u2x} ${u2y} Q${u2x} ${u2y+20} ${u2x+60} ${u2y+22}' style='fill:none;stroke:var(--chart-1);stroke-width:4;stroke-linecap:round'/>`+txt(u2x+66,u2y+26,'to the speaker','m b','start','var(--chart-1)');
+// J4 cable
+o+=`<path d='M${J4.cx} ${J4.cy} L${J4.cx} ${J4.cy}' />`;
+o+=txt(J4.cx,J4.cy+J4.d/2+12,'cable up to the RC522 in the lid','s','middle','var(--chart-2)');
+o+=txt(350,712,'↓ speaker chamber, about 12 mm in front of the board edge','m mut','middle');
+o+=txt(681,30,'↑ back wall','m mut','end');
+document.getElementById('top').innerHTML=o;
+
+// --- side view (section) ---
+const S=4.5, EX=y=>40+(y+65)*S, EZ=z=>440-z*S;
+let p='';
+const R=(y0,y1,z0,z1,st)=>rect(EX(y0),EZ(z1),(y1-y0)*S,(z1-z0)*S,st);
+const WALL='fill:#3a3f47;stroke:#555';
+p+=R(-65,65,0,3,WALL)+R(-65,-62,0,92,WALL)+R(-62,-59,3,92,WALL)+R(62,65,0,92,WALL);
+p+=txt(EX(-63.5),EZ(92)-6,'Front','s mut','middle')+txt(EX(63.5),EZ(92)-6,'back wall','s mut','middle');
+// speaker in front wall + cup
+p+=R(-59,-30,22,82,'fill:#2b2b2b;stroke:#555')+txt(EX(-44.5),EZ(52),'speaker','s','middle','#bbb');
+p+=R(-59,-11.6,10.6,92,'fill:none;stroke:var(--muted-foreground);stroke-dasharray:6 4;stroke-width:1.5');
+p+=txt(EX(-35),EZ(88),'speaker chamber','m','middle','var(--muted-foreground)')+txt(EX(-35),EZ(88)+12,'reaches up to 93 mm','s mut','middle');
+// battery + cradle
+p+=R(4.25,6.25,3,13,WALL)+R(43.75,45.75,3,13,WALL);
+p+=R(6.25,43.75,3,22,'fill:#2f6fb5;stroke:#1d4a80')+txt(EX(25),EZ(12.5)+4,'battery 19 mm','m b','middle','#fff');
+// standoffs (behind)
+p+=R(-2,6,3,29,'fill:#555;stroke:#777;opacity:.55')+R(44,52,3,29,'fill:#555;stroke:#777;opacity:.55');
+// PCB
+p+=R(0,50,29,30.6,`fill:#2e6b4a;stroke:#3d8b5e`);
+// female headers
+const fh=y=>R(y-1.25,y+1.25,30.6,39.1,'fill:#0b0b0b;stroke:#444');
+const rowY=r=>25+(8.5-r)*2.54;
+p+=fh(rowY(13))+fh(rowY(4))+fh(rowY(17));
+// ESP32
+p+=R(12.3,37.7,39.1,40.7,'fill:#121212;stroke:#666')+R(12.6,37.4,40.7,43.9,'fill:#b8bcc2;stroke:#888');
+p+=txt(EX(25),EZ(43.9)-6,'ESP32-S3','m b','middle');
+// JST
+const jstS=(y,col,lab)=>R(y-2.9,y+2.9,30.6,37.6,`fill:${CREAM};stroke:#b5ad94`)+R(y-2.3,y+2.3,34,41,'fill:#f4f0e4;stroke:#c9c1a8')+`<line x1='${EX(y)}' y1='${EZ(41)}' x2='${EX(y)}' y2='${EZ(41)-6}' style='stroke:${col};stroke-width:4'/>`;
+const j4=rowY(15), j1=rowY(1);
+p+=jstS(j4,'var(--chart-2)')+jstS(j1,'var(--chart-5)');
+p+=`<path d='M${EX(j4)} ${EZ(41)-6} C${EX(j4)} ${EZ(70)} ${EX(10)} ${EZ(80)} ${EX(12)} ${EZ(92)}' style='fill:none;stroke:var(--chart-2);stroke-width:4'/>`+txt(EX(12)-6,EZ(90),'J4 → RC522 (lid)','m b','end','var(--chart-2)');
+p+=`<path d='M${EX(j1)} ${EZ(41)-6} C${EX(j1)} ${EZ(65)} ${EX(46)} ${EZ(80)} ${EX(44)} ${EZ(92)}' style='fill:none;stroke:var(--chart-5);stroke-width:4'/>`+txt(EX(44)-6,EZ(90),'J1 → buttons, KY-040 (lid)','m b','end','var(--chart-5)');
+p+=`<path d='M${EX(j1)+4} ${EZ(41)-6} C${EX(j1)+30} ${EZ(55)} ${EX(55)} ${EZ(70)} ${EX(57)} ${EZ(72)}' style='fill:none;stroke:var(--chart-4);stroke-width:4'/>`;
+p+=`<path d='M${EX(j1)+8} ${EZ(41)-6} C${EX(j1)+40} ${EZ(50)} ${EX(60)} ${EZ(70)} ${EX(61.5)} ${EZ(78)}' style='fill:none;stroke:var(--chart-6);stroke-width:4'/>`;
+// power part (no holder yet) + USB/switch on back wall
+p+=R(52,61.5,58,74,'fill:none;stroke:var(--warning);stroke-dasharray:4 3;stroke-width:1.5')+txt(EX(61.5)-6,EZ(74)-16,'power section','s','end','var(--warning)')+txt(EX(61.5)-6,EZ(74)-6,'(no holder yet)','s','end','var(--warning)');
+p+=R(61.5,65,75,81,'fill:#9aa0a6;stroke:#ccc')+txt(EX(65)+4,EZ(78)+4,'USB-C + switch','s','start');
+// standing module + terminal
+const my=rowY(17);
+p+=R(my-1.25,my+1.25,39.1,41.6,'fill:#222;stroke:#444');
+p+=R(my-2.6,my-1.0,39.6,59,'fill:#6b3fa0;stroke:#000');
+p+=R(my-10.2,my-2.6,50,59,'fill:#3fa34d;stroke:#1d6b2a');
+p+=txt(EX(my-4),EZ(59)-42,'U2 / U3','m b','middle','#b48cff')+txt(EX(my-4),EZ(59)-30,'upright','m b','middle','#b48cff')+txt(EX(my-4),EZ(59)-18,'terminal faces','s mut','middle')+txt(EX(my-4),EZ(59)-8,'the chamber','s mut','middle');
+p+=`<path d='M${EX(my-10.2)} ${EZ(55)} C${EX(-11)} ${EZ(58)} ${EX(-11)} ${EZ(72)} ${EX(-11.6)} ${EZ(78)}' style='fill:none;stroke:var(--chart-1);stroke-width:3'/>`+txt(EX(-14),EZ(66),'speaker cable','s','end','var(--chart-1)');
+// gap annotation
+p+=`<line x1='${EX(-11.6)}' y1='${EZ(46)}' x2='${EX(my-10.2)}' y2='${EZ(46)}' style='stroke:var(--warning);stroke-width:1.5'/>`+txt((EX(-11.6)+EX(my-10.2))/2,EZ(46)+12,'≈ 5 mm','s b','middle','var(--warning)');
+// height scale
+const hs=[[30.6,'board 31'],[43.9,'ESP32 44'],[59,'modules 59'],[22,'battery 22']];
+hs.forEach(([z,l])=>{p+=`<line x1='${EX(65)+2}' y1='${EZ(z)}' x2='${EX(65)+12}' y2='${EZ(z)}' style='stroke:var(--muted-foreground)'/>`;p+=txt(EX(65)+16,EZ(z)+3,l+' mm','s mut','start')});
+p+=`<line x1='${EX(50)}' y1='${EZ(22)}' x2='${EX(50)}' y2='${EZ(29)}' style='stroke:var(--warning);stroke-width:1.5'/>`+txt(EX(50)+4,EZ(25)+3,'7 mm: trim pins below','s','start','var(--warning)');
+document.getElementById('side').innerHTML=p;
+</script>
+</body>
+</html>

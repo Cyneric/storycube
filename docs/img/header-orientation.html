@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: which way the pin headers go</title>
+<style>
+:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--card:#1c1f24;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--chart-1:#4c8dff;--chart-2:#30a46c;--chart-3:#f5a524;--chart-4:#e5484d;--chart-5:#a78bfa;--chart-6:#22c3c3;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:900px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}h2{font-size:1rem;margin-top:1.8em;margin-bottom:.3em}
+svg{width:100%;height:auto;display:block}
+text{font-family:var(--font-sans);fill:var(--foreground)}
+.s{font-size:11px}.m{font-size:13px}.l{font-size:15px}.b{font-weight:700}.mut{fill:var(--muted-foreground)}
+p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<h1>Pin headers: which side the plastic goes, which side you solder</h1>
+<p>Side views (cross sections), not to scale. You see one pin; the rest of the row sits behind it.</p>
+
+<h2>a) RC522 reader: right-angle header</h2>
+<svg id="ha" viewBox="0 22 860 268"></svg>
+<p>Plastic strip and bent pins on the component side (chip and crystal). The pins point sideways, away from the board. Solder the short ends on the smooth back, keep the joints flat and clip them short: the back lies under the lid on 1 mm foam.</p>
+
+<h2>b) Breadboard test: SD module and MAX98357A with a straight header</h2>
+<svg id="hb" viewBox="0 40 860 225"></svg>
+<p>Plastic strip under the board, long pins down into the breadboard, solder on top. Tip: push the long pins into the breadboard first and lay the module on top. The breadboard holds the header square while you solder.</p>
+
+<h2>c) Final perfboard: modules stand upright in a female header</h2>
+<svg id="hc" viewBox="0 0 860 330"></svg>
+<p>Upright modules need a right-angle header, or straight pins bent 90° with pliers before soldering. The component side faces the speaker chamber. On the amp the green screw terminal sits on the chip side with its wire openings facing outward. The SD module is built the same way.</p>
+
+<script>
+const PCB='#24496d',PCBE='#4c8dff',PIN='#d9dde3',PLAS='#0b0c0e',PLASE='#6b7280',SOL='#aab1bb',CHIP='#0b0c0e',OK='#30a46c',BAD='#e5484d';
+const R=(x,y,w,h,st,rx=0)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${rx}' style='${st}'/>`;
+const T=(x,y,t,cls='m',a='start',fill='')=>`<text class='${cls}' x='${x}' y='${y}' text-anchor='${a}'${fill?` style='fill:${fill}'`:''}>${t}</text>`;
+const Ln=(x1,y1,x2,y2,st)=>`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' style='${st}'/>`;
+const pinPath=(pts)=>`<polyline points='${pts.map(p=>p.join(',')).join(' ')}' style='fill:none;stroke:${PIN};stroke-width:4;stroke-linejoin:miter'/>`;
+// label with a thin leader line from (x1,y1) to the text anchor point
+function lead(x1,y1,x2,y2,txt,a='start',cls='m',col=''){const dx=a=='end'?-4:a=='start'?4:0;return Ln(x1,y1,x2,y2,'stroke:var(--muted-foreground);stroke-width:1')+`<circle cx='${x1}' cy='${y1}' r='2' style='fill:var(--muted-foreground)'/>`+T(x2+dx,y2+4,txt,cls,a,col)}
+const board=(x,y,w,h)=>R(x,y,w,h,`fill:${PCB};stroke:${PCBE};stroke-width:1.5`);
+const plastic=(x,y,w,h)=>R(x,y,w,h,`fill:${PLAS};stroke:${PLASE};stroke-width:1.5`,1);
+const joint=(x,y,up)=>up?`<path d='M${x-9} ${y} L${x-3} ${y-7} L${x+3} ${y-7} L${x+9} ${y} Z' style='fill:${SOL};stroke:#6b7280'/>`:`<path d='M${x-9} ${y} L${x-3} ${y+7} L${x+3} ${y+7} L${x+9} ${y} Z' style='fill:${SOL};stroke:#6b7280'/>`;
+const tag=(x,y,txt,col)=>R(x,y-15,txt.length*7.4+16,22,`fill:var(--card);stroke:${col}`,4)+T(x+8,y,txt,'m b','start',col);
+
+// a) RC522 with right-angle header
+(function(){let o='';
+o+=T(800,40,'component side','m b','end')+T(800,58,'(chip, crystal)','s mut','end');
+o+=T(800,228,'smooth back side','m b','end');
+// board
+o+=board(300,150,500,12);
+o+=R(470,132,80,18,`fill:${CHIP};stroke:var(--border)`,2)+T(510,124,'chip','s mut','middle');
+o+=R(620,138,46,12,`fill:#8a8f96;stroke:#c0c6cf`,6)+T(643,130,'crystal','s mut','middle');
+// pin: short stub below the board, up, bend, out through the plastic
+o+=plastic(302,118,34,32);
+o+=pinPath([[350,170],[350,134],[200,134]]);
+o+=joint(350,162,false);
+// clip line at the stub
+o+=Ln(338,171,362,171,'stroke:var(--warning);stroke-width:1.5;stroke-dasharray:3 2');
+// dupont plug hint
+o+=R(150,124,44,20,'fill:none;stroke:var(--muted-foreground);stroke-dasharray:4 3',2)+T(172,114,'cable plugs on here','s mut','middle');
+o+=`<path d='M232 98 L212 98' style='stroke:var(--chart-1);stroke-width:2;marker-end:url(#arA)'/>`;
+// labels
+o+=lead(319,120,250,60,'black plastic strip on the component side','end');
+o+=lead(250,134,236,182,'long pins point sideways,','end','m')+T(232,200,'away from the board','m','end');
+o+=lead(356,166,420,214,'short ends soldered here, joints flat','start');
+o+=lead(338,171,420,234,'clip the pin ends short','start','m','var(--warning)');
+// lid + foam preview
+o+=R(300,250,500,7,'fill:#a78bfa;fill-opacity:.35;stroke:#a78bfa',1)+R(300,257,500,12,'fill:var(--muted);stroke:var(--border)',1);
+o+=T(290,258,'later: 1 mm foam','s','end','#a78bfa')+T(290,272,'and the lid','s mut','end');
+o+=T(560,286,'in the box this smooth back lies on the foam under the lid','s mut','middle');
+document.getElementById('ha').innerHTML=`<defs><marker id='arA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' style='fill:var(--chart-1)'/></marker></defs>`+o})();
+
+// b) breadboard test with a straight header
+(function(){let o='';
+// breadboard
+o+=R(120,190,620,64,'fill:#e8e2d0;stroke:#b9b2a0',4);
+for(let x=140;x<730;x+=24)o+=R(x-3,192,6,8,'fill:#4a4f57');
+o+=T(430,246,'breadboard','m b','middle','#3a3f47');
+// module board, plastic under it, pin from top through into breadboard
+o+=board(260,108,360,12);
+o+=R(420,90,80,18,`fill:${CHIP};stroke:var(--border)`,2)+T(460,84,'chip or card slot','s mut','middle');
+o+=plastic(288,120,34,22);
+o+=pinPath([[305,98],[305,226]]);
+o+=joint(305,108,true);
+o+=R(301,192,8,34,'fill:#4a4f57;fill-opacity:.5');
+// labels
+o+=lead(305,100,230,60,'short ends: solder on top','end');
+o+=lead(260,114,230,100,'module (SD or MAX98357A)','end','m');
+o+=lead(288,132,230,138,'plastic strip under the board','end');
+o+=lead(305,175,230,175,'long pins point down','end');
+o+=T(560,136,'1. long pins into the breadboard','m','start',OK)+T(560,156,'2. module on top','m','start',OK)+T(560,176,'3. solder on top','m','start',OK);
+o+=T(640,60,'component side up','m b','start');
+document.getElementById('hb').innerHTML=o})();
+
+// c) final perfboard, module upright in a female header
+(function(){let o='';
+// perfboard
+o+=R(80,268,500,12,'fill:#c9a66b;stroke:#8a6d3b',1);
+for(let x=100;x<570;x+=25.4)o+=`<circle cx='${x}' cy='274' r='2.2' style='fill:#5c4520'/>`;
+o+=T(500,306,'perfboard','m b','middle');
+// female header on the perfboard
+o+=R(328,226,28,42,`fill:${PLAS};stroke:${PLASE};stroke-width:1.5`,1);
+o+=R(338,226,8,36,'fill:#2a2d33');
+o+=Ln(342,268,342,288,`stroke:${PIN};stroke-width:3`);
+// module standing upright
+o+=R(366,50,12,170,`fill:${PCB};stroke:${PCBE};stroke-width:1.5`);
+// chip and screw terminal on the component side (left)
+o+=R(352,112,14,44,`fill:${CHIP};stroke:var(--border)`,2);
+o+=R(330,50,36,34,'fill:#2f9e5a;stroke:#1f6b3c;stroke-width:1.5',2);
+o+=R(338,50,6,8,'fill:#0b0c0e')+R(352,50,6,8,'fill:#0b0c0e');
+o+=`<circle cx='334' cy='70' r='3' style='fill:#c0c6cf'/>`;
+o+=`<path d='M348 40 L348 22' style='stroke:var(--chart-1);stroke-width:2;marker-end:url(#arC)'/>`;
+// right-angle pin: short end through the module, plastic on the component side, bent leg down into the socket
+o+=plastic(350,190,16,22);
+o+=pinPath([[386,200],[342,200],[342,256]]);
+o+=`<path d='M378 191 L385 196 L385 204 L378 209 Z' style='fill:${SOL};stroke:#6b7280'/>`;
+// labels, left: component side
+o+=`<path d='M300 150 L230 150' style='stroke:var(--chart-6);stroke-width:2;marker-end:url(#arC2)'/>`;
+o+=T(120,145,'speaker chamber','l b','middle','var(--chart-6)')+T(120,163,'component side faces here','s','middle','var(--chart-6)');
+o+=lead(330,62,230,40,'green screw terminal on the chip side','end');
+o+=T(226,58,'wire openings face outward','s mut','end');
+o+=lead(352,134,240,100,'chip','end');
+o+=lead(350,206,240,200,'right-angle header,','end')+T(236,218,'plastic on the chip side','m','end');
+o+=lead(328,248,240,248,'female header on the perfboard','end');
+o+=lead(386,200,420,186,'short ends soldered','start')+T(424,204,'on the back','m');
+o+=lead(378,100,420,100,'MAX98357A','start','m b')+T(424,118,'or SD module, upright','s mut');
+// inset: bending straight pins
+o+=R(600,40,250,190,'fill:var(--card);stroke:var(--border)',6);
+o+=T(725,64,'no right-angle header?','m b','middle');
+o+=T(725,82,'bend straight pins first','s mut','middle');
+o+=plastic(636,130,14,22)+pinPath([[643,100],[643,190]]);
+o+=`<path d='M680 141 L716 141' style='stroke:var(--chart-1);stroke-width:2;marker-end:url(#arC)'/>`;
+o+=T(698,130,'pliers, 90°','s','middle');
+o+=plastic(756,130,14,22)+pinPath([[763,100],[763,164],[808,164]]);
+o+=`<path d='M766 192 Q800 192 806 172' style='fill:none;stroke:var(--warning);stroke-width:1.5;stroke-dasharray:3 2;marker-end:url(#arW)'/>`;
+o+=T(652,112,'short end','s mut')+T(652,184,'long end','s mut');
+o+=T(725,214,'bend all pins together, then solder','s mut','middle');
+document.getElementById('hc').innerHTML=`<defs><marker id='arC' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' style='fill:var(--chart-1)'/></marker><marker id='arC2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' style='fill:var(--chart-6)'/></marker><marker id='arW' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' style='fill:var(--warning)'/></marker></defs>`+o})();
+</script>
+</body>
+</html>

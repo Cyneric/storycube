@@ -1,0 +1,63 @@
+# Step 5: Cables
+
+Written from the plan, not yet carried out. Correct it while building.
+
+## Goal
+
+The cables K1–K6 connect the main board with the lid, the power section, the USB socket and the battery. Each one is checked wire by wire with the multimeter.
+
+![Wiring in the enclosure](../img/wiring-enclosure.png)
+
+## You need
+
+- Crimper SN-28B, JST-XH contacts and housings (2-, 3- and 7-pin), Dupont contacts and housings (3-, 4- and 5-pin)
+- Silicone wire 26 AWG, heat shrink
+- Multimeter
+
+## How to crimp
+
+![Crimping](../img/crimp.png)
+
+1. Use the female contacts, the ones with the closed square box at the front. At the back they have two pairs of open tabs: the small front pair grips the bare strands, the rear pair grips the insulation.
+2. If the wire end is tinned, cut it off. Strip about 2.5 mm, only as long as the front tabs. Twist the strands lightly.
+3. Put the contact in the smallest die it fits into without bending the tabs yet. The open tabs face the curved side of the jaws. Close the crimper one or two clicks until the ratchet holds the contact.
+4. Push the wire in from the back. Bare strands under the front tabs but not into the box, insulation under the rear tabs.
+5. Squeeze until the ratchet releases by itself.
+6. Pull hard on the wire. If the contact comes off, cut it and crimp a new one.
+7. Push the contact into the housing with the small locking tab facing the window, until it clicks.
+
+Before filling any XH housing: plug the empty housing onto its header on the board and mark pin 1 on both. Otherwise the cable ends up mirrored.
+
+Practice on a spare piece of wire first.
+
+## Cables
+
+| Cable | Length | Board side | Other end |
+|---|---|---|---|
+| K1 lid controls | approx. 20 cm | XH 7-pin on J1 | KY-040: Dupont 5-pin (CLK, DT, SW, +, GND). Buttons: soldered to PREV or NEXT and GND, heat shrink |
+| K2 RC522 | approx. 20 cm | XH 7-pin on J4 | Dupont 4-pin (SDA, SCK, MOSI, MISO) and 3-pin (GND, RST, 3.3V), IRQ unused |
+| K3 power | approx. 10 cm | XH 3-pin on J2 | soldered in the power section, see [step 6](06-power-section.md) |
+| K4 USB data | approx. 10 cm | XH 3-pin on J3, only D+ and D- | soldered to D+ and D- of the USB-C breakout, wires twisted |
+| K5 speaker | exists | screw terminal on the MAX98357A | soldered to the speaker in step 2 |
+| K6 battery | approx. 5 cm | XH 2-pin between the battery lead and `B+`/`B-` of the TP4056 | see [step 6](06-power-section.md) |
+
+## Steps
+
+1. K2 first, then K1. These are the longest cables with the most crimping. 20 cm lets you open the lid and lay it next to the box without unplugging anything.
+2. K1 carries a single GND wire to the lid. At the lid, split it to both buttons and the KY-040, solder the joint and cover it with heat shrink.
+3. K4: two twisted wires, D+ and D-. The GND pin of J3 stays unused.
+4. K3 and K6 come with the power section in step 6.
+
+## Check
+
+- Each cable, wire by wire: continuity from the XH pin to the right pin at the other end, matching the table in [board.md](../board.md).
+- No continuity between neighboring wires.
+- K2 plugged into the board with the RC522 attached, `test_rfid` reads a card.
+- K1 plugged in, the firmware reacts to both buttons and the knob.
+
+## Common mistakes
+
+- **Strands in the box.** The pin no longer fits in.
+- **Stripped too long.** The rear tabs grip bare copper instead of insulation and the wire breaks later.
+- **Wrong die.** Too large and the crimp does not hold, too small and the contact gets crushed.
+- **GND on K4.** Do not connect the GND pin of J3. It would bypass the battery protection, see [board.md](../board.md).
