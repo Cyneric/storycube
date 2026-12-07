@@ -15,11 +15,11 @@ p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
 </head>
 <body>
 <h1>Storycube board, assembled (sketch)</h1>
-<p>Dimensions from product specs and the original DevKitC-1 (62.7 × 25.4 mm), not measured on the finished build. Pinout and wire list: <code>docs/board.md</code>.</p>
+<p>ESP32 clone HW678: pin rows 25.4 mm apart (rows O and E), board width about 28 mm (estimated from photos). Other dimensions from product specs, not measured on the finished build. Pinout and wire list: <code>docs/board.md</code>.</p>
 
 <h2>Top view</h2>
 <svg id="top" viewBox="0 0 702 722"></svg>
-<p>Top = back wall, bottom = speaker chamber. MAX98357A and microSD module stand upright in their female headers, component side facing the speaker chamber. For that they need a right-angle pin header like the RC522.</p>
+<p>Top = back wall, bottom = speaker chamber. MAX98357A and microSD module stand upright in their female headers, component side facing the speaker chamber. For that they need a right-angle pin header with the plastic on the back, so the module stands in front of its socket (see <code>header-orientation.png</code>).</p>
 
 <h2>Side view in the enclosure</h2>
 <svg id="side" viewBox="0 0 760 480"></svg>
@@ -39,10 +39,10 @@ o+=rect(20,40,661,472,`fill:${PCB};stroke:#3d6b52;stroke-width:2`).replace("rect
 const Yt=r=>Y(r)+20;
 for(let r=0;r<18;r++)for(let c=0;c<24;c++)o+=`<circle cx='${X(c)}' cy='${Yt(r)}' r='2' style='fill:#4f7a62'/>`;
 // female headers under ESP (visible edges)
-[4,13].forEach(r=>o+=rect(X(1)-12,Yt(r)-12,X(22)-X(1)+24,24,'fill:#0b0b0b;stroke:#333'));
+[3,13].forEach(r=>o+=rect(X(1)-12,Yt(r)-12,X(22)-X(1)+24,24,'fill:#0b0b0b;stroke:#333'));
 // R1/R2 under ESP
 // ESP32 board
-const ex0=X(1)-mm(5), ex1=X(22)+mm(4.4), ey0=(Yt(4)+Yt(13))/2-mm(12.7), ey1=ey0+mm(25.4);
+const ex0=X(1)-mm(5), ex1=X(22)+mm(4.4), ey0=(Yt(3)+Yt(13))/2-mm(14), ey1=ey0+mm(28);
 o+=rect(ex0,ey0,ex1-ex0,ey1-ey0,'fill:#121212;stroke:#555;stroke-width:1.5');
 const wm0=ex0+mm(0.3), wm1=wm0+mm(18);
 o+=rect(wm0,ey0+mm(0.2),mm(6),ey1-ey0-mm(0.4),'fill:#1d2a44;stroke:#3a4a6a');
@@ -60,7 +60,7 @@ o+=txt(ex1-mm(9),ey1+26,'for flashing: COM','s mut','end');
 o+=txt((wm1+ex1)/2,ey1-12,'R1/R2 (later) sit below, under the radio module','s','middle','var(--warning)');
 // JST headers with plugs and cable bundles
 function jst(c0,n,r,latchUp,label,dest,col){const w=mm(n*2.5+2.4),d=mm(5.75),cx=(X(c0)+X(c0+n-1))/2,cy=Yt(r);let s=rect(cx-w/2,cy-d/2,w,d,`fill:${CREAM};stroke:#b5ad94`);s+=rect(cx-w/2+3,cy-d/2+3,w-6,d-6,'fill:#f4f0e4;stroke:#c9c1a8');s+=rect(cx-mm(2),latchUp?cy-d/2-4:cy+d/2,mm(4),4,`fill:${CREAM};stroke:#b5ad94`);for(let i=0;i<n;i++)s+=`<circle cx='${X(c0+i)}' cy='${cy}' r='4' style='fill:${col};stroke:#222'/>`;s+=latchUp?txt(cx,cy+d/2+12,label,'m b','middle',col):txt(cx-w/2-6,cy+4,label,'m b','end',col);return {s,cx,cy,d}}
-const J=[jst(3,7,1,1,'J1','2 buttons + KY-040 (lid)','var(--chart-5)'),jst(12,3,1,1,'J2','power section','var(--chart-4)'),jst(18,3,1,1,'J3','USB-C port','var(--chart-6)')];
+const J=[jst(3,7,0,1,'J1','2 buttons + KY-040 (lid)','var(--chart-5)'),jst(12,3,0,1,'J2','power section','var(--chart-4)'),jst(18,3,0,1,'J3','USB-C port','var(--chart-6)')];
 J.forEach(j=>o+=j.s);
 o+=arrowUp(J[0].cx,J[0].cy-12,22,'to the lid: 2 buttons + KY-040','var(--chart-5)');
 o+=arrowUp(J[1].cx,J[1].cy-12,22,'power section','var(--chart-4)');
@@ -104,13 +104,13 @@ p+=R(0,50,29,30.6,`fill:#2e6b4a;stroke:#3d8b5e`);
 // female headers
 const fh=y=>R(y-1.25,y+1.25,30.6,39.1,'fill:#0b0b0b;stroke:#444');
 const rowY=r=>25+(8.5-r)*2.54;
-p+=fh(rowY(13))+fh(rowY(4))+fh(rowY(17));
+p+=fh(rowY(13))+fh(rowY(3))+fh(rowY(17));
 // ESP32
-p+=R(12.3,37.7,39.1,40.7,'fill:#121212;stroke:#666')+R(12.6,37.4,40.7,43.9,'fill:#b8bcc2;stroke:#888');
-p+=txt(EX(25),EZ(43.9)-6,'ESP32-S3','m b','middle');
+const ec=(rowY(3)+rowY(13))/2;p+=R(ec-14,ec+14,39.1,40.7,'fill:#121212;stroke:#666')+R(ec-9,ec+9,40.7,43.9,'fill:#b8bcc2;stroke:#888');
+p+=txt(EX(ec),EZ(43.9)-6,'ESP32-S3 (HW678)','m b','middle');
 // JST
 const jstS=(y,col,lab)=>R(y-2.9,y+2.9,30.6,37.6,`fill:${CREAM};stroke:#b5ad94`)+R(y-2.3,y+2.3,34,41,'fill:#f4f0e4;stroke:#c9c1a8')+`<line x1='${EX(y)}' y1='${EZ(41)}' x2='${EX(y)}' y2='${EZ(41)-6}' style='stroke:${col};stroke-width:4'/>`;
-const j4=rowY(15), j1=rowY(1);
+const j4=rowY(15), j1=rowY(0);
 p+=jstS(j4,'var(--chart-2)')+jstS(j1,'var(--chart-5)');
 p+=`<path d='M${EX(j4)} ${EZ(41)-6} C${EX(j4)} ${EZ(70)} ${EX(10)} ${EZ(80)} ${EX(12)} ${EZ(92)}' style='fill:none;stroke:var(--chart-2);stroke-width:4'/>`+txt(EX(12)-6,EZ(90),'J4 → RC522 (lid)','m b','end','var(--chart-2)');
 p+=`<path d='M${EX(j1)} ${EZ(41)-6} C${EX(j1)} ${EZ(65)} ${EX(46)} ${EZ(80)} ${EX(44)} ${EZ(92)}' style='fill:none;stroke:var(--chart-5);stroke-width:4'/>`+txt(EX(44)-6,EZ(90),'J1 → buttons, KY-040 (lid)','m b','end','var(--chart-5)');

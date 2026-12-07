@@ -34,7 +34,7 @@ All modules have pin headers in the right orientation and the speaker has wires.
 
 ### MAX98357A and microSD for the main board
 
-9. On the main board both modules stand upright in a female header, component side facing the speaker chamber. They need a **right-angle** header. If you have none left, bend straight pins 90° with flat-nose pliers before soldering.
+9. On the main board both modules stand upright in a female header, component side facing the speaker chamber. They need a **right-angle** header with the plastic strip on the **back** (the side without chips). Solder the short ends on the chip side. The module then stands in front of its socket, towards the board edge; the other way round it would hit J4. If you have no right-angle header left, bend straight pins 90° with flat-nose pliers before soldering.
 10. Before soldering, check that the labels read left to right match the female header on the board (see [board.md](../board.md)). Write down the pin order of both modules.
 
 ### Speaker
@@ -53,3 +53,4 @@ All modules have pin headers in the right orientation and the speaker has wires.
 - **Header on the wrong side of the RC522.** If the plastic strip ends up on the smooth back, the reader no longer lies flat under the lid.
 - **Header tilted.** On the first SD module the header leaned. The breadboard trick in step 7 prevents that.
 - **Modules for the board with straight headers.** They would lie flat in the female header and hit the ESP32 or the speaker chamber.
+- **Right-angle header on the chip side of U2 or U3.** That is correct for the RC522, but on the amp and the SD module it puts the module behind its socket, where it hits J4.

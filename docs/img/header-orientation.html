@@ -27,7 +27,7 @@ p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
 
 <h2>c) Final perfboard: modules stand upright in a female header</h2>
 <svg id="hc" viewBox="0 0 860 330"></svg>
-<p>Upright modules need a right-angle header, or straight pins bent 90° with pliers before soldering. The component side faces the speaker chamber. On the amp the green screw terminal sits on the chip side with its wire openings facing outward. The SD module is built the same way.</p>
+<p>Upright modules need a right-angle header, or straight pins bent 90° with pliers before soldering. The plastic strip goes on the back (no chips), the short ends are soldered on the chip side. The module then stands in front of its socket, towards the board edge, and leaves room for J4. The component side faces the speaker chamber. On the amp the green screw terminal sits on the chip side with its wire openings facing outward. The SD module is built the same way.</p>
 
 <script>
 const PCB='#24496d',PCBE='#4c8dff',PIN='#d9dde3',PLAS='#0b0c0e',PLASE='#6b7280',SOL='#aab1bb',CHIP='#0b0c0e',OK='#30a46c',BAD='#e5484d';
@@ -98,10 +98,10 @@ document.getElementById('hb').innerHTML=o})();
 o+=R(80,268,500,12,'fill:#c9a66b;stroke:#8a6d3b',1);
 for(let x=100;x<570;x+=25.4)o+=`<circle cx='${x}' cy='274' r='2.2' style='fill:#5c4520'/>`;
 o+=T(500,306,'perfboard','m b','middle');
-// female header on the perfboard
-o+=R(328,226,28,42,`fill:${PLAS};stroke:${PLASE};stroke-width:1.5`,1);
-o+=R(338,226,8,36,'fill:#2a2d33');
-o+=Ln(342,268,342,288,`stroke:${PIN};stroke-width:3`);
+// female header on the perfboard, behind the module (towards the ESP32)
+o+=R(388,226,28,42,`fill:${PLAS};stroke:${PLASE};stroke-width:1.5`,1);
+o+=R(398,226,8,36,'fill:#2a2d33');
+o+=Ln(402,268,402,288,`stroke:${PIN};stroke-width:3`);
 // module standing upright
 o+=R(366,50,12,170,`fill:${PCB};stroke:${PCBE};stroke-width:1.5`);
 // chip and screw terminal on the component side (left)
@@ -110,19 +110,19 @@ o+=R(330,50,36,34,'fill:#2f9e5a;stroke:#1f6b3c;stroke-width:1.5',2);
 o+=R(338,50,6,8,'fill:#0b0c0e')+R(352,50,6,8,'fill:#0b0c0e');
 o+=`<circle cx='334' cy='70' r='3' style='fill:#c0c6cf'/>`;
 o+=`<path d='M348 40 L348 22' style='stroke:var(--chart-1);stroke-width:2;marker-end:url(#arC)'/>`;
-// right-angle pin: short end through the module, plastic on the component side, bent leg down into the socket
-o+=plastic(350,190,16,22);
-o+=pinPath([[386,200],[342,200],[342,256]]);
-o+=`<path d='M378 191 L385 196 L385 204 L378 209 Z' style='fill:${SOL};stroke:#6b7280'/>`;
+// right-angle pin: plastic on the back, short end through the module and soldered on the chip side, bent leg down into the socket
+o+=plastic(378,190,16,22);
+o+=pinPath([[358,200],[402,200],[402,256]]);
+o+=`<path d='M366 191 L359 196 L359 204 L366 209 Z' style='fill:${SOL};stroke:#6b7280'/>`;
 // labels, left: component side
 o+=`<path d='M300 150 L230 150' style='stroke:var(--chart-6);stroke-width:2;marker-end:url(#arC2)'/>`;
 o+=T(120,145,'speaker chamber','l b','middle','var(--chart-6)')+T(120,163,'component side faces here','s','middle','var(--chart-6)');
 o+=lead(330,62,230,40,'green screw terminal on the chip side','end');
 o+=T(226,58,'wire openings face outward','s mut','end');
 o+=lead(352,134,240,100,'chip','end');
-o+=lead(350,206,240,200,'right-angle header,','end')+T(236,218,'plastic on the chip side','m','end');
-o+=lead(328,248,240,248,'female header on the perfboard','end');
-o+=lead(386,200,420,186,'short ends soldered','start')+T(424,204,'on the back','m');
+o+=lead(358,200,240,200,'short ends soldered','end')+T(236,218,'on the chip side','m','end');
+o+=lead(416,248,440,248,'female header on the perfboard','start');
+o+=lead(394,196,440,186,'right-angle header,','start')+T(444,204,'plastic on the back','m');
 o+=lead(378,100,420,100,'MAX98357A','start','m b')+T(424,118,'or SD module, upright','s mut');
 // inset: bending straight pins
 o+=R(600,40,250,190,'fill:var(--card);stroke:var(--border)',6);

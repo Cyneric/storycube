@@ -16,47 +16,54 @@ table{border-collapse:collapse;margin-top:8px}td,th{font-size:.8rem;border:1px s
 </head>
 <body>
 <h1>Storycube board 50 × 70 mm: assembly and wiring</h1>
-<p>Details and full wire list: <code>docs/board.md</code>.</p>
+<p>Positions use the labels printed on the board: columns 1–24, rows A–R. Details and full wire list: <code>docs/board.md</code>.</p>
 
 <h2>Top side: components</h2>
-<svg id="st" viewBox="0 0 702 560"></svg>
-<p>Looking down on the component side. ★ = mark this corner. The latches of the JST shrouded headers face the nearest edge (arrow). U2 and U3 will later stand upright in their female headers.</p>
+<svg id="st" viewBox="0 0 702 580"></svg>
+<p>Looking down on the labelled component side, "50X70MM" at the top. The ESP32 female headers sit in rows O and E (25.4 mm apart, wide clone). The latches of the JST shrouded headers face the nearest edge. U2 and U3 stand upright in their female headers.</p>
 
 <h2>Bottom side: wiring</h2>
-<svg id="sb" viewBox="0 0 702 560"></svg>
-<p>Board flipped like a book page: left and right are swapped, ★ is now at the top right. Silver = bare jumper across the pads. Coloured = insulated stranded wire (grey GND, red 3V3, yellow VBAT, blue signal). Dashed = later, battery measurement. Red crosses: these pads are in line, but do <b>not</b> connect them.</p>
+<svg id="sb" viewBox="0 0 702 580"></svg>
+<p>Board flipped like a book page: left and right are swapped, column 1 is now on the right. The underside has no labels, so count from the edge. Silver = bare jumper across the pads. Coloured = insulated stranded wire (grey GND, red 3V3, yellow VBAT, blue signal). Dashed = later, battery measurement. Red crosses: these pads are in line, but do <b>not</b> connect them.</p>
 <table>
 <tr><th>No.</th><th>From</th><th>To</th><th>No.</th><th>From</th><th>To</th></tr>
-<tr><td>G1</td><td>ESP GND (1,4)</td><td>J1 GND</td><td>V1</td><td>J2 3V3</td><td>J1 3V3</td></tr>
-<tr><td>G2</td><td>J1 GND</td><td>J2 GND</td><td>V2</td><td>J1 3V3</td><td>ESP 3V3 (1,13)</td></tr>
-<tr><td>G3</td><td>J2 GND</td><td>J3 GND</td><td>V3</td><td>ESP 3V3 (2,13)</td><td>J4 3V3</td></tr>
-<tr><td>G4</td><td>J3 GND</td><td>ESP GND (22,4)</td><td>V4</td><td>J4 3V3</td><td>U3 3V3</td></tr>
-<tr><td>G5</td><td>ESP GND (22,4)</td><td>ESP GND (22,13)</td><td>B1</td><td>J2 VBAT</td><td>U2 Vin</td></tr>
-<tr><td>G6</td><td>ESP GND (22,13)</td><td>U3 GND</td><td>S1</td><td>U2 LRC</td><td>IO5</td></tr>
-<tr><td>G7</td><td>U3 GND</td><td>J4 GND</td><td>S2</td><td>U2 BCLK</td><td>IO4</td></tr>
-<tr><td>G8</td><td>J4 GND</td><td>U2 GND</td><td>S3 / S4</td><td>U2 DIN / SD</td><td>IO6 / IO7</td></tr>
+<tr><td>G1</td><td>O2 ESP GND</td><td>R4 J1 GND</td><td>V1</td><td>R14 J2 3V3</td><td>R5 J1 3V3</td></tr>
+<tr><td>G2</td><td>R4 J1 GND</td><td>R15 J2 GND</td><td>V2</td><td>R5 J1 3V3</td><td>E2 ESP 3V3</td></tr>
+<tr><td>G3</td><td>R15 J2 GND</td><td>R19 J3 GND</td><td>V3</td><td>E3 ESP 3V3</td><td>C15 J4 3V3</td></tr>
+<tr><td>G4</td><td>R19 J3 GND</td><td>O23 ESP GND</td><td>V4</td><td>C15 J4 3V3</td><td>A16 U3 3V3</td></tr>
+<tr><td>G5</td><td>O23 ESP GND</td><td>E23 ESP GND</td><td>B1</td><td>R13 J2 VBAT</td><td>A8 U2 Vin</td></tr>
+<tr><td>G6</td><td>E23 ESP GND</td><td>A21 U3 GND</td><td>S1</td><td>A2 U2 LRC</td><td>E6 IO5</td></tr>
+<tr><td>G7</td><td>A21 U3 GND</td><td>C14 J4 GND</td><td>S2</td><td>A3 U2 BCLK</td><td>E5 IO4</td></tr>
+<tr><td>G8</td><td>C14 J4 GND</td><td>A7 U2 GND</td><td>S3 / S4</td><td>A4 DIN / A6 SD</td><td>E7 IO6 / E8 IO7</td></tr>
 </table>
 
 <script>
-const P=24,Y=r=>52+r*P;let M=false;const X=c=>74.5+(M?23-c:c)*P;
+// Internal grid: c = column - 1 (0..23), r = 0 for row R down to 17 for row A.
+const P=24,Y=r=>84+r*P;let M=false;const X=c=>74.5+(M?23-c:c)*P;
+const ROWS='RQPONMLKJIHGFEDCBA';
 const B=['GND','TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','GND','GND'];
 const A=['3V3','3V3','RST','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V','GND'];
-const C=[{id:'J1 controls',r:1,c:3,p:['GND','3V3','PREV','NEXT','SW','DT','CLK'],col:'var(--chart-5)',up:1},{id:'J2 power',r:1,c:12,p:['VBAT','3V3','GND'],col:'var(--chart-4)',up:1},{id:'J3 USB',r:1,c:18,p:['GND','D+','D-'],col:'var(--chart-6)',up:1},{id:'J4 RC522',r:15,c:8,p:['SCK','MISO','MOSI','SDA','RST','GND','3V3'],col:'var(--chart-2)',up:0},{id:'U2 MAX98357A',r:17,c:1,p:['LRC','BCLK','DIN','GAIN','SD','GND','Vin'],col:'var(--chart-1)',up:0},{id:'U3 microSD',r:17,c:15,p:['3V3','CS','MOSI','CLK','MISO','GND'],col:'var(--chart-3)',up:0}];
-const bare=[[5,1,5,4],[6,1,6,4],[7,1,7,4],[8,1,8,4],[9,1,9,4],[19,1,19,4],[20,1,20,4],[8,15,8,13],[9,15,9,13],[10,15,10,13],[11,15,11,13],[12,15,12,13],[16,17,16,13],[17,17,17,13],[18,17,18,13],[19,17,19,13]];
+const RB=3, RA=13; // ESP header rows O and E
+const C=[{id:'J1 controls',r:0,c:3,p:['GND','3V3','PREV','NEXT','SW','DT','CLK'],col:'var(--chart-5)',up:1},{id:'J2 power',r:0,c:12,p:['VBAT','3V3','GND'],col:'var(--chart-4)',up:1},{id:'J3 USB',r:0,c:18,p:['GND','D+','D-'],col:'var(--chart-6)',up:1},{id:'J4 RC522',r:15,c:8,p:['SCK','MISO','MOSI','SDA','RST','GND','3V3'],col:'var(--chart-2)',up:0},{id:'U2 MAX98357A',r:17,c:1,p:['LRC','BCLK','DIN','GAIN','SD','GND','Vin'],col:'var(--chart-1)',up:0},{id:'U3 microSD',r:17,c:15,p:['3V3','CS','MOSI','CLK','MISO','GND'],col:'var(--chart-3)',up:0}];
+const bare=[[5,0,5,RB],[6,0,6,RB],[7,0,7,RB],[8,0,8,RB],[9,0,9,RB],[19,0,19,RB],[20,0,20,RB],[8,15,8,RA],[9,15,9,RA],[10,15,10,RA],[11,15,11,RA],[12,15,12,RA],[16,17,16,RA],[17,17,17,RA],[18,17,18,RA],[19,17,19,RA]];
 const GN='#9aa0a6',V3='#e5484d',VB='#f5a524',SG='#4c8dff';
-const ins=[['G1',1,4,3,1,GN,.5],['G2',3,1,14,1,GN,-.9,.68],['G3',14,1,18,1,GN,-.8],['G4',18,1,22,4,GN,.8],['G5',22,4,22,13,GN,-.8],['G6',22,13,20,17,GN,.5],['G7',20,17,13,15,GN,.6],['G8',13,15,6,17,GN,.5,.7],['V1',13,1,4,1,V3,-1.6],['V2',4,1,1,13,V3,.8],['V3',2,13,14,15,V3,.6],['V4',14,15,15,17,V3,.3],['B1',12,1,7,17,VB,1],['S1',1,17,5,13,SG,.3,.3],['S2',2,17,4,13,SG,-.3],['S3',3,17,6,13,SG,.25],['S4',5,17,7,13,SG,.25]];
-const later=[['R3',3,10,7,17,VB,.5],['R4',5,10,1,4,GN,.5]];
-const nogo=[[4,1,4,4],[13,15,13,13],[14,15,14,13],[15,17,15,13],[20,17,20,13]];
-function base(){let o=`<rect x='20' y='20' width='661' height='472' rx='6' style='fill:var(--muted);stroke:var(--border)'/>`;[[39,39],[662,39],[39,473],[662,473]].forEach(([x,y])=>o+=`<circle cx='${x}' cy='${y}' r='10' style='fill:var(--background);stroke:var(--border)'/>`);for(let r=0;r<18;r++)for(let c=0;c<24;c++)o+=`<circle cx='${X(c)}' cy='${Y(r)}' r='2.2' style='fill:var(--border)'/>`;o+=`<text class='m b' x='${M?672:28}' y='34' text-anchor='${M?'end':'start'}' style='fill:var(--warning)'>★</text>`;o+=`<text class='m mut' x='350' y='14' text-anchor='middle'>↑ back wall (USB-C, switch)</text><text class='m mut' x='350' y='510' text-anchor='middle'>↓ speaker chamber</text>`;return o}
-function hdr(r,L,below,pad){let o='';L.forEach((l,i)=>{const c=i+1;o+=pad?`<circle cx='${X(c)}' cy='${Y(r)}' r='5' style='fill:var(--card);stroke:var(--foreground)'/>`:`<rect x='${X(c)-6}' y='${Y(r)-6}' width='12' height='12' style='fill:var(--foreground)'/>`;o+=`<text class='s mono' x='${X(c)}' y='${below?Y(r)+17:Y(r)-10}' text-anchor='middle'>${l}</text>`});o+=`<text class='s b' x='${M?X(0)+8:X(0)-4}' y='${Y(r)+3}' text-anchor='${M?'start':'end'}'>${r==4?'B':'A'}</text>`;return o}
+const ins=[['G1',1,RB,3,0,GN,.6],['G2',3,0,14,0,GN,-.9,.68],['G3',14,0,18,0,GN,-.8],['G4',18,0,22,RB,GN,.8],['G5',22,RB,22,RA,GN,-.8],['G6',22,RA,20,17,GN,.5],['G7',20,17,13,15,GN,.6],['G8',13,15,6,17,GN,.5,.7],['V1',13,0,4,0,V3,-1.6],['V2',4,0,1,RA,V3,.8],['V3',2,RA,14,15,V3,.6],['V4',14,15,15,17,V3,.3],['B1',12,0,7,17,VB,1],['S1',1,17,5,RA,SG,.3,.3],['S2',2,17,4,RA,SG,-.3],['S3',3,17,6,RA,SG,.25],['S4',5,17,7,RA,SG,.25]];
+const later=[['R3',3,10,7,17,VB,.5],['R4',5,10,1,RB,GN,.5]];
+const nogo=[[4,0,4,RB],[18,0,18,RB],[13,15,13,RA],[14,15,14,RA],[15,17,15,RA],[20,17,20,RA]];
+const by=Y(0)-32;
+function base(){let o=`<rect x='20' y='${by}' width='661' height='472' rx='6' style='fill:var(--muted);stroke:var(--border)'/>`;[[39,by+19],[662,by+19],[39,by+453],[662,by+453]].forEach(([x,y])=>o+=`<circle cx='${x}' cy='${y}' r='10' style='fill:var(--background);stroke:var(--border)'/>`);for(let r=0;r<18;r++)for(let c=0;c<24;c++)o+=`<circle cx='${X(c)}' cy='${Y(r)}' r='2.2' style='fill:var(--border)'/>`;
+for(let r=0;r<18;r++)o+=`<text class='m b mono' x='10' y='${Y(r)+4}' text-anchor='middle'>${ROWS[r]}</text>`;
+for(let c=0;c<24;c++)o+=`<text class='m b mono' x='${X(c)}' y='${by+488}' text-anchor='middle'>${c+1}</text>`;
+o+=`<text class='m mut' x='350' y='14' text-anchor='middle'>↑ back wall (USB-C, switch)</text><text class='m mut' x='350' y='${by+506}' text-anchor='middle'>↓ speaker chamber</text>`;return o}
+function hdr(r,L,below,pad){let o='';L.forEach((l,i)=>{const c=i+1;o+=pad?`<circle cx='${X(c)}' cy='${Y(r)}' r='5' style='fill:var(--card);stroke:var(--foreground)'/>`:`<rect x='${X(c)-6}' y='${Y(r)-6}' width='12' height='12' style='fill:var(--foreground)'/>`;o+=`<text class='s mono' x='${X(c)}' y='${below?Y(r)+17:Y(r)-10}' text-anchor='middle'>${l}</text>`});return o}
 function comps(pad){let o='';C.forEach(k=>{const xs=k.p.map((_,i)=>X(k.c+i));const x0=Math.min(...xs),x1=Math.max(...xs);if(!pad){o+=`<rect x='${x0-9}' y='${Y(k.r)-9}' width='${x1-x0+18}' height='18' rx='3' style='fill:none;stroke:${k.col};stroke-width:2'/>`;if(k.id[0]=='J')o+=`<text class='m b' x='${(x0+x1)/2}' y='${k.up?Y(k.r)-14:Y(k.r)+22}' text-anchor='middle' style='fill:${k.col}'>${k.up?'▲':'▼'} latch</text>`}k.p.forEach((n,i)=>{o+=`<circle cx='${X(k.c+i)}' cy='${Y(k.r)}' r='${pad?5:4}' style='fill:${pad?'var(--card)':k.col};stroke:${k.col};stroke-width:${pad?2:0}'/>`;o+=`<text class='s mono' x='${X(k.c+i)}' y='${k.up?(pad?Y(k.r)-9:Y(k.r)+20):(pad?Y(k.r)+17:Y(k.r)-12)}' text-anchor='middle'>${n}</text>`});o+=`<text class='m b' x='${(x0+x1)/2}' y='${k.up?Y(k.r)-27:Y(k.r)+34}' text-anchor='middle' style='fill:${k.col}'>${k.id}</text>`});return o}
 function curve([id,c1,r1,c2,r2,col,bend,t=.5],dash){const x1=74.5+c1*P,y1=Y(r1),x2=74.5+c2*P,y2=Y(r2);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;let cx=(x1+x2)/2+(-dy/L)*bend*P,cy=(y1+y2)/2+(dx/L)*bend*P;const mx=v=>M?74.5+23*P-(v-74.5):v;const ax=mx(x1),bx=mx(x2),qx=mx(cx);const tx=(1-t)**2*ax+2*t*(1-t)*qx+t*t*bx,ty=(1-t)**2*y1+2*t*(1-t)*cy+t*t*y2;const o=`<path d='M${ax} ${y1} Q${qx} ${cy} ${bx} ${y2}' style='fill:none;stroke:${col};stroke-width:3;stroke-linecap:round${dash?';stroke-dasharray:5 4':''}'/>`;tags+=`<rect x='${tx-11}' y='${ty-7}' width='22' height='13' rx='3' style='fill:var(--background);stroke:${col}'/><text class='s b' x='${tx}' y='${ty+3}' text-anchor='middle'>${id}</text>`;return o}
 let tags='';
-function drawTop(){M=false;let o=base();o+=`<rect x='${X(1)-14}' y='${Y(4)-14}' width='${X(22)-X(1)+28+34}' height='${Y(13)-Y(4)+28}' rx='5' style='fill:var(--card);fill-opacity:.45;stroke:var(--foreground);stroke-dasharray:5 3'/><text class='m b' x='${(X(1)+X(22))/2}' y='${Y(8)+4}' text-anchor='middle'>ESP32-S3 in 2 × 22-pin female headers</text><text class='s mut' x='${(X(1)+X(22))/2}' y='${Y(9)+4}' text-anchor='middle'>ESP32 USB ports on this side →</text>`;[[3,6,3,10,'R1'],[5,6,5,10,'R2']].forEach(([c1,r1,c2,r2,l])=>{o+=`<rect x='${X(c1)-6}' y='${Y(r1)-4}' width='12' height='${Y(r2)-Y(r1)+8}' rx='3' style='fill:none;stroke:var(--warning);stroke-dasharray:3 2'/><text class='s' x='${X(c1)}' y='${(Y(r1)+Y(r2))/2+3}' text-anchor='middle' style='fill:var(--warning)'>${l}</text>`});o+=`<text class='s' x='${X(4)}' y='${Y(11)+10}' text-anchor='middle' style='fill:var(--warning)'>later</text>`;o+=hdr(4,B,true,false)+hdr(13,A,false,false)+comps(false);return o}
-function drawBottom(){M=true;let o=base();bare.forEach(([c1,r1,c2,r2])=>{o+=`<line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#6b7280;stroke-width:7;stroke-linecap:round'/><line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#d9dde3;stroke-width:4;stroke-linecap:round'/>`});[[3,6,5,6],[4,6,4,4]].forEach(([c1,r1,c2,r2])=>o+=`<line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#d9dde3;stroke-width:4;stroke-dasharray:4 3'/>`);[[3,6,3,10],[5,6,5,10]].forEach(([c1,r1,c2,r2])=>o+=`<rect x='${X(c1)-5}' y='${Y(r1)-3}' width='10' height='${Y(r2)-Y(r1)+6}' rx='3' style='fill:none;stroke:var(--warning);stroke-dasharray:3 2'/>`);o+=hdr(4,B,true,true)+hdr(13,A,false,true)+comps(true);ins.forEach(w=>o+=curve(w,false));later.forEach(w=>o+=curve(w,true));nogo.forEach(([c1,r1,c2,r2])=>{const x=X(c1),y=(Y(r1)+Y(r2))/2;o+=`<path d='M${x-5} ${y-5} L${x+5} ${y+5} M${x+5} ${y-5} L${x-5} ${y+5}' style='stroke:var(--destructive);stroke-width:2.5'/>`});
+function drawTop(){M=false;let o=base();o+=`<rect x='${X(1)-16}' y='${Y(RB)-16}' width='${X(22)-X(1)+32+34}' height='${Y(RA)-Y(RB)+32}' rx='5' style='fill:var(--card);fill-opacity:.45;stroke:var(--foreground);stroke-dasharray:5 3'/><text class='m b' x='${(X(7)+X(22))/2}' y='${Y(8)+4}' text-anchor='middle'>ESP32-S3 (HW678) in 2 × 22-pin female headers, O2–O23 and E2–E23</text><text class='s mut' x='${(X(7)+X(22))/2}' y='${Y(9)+4}' text-anchor='middle'>antenna on the left, USB ports on the right →</text>`;[[3,6,3,10,'R1'],[5,6,5,10,'R2']].forEach(([c1,r1,c2,r2,l])=>{o+=`<rect x='${X(c1)-6}' y='${Y(r1)-4}' width='12' height='${Y(r2)-Y(r1)+8}' rx='3' style='fill:none;stroke:var(--warning);stroke-dasharray:3 2'/><text class='s' x='${X(c1)}' y='${(Y(r1)+Y(r2))/2+3}' text-anchor='middle' style='fill:var(--warning)'>${l}</text>`});o+=`<text class='s' x='${X(4)}' y='${Y(11)+10}' text-anchor='middle' style='fill:var(--warning)'>later</text>`;o+=hdr(RB,B,true,false)+hdr(RA,A,false,false)+comps(false);return o}
+function drawBottom(){M=true;let o=base();bare.forEach(([c1,r1,c2,r2])=>{o+=`<line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#6b7280;stroke-width:7;stroke-linecap:round'/><line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#d9dde3;stroke-width:4;stroke-linecap:round'/>`});[[3,6,5,6],[4,6,4,RB]].forEach(([c1,r1,c2,r2])=>o+=`<line x1='${X(c1)}' y1='${Y(r1)}' x2='${X(c2)}' y2='${Y(r2)}' style='stroke:#d9dde3;stroke-width:4;stroke-dasharray:4 3'/>`);[[3,6,3,10],[5,6,5,10]].forEach(([c1,r1,c2,r2])=>o+=`<rect x='${X(c1)-5}' y='${Y(r1)-3}' width='10' height='${Y(r2)-Y(r1)+6}' rx='3' style='fill:none;stroke:var(--warning);stroke-dasharray:3 2'/>`);o+=hdr(RB,B,true,true)+hdr(RA,A,false,true)+comps(true);ins.forEach(w=>o+=curve(w,false));later.forEach(w=>o+=curve(w,true));nogo.forEach(([c1,r1,c2,r2])=>{const x=X(c1),y=(Y(r1)+Y(r2))/2;o+=`<path d='M${x-5} ${y-5} L${x+5} ${y+5} M${x+5} ${y-5} L${x-5} ${y+5}' style='stroke:var(--destructive);stroke-width:2.5'/>`});
 // pin labels go on top of the wires so they stay readable
 const lab=o.match(/<text class='s mono'[^>]*>[^<]*<\/text>/g)||[];lab.forEach(l=>o=o.replace(l,''));return o+tags+lab.join('')}
-document.getElementById('st').innerHTML=drawTop();document.getElementById('sb').innerHTML=drawBottom();
+document.getElementById('st').innerHTML=drawTop();tags='';document.getElementById('sb').innerHTML=drawBottom();
 </script>
 </body>
 </html>

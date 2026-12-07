@@ -12,54 +12,60 @@ The MAX98357A and the microSD module stand upright in their female headers, comp
 
 ## Grid and orientation
 
-Coordinates are (column, row), seen from above on the component side. Columns 0–23 run left to right, rows 0–17 top to bottom. Row 0 faces the back wall, row 17 the speaker. Mark the top left corner on both sides with a pen before soldering.
+Positions use the labels printed on the top side of the board: columns 1–24 from left to right, rows A–R from bottom to top. Hold the board with "50X70MM" at the top: row R faces the back wall, row A the speaker chamber. A position like O5 means row O, column 5.
 
-Underside: flip the board like a book page (left and right swap, the back wall edge stays at the top). Column c is then mirrored to the right, rows stay the same.
+The underside has no labels. Flip the board like a book page (left and right swap, row R stays at the top): column 1 is then on the right, column 24 on the left. Count from the edge, or mark R1 on both sides with a pen.
+
+The ESP32 clone used here (HW678) has its pin rows 25.4 mm apart, 10 holes. The Espressif original has 22.86 mm. With the original, header B would move to row N and the jumpers from J1 and J3 would get one hole longer.
 
 ## Parts (top side)
 
-| Part | Position | Pins in column order |
+| Part | Position | Pins left to right |
 |---|---|---|
-| ESP32 header B, female header 22-pin | row 4, columns 1–22 | GND TX RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND GND |
-| ESP32 header A, female header 22-pin | row 13, columns 1–22 | 3V3 3V3 RST 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V GND |
-| J1 controls, JST-XH 7-pin | row 1, columns 3–9 | GND, 3V3, PREV, NEXT, SW, DT, CLK |
-| J2 power, JST-XH 3-pin | row 1, columns 12–14 | VBAT, 3V3, GND |
-| J3 USB data, JST-XH 3-pin | row 1, columns 18–20 | GND, D+, D- |
-| J4 RC522, JST-XH 7-pin | row 15, columns 8–14 | SCK, MISO, MOSI, SDA, RST, GND, 3V3 |
-| U2 MAX98357A, female header 7-pin, module stands | row 17, columns 1–7 | LRC, BCLK, DIN, GAIN, SD, GND, Vin |
-| U3 microSD, female header 6-pin, module stands | row 17, columns 15–20 | 3V3, CS, MOSI, CLK, MISO, GND |
-| R1, R2 100 kΩ (later) | R1 (3,6)–(3,10), R2 (5,6)–(5,10), lying under the ESP32 | |
+| ESP32 header B, female header 22-pin | O2–O23 | GND TX RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND GND |
+| ESP32 header A, female header 22-pin | E2–E23 | 3V3 3V3 RST 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V GND |
+| J1 controls, JST-XH 7-pin | R4–R10 | GND, 3V3, PREV, NEXT, SW, DT, CLK |
+| J2 power, JST-XH 3-pin | R13–R15 | VBAT, 3V3, GND |
+| J3 USB data, JST-XH 3-pin | R19–R21 | GND, D+, D- |
+| J4 RC522, JST-XH 7-pin | C9–C15 | SCK, MISO, MOSI, SDA, RST, GND, 3V3 |
+| U2 MAX98357A, female header 7-pin, module stands | A2–A8 | LRC, BCLK, DIN, GAIN, SD, GND, Vin |
+| U3 microSD, female header 6-pin, module stands | A16–A21 | 3V3, CS, MOSI, CLK, MISO, GND |
+| R1, R2 100 kΩ (later) | R1 L4–H4, R2 L6–H6, lying under the ESP32 | |
 
-The pin order of U2 and U3 is assumed. Read the labels on your own modules before wiring.
+The ESP32 sits with the antenna on the left and the USB sockets on the right. Columns 1 and 24 stay free in rows O and E.
 
-Insert the JST-XH headers with the latch towards the nearest board edge: up for J1–J3, down for J4.
+The pin order of U2 and U3 is read from the component side with the pins at the bottom. The U3 order is assumed. Read the labels on your own module before wiring.
+
+U2 and U3 need a right-angle header with the plastic on the back of the module (see [step 2](build-guide/02-pin-headers.md)). The module then stands in front of its socket, towards the board edge. The other way round it would stand behind the socket and hit J4.
+
+Insert the JST-XH headers with the latch towards the nearest board edge: up for J1–J3, down for J4. J1–J3 sit in the top row so that their plugs clear the ESP32, which reaches almost to row P.
 
 ## Wiring (underside)
 
 ### Bare jumpers
 
-Straight connections across neighboring pads. Strip a piece of silicone wire completely, twist and tin it, lay it over the pads and solder it at every hole.
+Straight connections across neighboring pads in one column. Strip a piece of silicone wire completely, twist and tin it, lay it over the pads and solder it at every hole.
 
 | From | To | Signal |
 |---|---|---|
-| (5,1) J1 PREV | (5,4) IO2 | Back button |
-| (6,1) J1 NEXT | (6,4) IO42 | Next button |
-| (7,1) J1 SW | (7,4) IO41 | Encoder button |
-| (8,1) J1 DT | (8,4) IO40 | Encoder B |
-| (9,1) J1 CLK | (9,4) IO39 | Encoder A |
-| (19,1) J3 D+ | (19,4) IO20 | USB D+ |
-| (20,1) J3 D- | (20,4) IO19 | USB D- |
-| (8,15) J4 SCK | (8,13) IO15 | |
-| (9,15) J4 MISO | (9,13) IO16 | |
-| (10,15) J4 MOSI | (10,13) IO17 | |
-| (11,15) J4 SDA | (11,13) IO18 | |
-| (12,15) J4 RST | (12,13) IO8 | |
-| (16,17) U3 CS | (16,13) IO10 | |
-| (17,17) U3 MOSI | (17,13) IO11 | |
-| (18,17) U3 CLK | (18,13) IO12 | |
-| (19,17) U3 MISO | (19,13) IO13 | |
+| R6 J1 PREV | O6 IO2 | Back button |
+| R7 J1 NEXT | O7 IO42 | Next button |
+| R8 J1 SW | O8 IO41 | Encoder button |
+| R9 J1 DT | O9 IO40 | Encoder B |
+| R10 J1 CLK | O10 IO39 | Encoder A |
+| R20 J3 D+ | O20 IO20 | USB D+ |
+| R21 J3 D- | O21 IO19 | USB D- |
+| C9 J4 SCK | E9 IO15 | |
+| C10 J4 MISO | E10 IO16 | |
+| C11 J4 MOSI | E11 IO17 | |
+| C12 J4 SDA | E12 IO18 | |
+| C13 J4 RST | E13 IO8 | |
+| A17 U3 CS | E17 IO10 | |
+| A18 U3 MOSI | E18 IO11 | |
+| A19 U3 CLK | E19 IO12 | |
+| A20 U3 MISO | E20 IO13 | |
 
-Do not connect these, even though they line up in the same column: (4,1) J1 3V3 with (4,4) IO1, (13,15) J4 GND with (13,13) IO3, (14,15) J4 3V3 with (14,13) IO46, (15,17) U3 3V3 with (15,13) IO9, (20,17) U3 GND with (20,13) IO14.
+Do not connect these, even though they line up in the same column: R5 J1 3V3 with O5 IO1, R19 J3 GND with O19 IO21, C14 J4 GND with E14 IO3, C15 J4 3V3 with E15 IO46, A16 U3 3V3 with E16 IO9, A21 U3 GND with E21 IO14.
 
 ### Insulated wires
 
@@ -67,34 +73,34 @@ Silicone wire, stripped only at the ends. Colors: GND black, 3V3 red, VBAT yello
 
 | No. | From | To | Net |
 |---|---|---|---|
-| G1 | (1,4) ESP GND | (3,1) J1 GND | GND |
-| G2 | (3,1) J1 GND | (14,1) J2 GND | GND |
-| G3 | (14,1) J2 GND | (18,1) J3 GND | GND |
-| G4 | (18,1) J3 GND | (22,4) ESP GND | GND |
-| G5 | (22,4) ESP GND | (22,13) ESP GND | GND |
-| G6 | (22,13) ESP GND | (20,17) U3 GND | GND |
-| G7 | (20,17) U3 GND | (13,15) J4 GND | GND |
-| G8 | (13,15) J4 GND | (6,17) U2 GND | GND |
-| V1 | (13,1) J2 3V3 | (4,1) J1 3V3 | 3V3 |
-| V2 | (4,1) J1 3V3 | (1,13) ESP 3V3 | 3V3 |
-| V3 | (2,13) ESP 3V3 | (14,15) J4 3V3 | 3V3 |
-| V4 | (14,15) J4 3V3 | (15,17) U3 3V3 | 3V3 |
-| B1 | (12,1) J2 VBAT | (7,17) U2 Vin | VBAT |
-| S1 | (1,17) U2 LRC | (5,13) IO5 | signal |
-| S2 | (2,17) U2 BCLK | (4,13) IO4 | signal |
-| S3 | (3,17) U2 DIN | (6,13) IO6 | signal |
-| S4 | (5,17) U2 SD | (7,13) IO7 | signal |
+| G1 | O2 ESP GND | R4 J1 GND | GND |
+| G2 | R4 J1 GND | R15 J2 GND | GND |
+| G3 | R15 J2 GND | R19 J3 GND | GND |
+| G4 | R19 J3 GND | O23 ESP GND | GND |
+| G5 | O23 ESP GND | E23 ESP GND | GND |
+| G6 | E23 ESP GND | A21 U3 GND | GND |
+| G7 | A21 U3 GND | C14 J4 GND | GND |
+| G8 | C14 J4 GND | A7 U2 GND | GND |
+| V1 | R14 J2 3V3 | R5 J1 3V3 | 3V3 |
+| V2 | R5 J1 3V3 | E2 ESP 3V3 | 3V3 |
+| V3 | E3 ESP 3V3 | C15 J4 3V3 | 3V3 |
+| V4 | C15 J4 3V3 | A16 U3 3V3 | 3V3 |
+| B1 | R13 J2 VBAT | A8 U2 Vin | VBAT |
+| S1 | A2 U2 LRC | E6 IO5 | signal |
+| S2 | A3 U2 BCLK | E5 IO4 | signal |
+| S3 | A4 U2 DIN | E7 IO6 | signal |
+| S4 | A6 U2 SD | E8 IO7 | signal |
 
-Unused: (4,17) U2 GAIN, (21,13) ESP 5V.
+Unused: A5 U2 GAIN, E22 ESP 5V.
 
 ### Later: battery measurement
 
 | No. | From | To |
 |---|---|---|
-| bare | (3,6) – (4,6) – (5,6) | divider midpoint |
-| bare | (4,6) – (4,5) – (4,4) | midpoint to IO1 |
-| R3 | (3,10) R1 | (7,17) U2 Vin, VBAT |
-| R4 | (5,10) R2 | (1,4) ESP GND |
+| bare | L4 – L5 – L6 | divider midpoint |
+| bare | L5 – M5 – N5 – O5 | midpoint to IO1 |
+| R3 | H4 R1 | A8 U2 Vin, VBAT |
+| R4 | H6 R2 | O2 ESP GND |
 
 ## Cables to parts off the board
 
@@ -135,12 +141,11 @@ Only connect the converter once it measures 3.2–3.4 V.
 
 ## Order
 
-1. Mark the corner (top left, both sides).
-2. ESP32 female headers: plug both headers onto the ESP32, set it on the board, solder the two corner pins of each header, pull the ESP32 off, solder the rest.
-3. Female headers for U2 and U3, then J1–J4.
-4. Bare jumpers.
-5. Insulated wires, GND first, then 3V3, VBAT, and S1–S4 last.
-6. Check with the multimeter, without the ESP32 and without modules: continuity for every row of the tables. No continuity between GND, 3V3 and VBAT. No continuity between neighboring jumpers.
-7. Trim protruding pins and wire ends on the underside, the board sits above the battery.
+1. ESP32 female headers: plug both headers onto the ESP32, set it into O2–O23 and E2–E23, solder the two corner pins of each header, pull the ESP32 off, solder the rest.
+2. Female headers for U2 (A2–A8) and U3 (A16–A21), then J1–J4.
+3. Bare jumpers.
+4. Insulated wires, GND first, then 3V3, VBAT, and S1–S4 last.
+5. Check with the multimeter, without the ESP32 and without modules: continuity for every row of the tables. No continuity between GND, 3V3 and VBAT. No continuity between neighboring jumpers.
+6. Trim protruding pins and wire ends on the underside, the board sits above the battery.
 
 While J2 is connected and the box is switched on, do not power the ESP32 through its own USB socket as well. Switch the box off to flash through `COM`.

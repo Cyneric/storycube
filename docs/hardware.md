@@ -4,7 +4,7 @@
 
 | Component | Purpose | Notes |
 |---|---|---|
-| ESP32-S3 DevKitC-1 N16R8 | Controller, USB drive | 16 MB flash, 8 MB octal PSRAM. Two USB-C sockets: "USB" (native USB, for drive mode) and "COM" (UART, for flashing and the serial console). No charger IC on board, the regulator is an AMS1117. |
+| ESP32-S3 DevKitC-1 N16R8 | Controller, USB drive | 16 MB flash, 8 MB octal PSRAM. Two USB-C sockets: "USB" (native USB, for drive mode) and "COM" (UART, for flashing and the serial console). No charger IC on board, the regulator is an AMS1117. The clone used here (diymore, marked HW678 on the back) has its pin rows 25.4 mm apart, not 22.86 mm like the Espressif original. |
 | MAX98357A | I2S amplifier, mono, 3 W | Vin 2.5–5.5 V. GAIN unconnected = 9 dB. The SD pin switches the amp off and is wired to a GPIO. |
 | Speaker 5.1 cm, 4 Ω | Sound | Needs a sealed volume of about 150–300 ml. |
 | RC522 | RFID reader, 13.56 MHz | Clone chips report version 0x82, 0x88 or 0xB2, which is fine. Reads reliably through 4 mm. |
