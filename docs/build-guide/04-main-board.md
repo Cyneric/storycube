@@ -1,6 +1,6 @@
 # Step 4: Main board
 
-In progress. The ESP32 female headers (steps 1–3 below) are done on the real board; everything after that is written from the plan.
+In progress. Steps 5–9 (all female headers and JST-XH headers) are done on two real boards. Steps 10 onward are written from the plan, not yet carried out.
 
 ## Goal
 
@@ -35,8 +35,27 @@ All positions use the labels printed on the board, as defined in [board.md](../b
 7. Solder only the two corner pins of each header, pull the ESP32 off, solder the remaining pins. This keeps the spacing right.
 8. Female headers for U2 (7-pin, A2–A8) and U3 (6-pin, A16–A21). Solder one pin, align, then the rest.
 9. JST-XH headers: J1 7-pin in R4–R10, J2 3-pin in R13–R15, J3 3-pin in R19–R21, J4 7-pin in C9–C15. The latch points up for J1–J3 and down for J4. Solder these before any wires, they are the tallest parts and hard to reach later.
-10. Turn the board over like a book page. R1 is now top right.
-11. Bare jumpers from the table in [board.md](../board.md): strip a piece of silicone wire completely, twist and tin it until stiff, lay it over the pads and solder it at every hole. Pull it tight so it does not sag towards the neighboring jumper.
+### Before the wiring
+
+Check these on the bare board before any wire goes on:
+
+- Count the holes next to each part: U2 in A2–A8 (A1 free), U3 in A16–A21 (A22–A24 free), J1–J3 and J4 as listed above. On photos a part often looks one hole off; only counting on the board is reliable.
+- Wash off flux residue with isopropyl alcohol and an old toothbrush, then check neighboring pins of U3 and J4 for continuity. There must be none.
+- Plug the ESP32 in. It must seat fully without touching J1–J4.
+
+### Underside
+
+10. Turn the board over like a book page. R1 is now top right. The underside has no labels: **column X is the X-th hole counted from the right edge**, rows stay the same (R at the top, A at the bottom).
+11. Bare jumpers from the table in [board.md](../board.md), each straight down one column:
+
+    | Columns (count from the right) | From → to |
+    |---|---|
+    | 6, 7, 8, 9, 10 | R → O (J1 to the ESP32) |
+    | 20, 21 | R → O (J3 to the ESP32) |
+    | 9, 10, 11, 12, 13 | C → E (J4 to the ESP32) |
+    | 17, 18, 19, 20 | A → E (U3 to the ESP32) |
+
+    Strip a piece of silicone wire completely, twist and tin it until stiff, lay it over the pads, solder both ends first, then every pad in between. Pull it tight so it does not sag towards the neighboring jumper. Leave out columns 5 and 19 between R and O, 14 and 15 between C and E, and 16 and 21 between A and E, even though they line up.
 12. Insulated wires, in this order: G1–G8 (GND), V1–V4 (3V3), B1 (VBAT), S1–S4 (signals). Strip about 3 mm at each end and solder into the hole next to the pin or directly onto the pin.
 13. Trim protruding pin ends and wire ends on the underside. The board sits 7 mm above the battery.
 
@@ -58,3 +77,4 @@ Then plug in the ESP32 only, connect USB at `COM`, and flash `test_tone`. The ES
 - **Mirrored underside.** Every wire on the underside goes to the mirrored column. Always check against the marked corner.
 - **Female headers too close together.** On the first build the headers went into rows N and E for the original ESP32 spacing. The HW678 clone needs O and E; one header had to be desoldered.
 - **A bare jumper touches its neighbor.** Neighboring columns are only 2.54 mm apart.
+- **Flux spread across the pads.** On one of the first two boards flux and solder ran over several pads around U3 and J4. Clean it off before testing, residue hides bridges.
