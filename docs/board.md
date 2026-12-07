@@ -44,7 +44,7 @@ Insert the JST-XH headers with the latch towards the nearest board edge: up for 
 
 ### Bare jumpers
 
-Straight connections across neighboring pads in one column. Strip a piece of silicone wire completely, twist and tin it, lay it over the pads and solder it at every hole.
+Straight connections across neighboring pads in one column, all on the underside. Column X is the X-th hole counted from the right edge there. Strip a piece of silicone wire completely, twist and tin it, lay it over the pads and solder it at every hole.
 
 | From | To | Signal |
 |---|---|---|
@@ -67,31 +67,40 @@ Straight connections across neighboring pads in one column. Strip a piece of sil
 
 Do not connect these, even though they line up in the same column: R5 J1 3V3 with O5 IO1, R19 J3 GND with O19 IO21, C14 J4 GND with E14 IO3, C15 J4 3V3 with E15 IO46, A16 U3 3V3 with E16 IO9, A21 U3 GND with E21 IO14.
 
+### Bare runs and hold points
+
+Longer bare connections run along free pads. Each run is soldered at both ends, at every corner and at the hold points listed. Hold points are free pads where the wire gets a small dot of solder so it lies flat and cannot drift towards its neighbor.
+
+| Run | Path | Hold points | Net |
+|---|---|---|---|
+| GND top | R15 – Q15 – Q19 – R19 | Q15, Q17, Q19 | GND |
+| GND rail | Q22 – Q24, then column 24 down to A24; branches O24–O23, E24–E23, A24–A21 | Q24, N24, K24, H24, C24, A24, A22 | GND |
+| GND bottom | A7 – B7 – B14 – C14 | B7, B10, B12, B14 | GND |
+| 3V3 rail | R5 – Q5 – Q1, then column 1 down to G1, row G to G15; branch G2–E2 | Q5, Q3, Q1, N1, K1, G1, G4, G8, G12 | 3V3 |
+| 3V3 bottom | C15 – C16 – B16 – A16 | C16, B16 | 3V3 |
+| S3 DIN | A4 – D4 – D7 – E7 | C4, D4, D7 | signal |
+| S4 SD | A6 – C6 – C8 – E8 | B6, C6, C8 | signal |
+
+Hold points on the straight jumpers: P for R → O, C for A → E. C → E needs none.
+
+The bare runs pass close to pins of other nets: Q4 under R4 (J1 GND), O1 next to O2 (ESP GND), G4 and G6 under the later resistor legs H4 and H6, C16 and B16 next to the U3 jumper in column 17. Keep the solder on those pads small and check for bridges.
+
 ### Insulated wires
 
-Silicone wire, stripped only at the ends. Colors: GND black, 3V3 red, VBAT yellow, signals white or blue.
+Insulated wires cross the bare runs. They are soldered only at their two ends and held flat with a dab of hot glue or a strip of Kapton tape at the marked points (white squares in the drawing). Colors: GND black, 3V3 red, VBAT yellow, signals white or blue.
 
-| No. | From | To | Net |
-|---|---|---|---|
-| G1 | O2 ESP GND | R4 J1 GND | GND |
-| G2 | R4 J1 GND | R15 J2 GND | GND |
-| G3 | R15 J2 GND | R19 J3 GND | GND |
-| G4 | R19 J3 GND | O23 ESP GND | GND |
-| G5 | O23 ESP GND | E23 ESP GND | GND |
-| G6 | E23 ESP GND | A21 U3 GND | GND |
-| G7 | A21 U3 GND | C14 J4 GND | GND |
-| G8 | C14 J4 GND | A7 U2 GND | GND |
-| V1 | R14 J2 3V3 | R5 J1 3V3 | 3V3 |
-| V2 | R5 J1 3V3 | E2 ESP 3V3 | 3V3 |
-| V3 | E3 ESP 3V3 | C15 J4 3V3 | 3V3 |
-| V4 | C15 J4 3V3 | A16 U3 3V3 | 3V3 |
-| B1 | R13 J2 VBAT | A8 U2 Vin | VBAT |
-| S1 | A2 U2 LRC | E6 IO5 | signal |
-| S2 | A3 U2 BCLK | E5 IO4 | signal |
-| S3 | A4 U2 DIN | E7 IO6 | signal |
-| S4 | A6 U2 SD | E8 IO7 | signal |
+| No. | From | Route | To | Net |
+|---|---|---|---|---|
+| G1 | R4 J1 GND | along the top edge, above row R | R15 J2 GND | GND |
+| G2 | Q19 | short hop over the D+/D- jumpers (columns 20, 21) | Q22 | GND |
+| G3 | C14 J4 GND | up to D14, along row D | D24, GND rail | GND |
+| V1 | R14 J2 3V3 | down to P14, along row P | Q5, 3V3 rail | 3V3 |
+| V2 | G15, end of the 3V3 rail | straight down over E15 | C15 J4 3V3 | 3V3 |
+| B1 | R13 J2 VBAT | down column 13 to row H, left to between columns 8 and 9, down | A8 U2 Vin | VBAT |
+| S1 | A2 U2 LRC | up column 2, right between rows D and E | E6 IO5 | signal |
+| S2 | A3 U2 BCLK | up column 3, right between rows C and D | E5 IO4 | signal |
 
-Unused: A5 U2 GAIN, E22 ESP 5V.
+Unused: A5 U2 GAIN, E22 ESP 5V. O2, O22 (GND) and E3 (3V3) stay unconnected on the board; the ESP32 joins them internally.
 
 ### Later: battery measurement
 
@@ -99,8 +108,8 @@ Unused: A5 U2 GAIN, E22 ESP 5V.
 |---|---|---|
 | bare | L4 – L5 – L6 | divider midpoint |
 | bare | L5 – M5 – N5 – O5 | midpoint to IO1 |
-| R3 | H4 R1 | A8 U2 Vin, VBAT |
-| R4 | H6 R2 | O2 ESP GND |
+| R3 | H4 R1 | A8 U2 Vin, VBAT (insulated, between columns 7 and 8) |
+| R4 | H6 R2 | O2 ESP GND (insulated) |
 
 ## Cables to parts off the board
 
@@ -144,8 +153,9 @@ Only connect the converter once it measures 3.2–3.4 V.
 1. ESP32 female headers: plug both headers onto the ESP32, set it into O2–O23 and E2–E23, solder the two corner pins of each header, pull the ESP32 off, solder the rest.
 2. Female headers for U2 (A2–A8) and U3 (A16–A21), then J1–J4.
 3. Bare jumpers.
-4. Insulated wires, GND first, then 3V3, VBAT, and S1–S4 last.
-5. Check with the multimeter, without the ESP32 and without modules: continuity for every row of the tables. No continuity between GND, 3V3 and VBAT. No continuity between neighboring jumpers.
-6. Trim protruding pins and wire ends on the underside, the board sits above the battery.
+4. Bare runs (GND, 3V3, S3, S4) with their hold points.
+5. Insulated wires last: G1–G3, V1, V2, B1, S1, S2.
+6. Check with the multimeter, without the ESP32 and without modules: continuity for every row of the tables. No continuity between GND, 3V3 and VBAT. No continuity between neighboring jumpers.
+7. Trim protruding pins and wire ends on the underside, the board sits above the battery.
 
 While J2 is connected and the box is switched on, do not power the ESP32 through its own USB socket as well. Switch the box off to flash through `COM`.

@@ -56,8 +56,9 @@ Check these on the bare board before any wire goes on:
     | 17, 18, 19, 20 | A → E (U3 to the ESP32) |
 
     Strip a piece of silicone wire completely, twist and tin it until stiff, lay it over the pads, solder both ends first, then every pad in between. Pull it tight so it does not sag towards the neighboring jumper. Leave out columns 5 and 19 between R and O, 14 and 15 between C and E, and 16 and 21 between A and E, even though they line up.
-12. Insulated wires, in this order: G1–G8 (GND), V1–V4 (3V3), B1 (VBAT), S1–S4 (signals). Strip about 3 mm at each end and solder into the hole next to the pin or directly onto the pin.
-13. Trim protruding pin ends and wire ends on the underside. The board sits 7 mm above the battery.
+12. Bare runs from [board.md](../board.md): GND top, GND rail, GND bottom, 3V3 rail, 3V3 bottom, S3, S4. Lay the wire along the path, solder both ends, then every corner and every hold point (orange dots in the drawing). Do one run, check it against its neighbors, then the next.
+13. Insulated wires last, in this order: G1–G3 (GND), V1, V2 (3V3), B1 (VBAT), S1, S2 (signals). Strip about 3 mm at each end, solder only the ends, lay the wire along its route and fix it with a dab of hot glue or Kapton tape at the white squares.
+14. Trim protruding pin ends and wire ends on the underside. The board sits 7 mm above the battery.
 
 R1 and R2 for the battery measurement come later, when the resistors have arrived. Their holes stay free.
 
