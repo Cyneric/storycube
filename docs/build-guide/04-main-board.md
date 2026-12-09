@@ -1,6 +1,6 @@
 # Step 4: Main board
 
-In progress. Steps 5–9 (all female headers and JST-XH headers) are done on two real boards. Steps 10 onward are written from the plan, not yet carried out.
+Done on two real boards up to and including the continuity check. The first power-up with the ESP32 and the modules is not yet carried out. The insulated wires were laid in loose arcs and the whole underside covered with Kapton tape instead of glue dots; that works too.
 
 ## Goal
 
