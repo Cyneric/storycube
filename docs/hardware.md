@@ -60,7 +60,7 @@ In the finished box:
 - Battery: 18650 pack 1S2P, 3.7 V, 5200 mAh. At about 250 mA that is roughly 20 hours. The current draw is an estimate until it is measured on the prototype.
 - Charger: TP4056 with protection (DW01), 1 A. The battery goes to `B+`/`B-`, the box to `OUT+`/`OUT-`. Every USB charger delivers 1 A, so a faster charger brings nothing.
 - The module has no load sharing. If the box plays while charging, the module never finishes the charge cleanly. Switch the box off to charge.
-- A buck-boost module (VGOL, SEPIC, 3–15 V to 3.3 V) feeds 3V3 directly: input from `OUT+` behind the switch, output to 3V3. The AMS1117 on the ESP32 board drops too much voltage for battery use.
+- A buck-boost module (XL63070, a TPS63070 clone, 2–16 V in, output set to 3.3 V by solder jumper) feeds 3V3 directly: `VIN` from `OUT+` behind the switch, `VOUT` to 3V3, `GND` to the common ground. The AMS1117 on the ESP32 board drops too much voltage for battery use. A VGOL SEPIC module (3–15 V to 3.3 V) is kept as a spare.
 - The MAX98357A runs directly from `OUT+`, with a 470 µF electrolytic capacitor.
 - A 2× 100 kΩ divider from `OUT+` to GPIO 1 measures the battery voltage.
 - A real power switch sits between `OUT+` and the rest of the box.

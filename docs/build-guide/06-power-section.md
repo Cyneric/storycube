@@ -11,7 +11,7 @@ The box runs from its battery, charges through the USB-C socket on the back wall
 - 18650 pack 1S2P with JST-PH plug
 - TP4056 USB-C charger module with protection (six pads)
 - USB-C breakout (VISSQH)
-- 3.3 V buck-boost converter (VGOL, or the TPS63070 spare)
+- 3.3 V buck-boost converter XL63070 (TPS63070 clone), pads `VIN`, `GND`, `VOUT`, `GND`, `EN`, jumpers `9V`/`5V`/`3V3`. The VGOL module is the fallback.
 - Round rocker switch
 - 2× 5.1 kΩ resistors, only if the breakout lacks them
 - 470 µF electrolytic capacitor, at least 10 V (optional, can be added later)
@@ -24,8 +24,8 @@ The box runs from its battery, charges through the USB-C socket on the back wall
 
 1. **Battery polarity.** DC voltage mode, probes on the two contacts of the PH plug. With red on plus the meter shows 3.6–4.2 V, a minus sign means the probes are swapped. Mark plus on the plug.
 2. **CC resistors.** Resistance mode on the USB-C breakout: CC1 to G and CC2 to G. About 5.1 kΩ on both means fine. If the meter shows open (OL), solder a 5.1 kΩ resistor from CC1 to G and one from CC2 to G.
-3. **Converter at 5 V.** Connect IN+ and IN- to 5V and GND of the expansion board, nothing on the output. OUT+ to OUT- must read 3.2–3.4 V. Anything else: do not use this module.
-4. **TPS63070 spare only.** The output is set by solder jumpers marked `9V`, `5V`, `3V3`. Only `3V3` may be closed. If `9V` is bridged from the factory, open it with desoldering braid and close `3V3`. 9 V on the 3V3 pin destroys the ESP32. If the output reads nothing, the `EN` pad may need a bridge to VIN.
+3. **Converter output jumper.** Look at the solder jumpers marked `9V`, `5V`, `3V3` under a magnifier. Only `3V3` may be closed. If `9V` or `5V` is bridged from the factory, open it with desoldering braid and close `3V3` with a dot of solder. 9 V on the 3V3 pin destroys the ESP32.
+4. **Converter at 5 V.** Connect `VIN` and `GND` to 5V and GND of the expansion board, nothing on the output. `VOUT` to `GND` must read 3.2–3.4 V. If it reads nothing, the `EN` pad may need a bridge to `VIN`. Anything else: do not use this module.
 
 ## Steps
 
@@ -33,9 +33,9 @@ The box runs from its battery, charges through the USB-C socket on the back wall
 6. Solder the charger side of K6 to `B+` and `B-` of the TP4056.
 7. USB-C breakout `V` to TP4056 `IN+`, breakout `G` to TP4056 `IN-`. The TP4056's own USB socket stays unused.
 8. TP4056 `OUT+` to switch contact 1.
-9. Switch contact 2 is the VBAT node. Connect converter `IN+`, the capacitor's plus lead and the VBAT wire of cable K3 there.
-10. TP4056 `OUT-` is the GND node. Connect converter `IN-`, the capacitor's minus lead and the GND wire of K3 there.
-11. Converter `OUT+` to the 3V3 wire of K3. Converter `OUT-` stays unused, its ground comes through `IN-`.
+9. Switch contact 2 is the VBAT node. Connect converter `VIN`, the capacitor's plus lead and the VBAT wire of cable K3 there.
+10. TP4056 `OUT-` is the GND node. Connect converter `GND` (input side), the capacitor's minus lead and the GND wire of K3 there.
+11. Converter `VOUT` to the 3V3 wire of K3. The second `GND` pad next to `VOUT` stays unused, it is the same ground.
 12. Mount the breakout in the back wall pocket with two M2 × 8 mm screws and nuts, and the switch in its hole. Solder the wires to the breakout only after it sits in the wall.
 13. Repeat check 3 with the battery as input (switch on, K3 not plugged in): 3.3 V at the converter output.
 14. Plug K3 into J2.

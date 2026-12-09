@@ -36,8 +36,8 @@ As of December 7, 2026. Prices are approximate Amazon prices at the time of orde
 | [x] | Battery | OWOAOOwl 2× 18650 pack 1S2P, 3.7 V, 5200 mAh, JST-PH 2.0, 70 × 37.5 × 19 mm including the cable exit. Lasts about 20 h at room volume. The second pack is a spare, never connect both in parallel | ordered | 17.99 |
 | [x] | Charger module | Aideepen 6× TP4056 USB-C, 1 A, with short-circuit and over-discharge protection. A full charge takes about 6 h | ordered | 7.29 |
 | [x] | USB-C breakout | VISSQH 10× USB-C breakout with screw flange, pads V, D-, D+, G and CC1/CC2. The only socket on the box, for charging and data. Measure CC1 and CC2 against G: if the 5.1 kΩ resistors are missing, solder one to each | ordered | 5.99 |
-| [x] | 3.3 V converter | VGOL 3× DC-DC buck-boost (SEPIC), 3–15 V to 3.3 V. Replaces the ME6211, which is only sold as a bare SOT-23 chip. Measure the output at 5 V input first, only use it at 3.2–3.4 V | ordered | 12.08 |
-| [x] | 3.3 V converter (spare) | XL63070/TPS63070 buck-boost from roboter-bausatz (eBay). Output set by solder jumper: close only `3V3`, keep `9V` and `5V` open. Measure the output before connecting | ordered | 6.94 |
+| [x] | 3.3 V converter (spare) | VGOL 3× DC-DC buck-boost (SEPIC), 3–15 V to 3.3 V. Reliability unknown, kept as a fallback. Measure the output at 5 V input first, only use it at 3.2–3.4 V | delivered | 12.08 |
+| [x] | 3.3 V converter | XL63070/TPS63070 buck-boost (roboter-bausatz, eBay), used in the box. Output set by solder jumper: close only `3V3`, keep `9V` and `5V` open. Measure the output before connecting | delivered | 6.94 |
 | [x] | Power switch | LILIKAI 5× round rocker switch with wires, mounting hole about 20 mm | ordered | 5.99 |
 | [ ] | M2 screws | 2× M2 × 8 mm with nuts for the USB-C breakout, its holes are 2.1 mm | `M2 screws nuts assortment` | 7 |
 | [ ] | Resistors | 2× 100 kΩ for the voltage divider, 2× 5.1 kΩ as spares for the CC pins | `resistor assortment 1/4W metal film` | 8 |
