@@ -43,7 +43,7 @@ The enclosure was printed on an Elegoo Centauri Carbon 2, but any printer with a
 |---|---|
 | Breadboard prototype | works: cards play their folders, pause and resume, the position is saved per card, the buttons work. The rotary encoder is not tested yet |
 | Enclosure | body, lid and small parts printed, heat-set inserts set. Speaker chamber v2 and the TPU bumpers still to print |
-| Main board | planned, see [board.md](docs/board.md) |
+| Main board | two boards built and checked. Amp and SD module play on both (`test_tone`, `test_sd`), the RC522 waits for cable K2 |
 | Power section | parts on hand, not built |
 | Firmware still open | USB drive mode, voice prompts, auto power-off, low battery warning |
 
@@ -71,6 +71,8 @@ docs/img/       drawings, each as PNG and as HTML for zooming
 | [board.png](docs/img/board.png) | Perfboard: top side with parts, underside with wiring |
 | [board-assembled.png](docs/img/board-assembled.png) | Assembled board, top view and side view in the enclosure |
 | [wiring-enclosure.png](docs/img/wiring-enclosure.png) | All cables in the enclosure |
+| [board-checks.png](docs/img/board-checks.png) | Numbered continuity checks on the finished board |
+| [cable-k2.png](docs/img/cable-k2.png) | Cable K2 from J4 to the RC522 |
 | [header-orientation.png](docs/img/header-orientation.png) | Which pin header goes on which side of each module |
 | [crimp.png](docs/img/crimp.png) | Crimping JST-XH and Dupont contacts |
 | [power-checks.png](docs/img/power-checks.png) | Multimeter checks before building the power section |

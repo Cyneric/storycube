@@ -34,7 +34,7 @@ All modules have pin headers in the right orientation and the speaker has wires.
 
 ### MAX98357A and microSD for the main board
 
-9. On the main board both modules stand upright in a female header, component side facing the speaker chamber. They need a **right-angle** header with the plastic strip on the **back** (the side without chips). Solder the short ends on the chip side. The module then stands in front of its socket, towards the board edge; the other way round it would hit J4. If you have no right-angle header left, bend straight pins 90° with flat-nose pliers before soldering.
+9. On the main board both modules stand upright in a female header, component side facing the speaker chamber. They need a **right-angle** header with the plastic strip on the **back** (the side without chips). Solder the short ends on the chip side. The module then stands in front of its socket, towards the board edge; the other way round it would hit J4. If you have no right-angle header left, bend straight pins 90° with flat-nose pliers. On the first build the breadboard modules were reused this way: straight header already soldered (plastic underneath, joints on the chip side), all pins grabbed together just behind the plastic and bent down by 90°, away from the terminal, about 1 mm away from the plastic so it does not crack. The module then stands upright in its socket and holds firmly.
 10. Before soldering, check that the labels read left to right match the female header on the board (see [board.md](../board.md)). Write down the pin order of both modules.
 
 ### Speaker

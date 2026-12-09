@@ -158,4 +158,6 @@ Only connect the converter once it measures 3.2–3.4 V.
 6. Check with the multimeter, without the ESP32 and without modules: continuity for every row of the tables. No continuity between GND, 3V3 and VBAT. No continuity between neighboring jumpers.
 7. Trim protruding pins and wire ends on the underside, the board sits above the battery.
 
+For tests before the power section exists, a female–female Dupont jumper from J2 VBAT (R13) to J2 3V3 (R14) feeds the amp from the ESP32's 3.3 V. Remove it before K3 goes onto J2.
+
 While J2 is connected and the box is switched on, do not power the ESP32 through its own USB socket as well. Switch the box off to flash through `COM`.

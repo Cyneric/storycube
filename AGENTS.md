@@ -23,7 +23,7 @@ Environments: `storycube` (firmware), `test_tone`, `test_rfid`, `test_sd`.
 
 ## Gotchas
 
-- Flash and read the console through the ESP32 socket labeled COM (CH343, shows up as COM6 here). The native USB socket (303A:4001) shows no output from the test programs.
+- Flash and read the console through the ESP32 socket labeled COM (CH343, 1A86:55D3). Each ESP32 gets its own COM number (breadboard COM6, main boards COM7 and COM8 so far); check with `uvx platformio device list` before flashing. The native USB socket (303A:4001) shows no output from the test programs.
 - MFRC522 is pulled from GitHub (`miguelbalboa/rfid#1.4.12`) because the PlatformIO registry was unreachable from this machine.
 - The ESP32 clone in use (HW678) has 25.4 mm between its pin rows, not 22.86 mm like the original DevKitC-1. Board positions in `docs/board.md` use the labels printed on the perfboard (columns 1–24, rows A–R), headers in O and E.
 - Card folders on the SD card are `/cards/<UID>/`.

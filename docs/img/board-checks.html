@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Storycube board: continuity checks</title><style>
+body{background:#16181d;color:#e6e8eb;font-family:system-ui,"Segoe UI",sans-serif;margin:16px;width:780px}
+h2{font-size:15px;margin:18px 0 4px}p{font-size:12px;color:#9aa0a6;margin:2px 0 6px}
+svg{width:780px;height:auto;display:block}text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}.s{font-size:9px}.m{font-size:11px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
+table{border-collapse:collapse;font-size:12px;margin-top:6px}td,th{border:1px solid #3a3f47;padding:2px 7px;text-align:left}
+.ok{color:#3ddc84;font-weight:700}.no{color:#ff5c63;font-weight:700}
+</style></head><body>
+<h1 style="font-size:1.2rem">Storycube board: continuity checks</h1>
+<h2>Part 1: shorts, GND, 3V3, VBAT, signals (top side, the labelled side)</h2>
+<p>Green = must beep (continuity). Red dashed = must NOT beep. Number = order. ESP32 and modules unplugged. Checks 1–3 first: if one of them beeps, stop and look for the short.</p>
+<svg id='a' viewBox='0 0 740 560'></svg>
+<h2>Part 2: jumpers and neighbors</h2><p>Probe the JST pins directly. For the female headers push a short piece of bare wire into the socket and probe that.</p>
+<svg id='b' viewBox='0 0 740 560'></svg>
+<table id='t'></table>
+<script>
+const P=26,ROWS='RQPONMLKJIHGFEDCBA',X=c=>70+(c-1)*P,Y=ch=>70+ROWS.indexOf(ch)*P;
+const xy=p=>[X(+p.slice(1)),Y(p[0])];
+const OK='#3ddc84',NO='#ff5c63';
+const T=(x,y,t,c='m',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+function base(){let o=`<rect x='40' y='42' width='660' height='470' rx='6' style='fill:#1f5a2e;stroke:#2f7d42;stroke-width:2'/>`;
+for(const ch of ROWS)for(let c=1;c<=24;c++)o+=`<circle cx='${X(c)}' cy='${Y(ch)}' r='4' style='fill:none;stroke:#d4a07e;stroke-width:1.2;opacity:.45'/>`;
+for(let c=1;c<=24;c++)o+=T(X(c),532,c,'s b mono','middle');for(const ch of ROWS)o+=T(24,Y(ch)+4,ch,'m b mono','middle');
+const box=(a,b,col,l,above)=>{const [x1,y1]=xy(a),[x2,y2]=xy(b);o+=`<rect x='${x1-9}' y='${y1-9}' width='${x2-x1+18}' height='18' rx='3' style='fill:none;stroke:${col};stroke-width:1.5;opacity:.8'/>`+T((x1+x2)/2,above?y1-12:y1+21,l,'s b','middle',col)};
+box('R4','R10','#a78bfa','J1',1);box('R13','R15','#e5484d','J2',1);box('R19','R21','#22c3c3','J3',1);
+box('O2','O23','#bbb','ESP32 header O',0);box('E2','E23','#bbb','ESP32 header E',1);box('C9','C15','#30a46c','J4',0);box('A2','A8','#4c8dff','U2',0);box('A16','A21','#f5a524','U3',0);
+o+=T(370,30,'↑ back wall ("50X70MM" at the top)','s','middle','#9aa0a6');return o}
+function pin(p,lab){const [x,y]=xy(p);return `<circle cx='${x}' cy='${y}' r='5.5' style='fill:#fff;stroke:#111'/>`+(lab?T(x+7,y-7,p,'s b mono','start','#fff'):'')}
+function meas(n,a,b,col,bend,t=.5){const [x1,y1]=xy(a),[x2,y2]=xy(b);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;const cx=(x1+x2)/2+(-dy/L)*bend*P,cy=(y1+y2)/2+(dx/L)*bend*P;
+const tx=(1-t)**2*x1+2*t*(1-t)*cx+t*t*x2,ty=(1-t)**2*y1+2*t*(1-t)*cy+t*t*y2;
+return [`<path d='M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}' style='fill:none;stroke:${col};stroke-width:2.2;${col==NO?'stroke-dasharray:5 3':''}'/>`,`<circle cx='${tx}' cy='${ty}' r='9' style='fill:#16181d;stroke:${col};stroke-width:2'/>`+T(tx,ty+3.5,n,'s b','middle')]}
+const A=[[1,'R4','R5',NO,-1.2],[2,'R4','R13',NO,-1.1],[3,'R5','R13',NO,-.6,.6],
+[4,'R4','R15',OK,1.3,.3],[5,'R15','R19',OK,.9],[6,'R19','O23',OK,.5],[7,'O23','E23',OK,-1],[8,'E23','A21',OK,-.4],[9,'A21','C14',OK,.6],[10,'C14','A7',OK,.7],
+[11,'R5','R14',OK,2.4,.6],[12,'R14','E2',OK,.25,.35],[13,'E2','C15',OK,.5,.4],[14,'C15','A16',OK,-.6],
+[15,'R13','A8',OK,-.3,.3],[16,'A2','E6',OK,-.6,.25],[17,'A3','E5',OK,.0,.45],[18,'A4','E7',OK,.5,.6],[19,'A6','E8',OK,.9,.75]];
+function draw(id,list,pins){let o=base(),L='',B='';list.forEach(m=>{const [l,b]=meas(...m);L+=l;B+=b});
+pins.forEach(p=>L+=pin(p,1));document.getElementById(id).innerHTML=o+L+B}
+const pinsA=[...new Set(A.flatMap(m=>[m[1],m[2]]))];draw('a',A,pinsA);
+const Bl=[];let n=20;
+[6,7,8,9,10,20,21].forEach(c=>Bl.push([n++,'R'+c,'O'+c,OK,0,.5]));
+[9,10,11,12,13].forEach(c=>Bl.push([n++,'C'+c,'E'+c,OK,0,.5]));
+[17,18,19,20].forEach(c=>Bl.push([n++,'A'+c,'E'+c,OK,0,.35]));
+[['E5','E6'],['E6','E7'],['E7','E8'],['A2','A3'],['R10','R11'],['C13','C14'],['A16','A17'],['A20','A21']].forEach(([a,b])=>Bl.push([n++,a,b,NO,-1.4,.5]));
+Bl.forEach((m,i)=>{if(m[3]==OK&&m[4]==0)m[5]=[.3,.7][i%2]});
+{let o=base(),L='',Bg='';Bl.forEach(m=>{const [l,b]=meas(...m);L+=l;Bg+=b});[...new Set(Bl.flatMap(m=>[m[1],m[2]]))].forEach(p=>L+=pin(p,0));document.getElementById('b').innerHTML=o+L+Bg}
+let h='<tr><th>No.</th><th>From</th><th>To</th><th>Expected</th><th>No.</th><th>From</th><th>To</th><th>Expected</th></tr>';const all=[...A,...Bl];
+const half=Math.ceil(all.length/2);for(let i=0;i<half;i++){h+='<tr>';[all[i],all[i+half]].forEach(m=>{h+=m?`<td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td class='${m[3]==OK?'ok':'no'}'>${m[3]==OK?'beeps':'no beep'}</td>`:'<td></td><td></td><td></td><td></td>'});h+='</tr>'}
+document.getElementById('t').innerHTML=h;
+</script></body></html>

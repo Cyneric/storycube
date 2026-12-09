@@ -1,6 +1,6 @@
 # Step 5: Cables
 
-Written from the plan, not yet carried out. Correct it while building.
+Written from the plan, not yet carried out. Correct it while building. K2 is the first cable being built.
 
 ## Goal
 
@@ -12,6 +12,7 @@ The cables K1–K6 connect the main board with the lid, the power section, the U
 
 - Crimper SN-28B, JST-XH contacts and housings (2-, 3- and 7-pin), Dupont contacts and housings (3-, 4- and 5-pin)
 - Silicone wire 26 AWG, heat shrink
+- Female–female Dupont jumpers, about 20 cm, from the breadboard kit (for K2 and K1)
 - Multimeter
 
 ## How to crimp
@@ -41,7 +42,20 @@ Practice on a spare piece of wire first.
 | K5 speaker | exists | screw terminal on the MAX98357A | soldered to the speaker in step 2 |
 | K6 battery | approx. 5 cm | XH 2-pin between the battery lead and `B+`/`B-` of the TP4056 | see [step 6](06-power-section.md) |
 
-## Steps
+## K2: RC522
+
+![Cable K2](../img/cable-k2.png)
+
+The quickest way: take seven 20 cm female–female Dupont jumpers and cut each one at one end only. The kept end is the finished Dupont side, only the XH side needs crimping.
+
+1. Plug an empty 7-pin XH housing onto J4 and mark the end over C9 (SCK, pin 1) on the housing.
+2. Strip the cut ends 2–2.5 mm, do not tin them. Crimp XH contacts on all seven, then push them into the housing from the marked end: **SCK, MISO, MOSI, SDA, RST, GND, 3V3**.
+3. Lift the locking tab of each kept Dupont contact with a needle and pull it out of its single housing. Push them into a 4-pin housing **SDA, SCK, MOSI, MISO** and a 3-pin housing **GND, RST, 3.3V**, matching the RC522 header. IRQ stays free.
+4. The wires cross between the two ends. That is intended: J4 and the RC522 use a different pin order. Jumper colors are random, so write down which color is which signal.
+
+With silicone wire instead of jumpers: the insulation is thicker. If the rear tabs of a contact no longer close around it, crimp only the strands and cover the transition with heat shrink.
+
+## Other cables
 
 1. K2 first, then K1. These are the longest cables with the most crimping. 20 cm lets you open the lid and lay it next to the box without unplugging anything.
 2. K1 carries a single GND wire to the lid. At the lid, split it to both buttons and the KY-040, solder the joint and cover it with heat shrink.
@@ -60,4 +74,5 @@ Practice on a spare piece of wire first.
 - **Strands in the box.** The pin no longer fits in.
 - **Stripped too long.** The rear tabs grip bare copper instead of insulation and the wire breaks later.
 - **Wrong die.** Too large and the crimp does not hold, too small and the contact gets crushed.
+- **Crimping into a filled housing.** Crimp all contacts of a cable first, then push them into the housing.
 - **GND on K4.** Do not connect the GND pin of J3. It would bypass the battery protection, see [board.md](../board.md).

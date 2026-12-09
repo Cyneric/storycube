@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube cable K2: J4 to RC522</title>
+<style>
+body{background:#16181d;color:#e6e8eb;font-family:system-ui,"Segoe UI",sans-serif;max-width:780px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}
+svg{width:100%;height:auto;display:block}
+text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}
+.s{font-size:10px}.m{font-size:12px}.l{font-size:14px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
+p{margin:.4em 0;font-size:.85rem;color:#9aa0a6}
+</style>
+</head>
+<body>
+<h1>Cable K2: J4 on the board to the RC522</h1>
+<p>Built from 20 cm Dupont jumpers (female–female): cut one end off, keep the other. The kept Dupont contacts move from their single housings into a 4-pin and a 3-pin housing. Only the XH side is crimped.</p>
+<svg id='v' viewBox='0 0 720 560'></svg>
+<script>
+const CR='#e8e2d0',ED='#b5ad94';
+const T=(x,y,t,c='m',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+let o='';
+const col={SCK:'#ffd400',MISO:'#2f6fff',MOSI:'#30c46c',SDA:'#f4f4f4',RST:'#f4f4f4',GND:'#141414','3V3':'#e5262e'};
+const xh=['SCK','MISO','MOSI','SDA','RST','GND','3V3'];
+const xs=i=>70+i*34;
+o+=T(40,30,'Board side: JST-XH 7-pin (onto J4)','l b');
+o+=`<rect x='40' y='50' width='60' height='${7*34+10}' rx='4' style='fill:${CR};stroke:${ED};stroke-width:2'/>`;
+o+=`<rect x='34' y='50' width='8' height='${7*34+10}' style='fill:#c9bf9f'/>`+T(30,180,'latch','s','end','#9aa0a6');
+xh.forEach((n,i)=>{const y=xs(i);o+=`<rect x='60' y='${y-7}' width='20' height='14' style='fill:#c9a227'/>`+T(52,y+4,i+1,'s b mono','middle','#333')+T(112,y-8,n,'s b mono','start',n=='GND'?'#bbb':col[n]);});
+o+=T(40,xs(0)-26,'pin 1 = C9, mark it','s b','start','#f5a524');
+const rc4=['SDA','SCK','MOSI','MISO'],rc3=['GND','RST','3V3'];
+const d4y=i=>80+i*30,d3y=i=>290+i*30,dx=560;
+o+=T(700,30,'Module side: Dupont female','l b','end');
+o+=`<rect x='${dx}' y='${d4y(0)-14}' width='40' height='${4*30-2}' rx='2' style='fill:#111;stroke:#666'/>`+T(dx+52,d4y(1)+20,'4-pin','m b');
+o+=`<rect x='${dx}' y='${d3y(0)-14}' width='40' height='${3*30-2}' rx='2' style='fill:#111;stroke:#666'/>`+T(dx+52,d3y(1)+4,'3-pin','m b');
+rc4.forEach((n,i)=>o+=T(dx+20,d4y(i)+4,n,'s b mono','middle','#fff'));
+rc3.forEach((n,i)=>o+=T(dx+20,d3y(i)+4,n=='3V3'?'3.3V':n,'s b mono','middle','#fff'));
+o+=T(dx+20,d3y(0)-30,'IRQ: leave free','s b','middle','#ff8a8f');
+const target=n=>rc4.includes(n)?d4y(rc4.indexOf(n)):d3y(rc3.indexOf(n));
+xh.forEach((n,i)=>{const y1=xs(i),y2=target(n);o+=`<path d='M100 ${y1} C330 ${y1} 330 ${y2} ${dx} ${y2}' style='fill:none;stroke:${n=='GND'?'#8a9099':'#000'};stroke-width:7;opacity:.8'/><path d='M100 ${y1} C330 ${y1} 330 ${y2} ${dx} ${y2}' style='fill:none;stroke:${col[n]};stroke-width:4'/>`});
+o+=T(330,330,'approx. 20 cm','m b','middle','#9aa0a6');
+const ly=420;o+=T(40,ly,'Suggested colors:','m b');
+[['SCK','yellow'],['MISO','blue'],['MOSI','green'],['SDA','white'],['RST','white*'],['GND','black'],['3V3','red']].forEach(([n,t],i)=>{const x=40+(i%4)*170,y=ly+22+Math.floor(i/4)*22;o+=`<line x1='${x}' y1='${y-4}' x2='${x+24}' y2='${y-4}' style='stroke:${n=='GND'?'#8a9099':'#000'};stroke-width:7'/><line x1='${x}' y1='${y-4}' x2='${x+24}' y2='${y-4}' style='stroke:${col[n]};stroke-width:4'/>`+T(x+32,y,n+' '+t,'m')});
+o+=T(40,ly+78,'* SDA and RST end in different Dupont housings, so the same color cannot be mixed up. Jumper colors may differ: write the mapping down.','s','start','#9aa0a6');
+o+=T(40,ly+98,'The wires cross because J4 and the RC522 use a different pin order. That is intended.','s','start','#9aa0a6');
+document.getElementById('v').innerHTML=o;
+</script>
+</body>
+</html>

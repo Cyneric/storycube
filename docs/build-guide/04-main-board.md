@@ -1,6 +1,6 @@
 # Step 4: Main board
 
-Done on two real boards up to and including the continuity check. The first power-up with the ESP32 and the modules is not yet carried out. The insulated wires were laid in loose arcs and the whole underside covered with Kapton tape instead of glue dots; that works too.
+Done on two real boards, including the first power-up: `test_tone` and `test_sd` run on both. The RC522 on J4 is tested in [step 5](05-cables.md) with cable K2. The insulated wires were laid in loose arcs and the whole underside covered with Kapton tape instead of glue dots; that works too.
 
 ## Goal
 
@@ -64,14 +64,29 @@ R1 and R2 for the battery measurement come later, when the resistors have arrive
 
 ## Check
 
-Without the ESP32 and without modules plugged in:
+![Continuity checks](../img/board-checks.png)
 
-- Continuity for every row of the jumper and wire tables.
-- **No** continuity between GND, 3V3 and VBAT.
-- **No** continuity between any two neighboring jumpers.
-- **No** continuity on the pairs marked "do not connect" in [board.md](../board.md), for example J1 3V3 at R5 and IO1 at O5.
+Without the ESP32 and without modules plugged in, multimeter in continuity mode (the beeper symbol; on the TANKOOL TK15 press SEL from V once). Measure on the labelled top side: probe the JST pins directly, and for the female headers push a short piece of bare wire into the socket and probe that. The 43 checks in the drawing cover:
 
-Then plug in the ESP32 only, connect USB at `COM`, and flash `test_tone`. The ESP32 must boot and print to the console.
+- **Checks 1–3 first:** **no** continuity between GND, 3V3 and VBAT (R4, R5, R13). If one beeps, stop and find the short before anything else.
+- Continuity within each net: GND (R4, R15, R19, O23, E23, A21, C14, A7), 3V3 (R5, R14, E2, C15, A16), VBAT (R13 to A8).
+- Continuity for every jumper and the U2 signal wires.
+- **No** continuity between neighboring pins and on the pairs marked "do not connect" in [board.md](../board.md).
+
+## First power-up
+
+Each step ran on both boards.
+
+1. Plug in the ESP32 only. USB at the socket `COM`, J2 not connected. DC voltage R4 (GND) to R5 (3V3): about 3.3 V.
+2. **Temporary supply for the amp.** Until the power section exists, J2 has no VBAT. Bridge the two J2 pins VBAT (R13) and 3V3 (R14) with a female–female Dupont jumper. The amp then runs from the ESP32's 3.3 V: enough for the test tone and medium volume, not for full volume. **Remove the bridge before K3 goes onto J2.**
+3. MAX98357A into U2: it stands upright, component side and screw terminal facing the board edge (row A), LRC on the antenna side in A2, Vin in A8. Speaker in the terminal. Flash `test_tone`: two alternating tones.
+4. SD module into U3, same way: standing upright, component side facing the board edge, 3V3 in A16, GND in A21. FAT32 card with an MP3 on it. Flash `test_sd`: file list on the console, then the first MP3 plays.
+
+```
+uvx platformio run -e test_tone -t upload --upload-port COM7
+```
+
+Each ESP32 gets its own COM number (here COM7 and COM8). `uvx platformio device list` shows it; the CH343 (1A86:55D3) is the `COM` socket.
 
 ## Common mistakes
 
@@ -79,3 +94,4 @@ Then plug in the ESP32 only, connect USB at `COM`, and flash `test_tone`. The ES
 - **Female headers too close together.** On the first build the headers went into rows N and E for the original ESP32 spacing. The HW678 clone needs O and E; one header had to be desoldered.
 - **A bare jumper touches its neighbor.** Neighboring columns are only 2.54 mm apart.
 - **Flux spread across the pads.** On one of the first two boards flux and solder ran over several pads around U3 and J4. Clean it off before testing, residue hides bridges.
+- **Module with a straight header plugged into U2 or U3.** It lies flat and leans on the ESP32's radio can. Plugged in lying outward it is mirrored: Vin lands on LRC/IO5 and GND on BCLK/IO4. The breadboard modules worked after bending their straight pins 90° (see [step 2](02-pin-headers.md)); check that LRC sits on the antenna side before powering up.
