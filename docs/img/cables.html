@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: cables, connectors and wire colors</title>
+<style>
+body{background:#16181d;color:#e6e8eb;font-family:system-ui,"Segoe UI",sans-serif;max-width:780px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}h2{font-size:1rem;margin:1.6em 0 .2em}
+svg{width:100%;height:auto;display:block}
+text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}
+.s{font-size:10px}.m{font-size:12px}.l{font-size:14px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
+p{margin:.3em 0;font-size:.85rem;color:#9aa0a6}
+table{border-collapse:collapse;font-size:.8rem;margin-top:6px}td,th{border:1px solid #3a3f47;padding:3px 8px;text-align:left}
+.sw{display:inline-block;width:26px;height:7px;border-radius:4px;vertical-align:middle;margin-right:6px;outline:2px solid #000}
+</style>
+</head>
+<body>
+<h1>Cables, connectors and wire colors</h1>
+<p>XH pin 1 is the pin in the lowest-numbered column of its header (R4, R13, R19, C9). Mark it on the housing before filling it. Colors use the six silicone wire colors black, red, yellow, green, blue, white. Same color twice only where the ends cannot be mixed up.</p>
+<div id="out"></div>
+<h2>Power section (soldered, step 6)</h2>
+<table id="pw"></table>
+<script>
+const C={blk:'#141414',red:'#e5262e',yel:'#ffd400',grn:'#30c46c',blu:'#2f6fff',wht:'#f4f4f4'};
+const CN={blk:'black',red:'red',yel:'yellow',grn:'green',blu:'blue',wht:'white'};
+const T=(x,y,t,c='m',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+const HOUS={xh:['#e8e2d0','#b5ad94','#c9a227','#333'],dup:['#111','#666','#c0c4c9','#fff'],sol:['#2a2d33','#555','#c0c4c9','#fff'],term:['#3fa34d','#1d6b2a','#ccc','#fff']};
+function wire(x1,y1,x2,y2,c,dash){const k=(x2-x1)*.45;return `<path d='M${x1} ${y1} C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}' style='fill:none;stroke:${c=='blk'?'#8a9099':'#000'};stroke-width:7;opacity:.85'/><path d='M${x1} ${y1} C${x1+k} ${y1} ${x2-k} ${y2} ${x2} ${y2}' style='fill:none;stroke:${C[c]};stroke-width:4${dash?';stroke-dasharray:6 4':''}'/>`}
+function cable(cb){
+  const P=30,top=50,L=cb.left,lx=60,rx=520;
+  let o='',pos={},top_='';
+  const hl=L.pins.length*P+10;
+  const [f,s,pc,tc]=HOUS[L.type];
+  o+=T(lx-20,top-18,L.label,'m b');
+  o+=`<rect x='${lx}' y='${top}' width='56' height='${hl}' rx='4' style='fill:${f};stroke:${s};stroke-width:2'/>`;
+  L.pins.forEach((n,i)=>{const y=top+20+i*P;pos['L'+i]=[lx+56,y];o+=`<rect x='${lx+18}' y='${y-7}' width='20' height='14' style='fill:${pc}'/>`+T(lx+10,y+4,i+1,'s b mono','middle',L.type=='xh'?'#333':'#bbb')+T(lx-8,y+4,n,'s b mono','end')});
+  let y=top;
+  cb.right.forEach((g,gi)=>{const [f,s,pc]=HOUS[g.type];const h=g.pins.length*P-4;o+=T(rx,y-6,g.label,'s b');o+=`<rect x='${rx}' y='${y}' width='44' height='${h}' rx='3' style='fill:${f};stroke:${s}'/>`;
+    g.pins.forEach((n,i)=>{const py=y+13+i*P;pos[gi+'_'+i]=[rx,py];o+=`<rect x='${rx+14}' y='${py-5}' width='16' height='10' style='fill:${pc}'/>`+T(rx+52,py+4,n,'s b mono','start')});y+=h+34});
+  const H=Math.max(top+hl,y)+20;
+  cb.wires.forEach(w=>{const [x1,y1]=pos['L'+w.from];
+    if(w.to==null){o+=`<path d='M${x1+6} ${y1-6} l12 12 M${x1+18} ${y1-6} l-12 12' style='stroke:#ff5c63;stroke-width:3'/>`+T(x1+26,y1+4,'leave free','s b','start','#ff8a8f');return}
+    const tos=Array.isArray(w.to[0])?w.to:[w.to];
+    if(tos.length==1){const [x2,y2]=pos[tos[0][0]+'_'+tos[0][1]];o+=wire(x1,y1,x2,y2,w.c,w.dash)}
+    else{const ts=tos.map(t=>pos[t[0]+'_'+t[1]]);const sy=ts.reduce((a,b)=>a+b[1],0)/ts.length,sx=400;o+=wire(x1,y1,sx,sy,w.c);ts.forEach(([x2,y2])=>o+=wire(sx,sy,x2,y2,w.c));o+=`<circle cx='${sx}' cy='${sy}' r='7' style='fill:#fff;stroke:#000'/>`;top_+=`<rect x='${sx-62}' y='${sy+12}' width='124' height='16' rx='3' style='fill:#16181d'/>`+T(sx,sy+24,'GND splice + heat shrink','s b','middle')}
+  });
+  // legend of colors used
+  let lg='',n=0;const seen={};cb.wires.forEach(w=>{if(w.to==null)return;const k=L.pins[w.from]+w.c;if(seen[k])return;seen[k]=1;const lx2=40+(n%5)*135,ly=H+Math.floor(n/5)*22;n++;lg+=`<line x1='${lx2}' y1='${ly}' x2='${lx2+22}' y2='${ly}' style='stroke:${w.c=='blk'?'#8a9099':'#000'};stroke-width:7'/><line x1='${lx2}' y1='${ly}' x2='${lx2+22}' y2='${ly}' style='stroke:${C[w.c]};stroke-width:4'/>`+T(lx2+28,ly+4,`${L.pins[w.from]} ${CN[w.c]}`,'s')});
+  const out=document.getElementById('out');
+  out.insertAdjacentHTML('beforeend',`<h2>${cb.title}</h2><p>${cb.note}</p><svg viewBox='0 0 720 ${H+20+Math.floor((n-1)/5)*22}'>${o}${top_}${lg}</svg>`);
+}
+const cables=[
+{title:'K1 · J1 → lid controls (KY-040 and two buttons), approx. 20 cm',note:'XH side crimped, KY-040 side Dupont 5-pin (from cut jumpers). The buttons have no polarity: one lead to PREV or NEXT, the other to the GND splice. Both button wires are white; they go to different buttons, so put a piece of tape on the NEXT wire.',
+ left:{label:'XH 7-pin on J1',type:'xh',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
+ right:[{label:'KY-040, Dupont 5-pin',type:'dup',pins:['CLK','DT','SW','+','GND']},{label:'Button "back" (soldered)',type:'sol',pins:['lead 1','lead 2']},{label:'Button "next" (soldered)',type:'sol',pins:['lead 1','lead 2']}],
+ wires:[{from:0,c:'blk',to:[[0,4],[1,1],[2,1]]},{from:1,c:'red',to:[0,3]},{from:2,c:'wht',to:[1,0]},{from:3,c:'wht',to:[2,0],dash:1},{from:4,c:'blu',to:[0,2]},{from:5,c:'grn',to:[0,1]},{from:6,c:'yel',to:[0,0]}]},
+{title:'K2 · J4 → RC522, approx. 20 cm',note:'Details in cable-k2.png. IRQ on the RC522 stays free.',
+ left:{label:'XH 7-pin on J4',type:'xh',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
+ right:[{label:'RC522, Dupont 4-pin',type:'dup',pins:['SDA','SCK','MOSI','MISO']},{label:'RC522, Dupont 3-pin',type:'dup',pins:['GND','RST','3.3V']}],
+ wires:[{from:0,c:'yel',to:[0,1]},{from:1,c:'blu',to:[0,3]},{from:2,c:'grn',to:[0,2]},{from:3,c:'wht',to:[0,0]},{from:4,c:'wht',to:[1,1]},{from:5,c:'blk',to:[1,0]},{from:6,c:'red',to:[1,2]}]},
+{title:'K3 · J2 → power section, approx. 10 cm',note:'Soldered at the power section (step 6). Remove the test bridge VBAT–3V3 from J2 before plugging K3 in.',
+ left:{label:'XH 3-pin on J2',type:'xh',pins:['VBAT','3V3','GND']},
+ right:[{label:'VBAT node behind the switch',type:'sol',pins:['VBAT']},{label:'converter XL63070',type:'sol',pins:['VOUT','GND (input side)']}],
+ wires:[{from:0,c:'yel',to:[0,0]},{from:1,c:'red',to:[1,0]},{from:2,c:'blk',to:[1,1]}]},
+{title:'K4 · J3 → USB-C breakout, approx. 10 cm',note:'Twist the two data wires. White/green follows the USB color convention. The GND pin of J3 stays empty: a second ground link would bypass the battery protection.',
+ left:{label:'XH 3-pin on J3',type:'xh',pins:['GND','D+','D-']},
+ right:[{label:'USB-C breakout (soldered)',type:'sol',pins:['D+','D-']}],
+ wires:[{from:0,to:null},{from:1,c:'grn',to:[0,0]},{from:2,c:'wht',to:[0,1]}]},
+{title:'K5 · speaker → MAX98357A',note:'Already built. Polarity does not matter.',
+ left:{label:'speaker tabs',type:'sol',pins:['tab 1','tab 2']},
+ right:[{label:'screw terminal on the amp',type:'term',pins:['+','−']}],
+ wires:[{from:0,c:'red',to:[0,0]},{from:1,c:'blk',to:[0,1]}]},
+{title:'K6 · battery → TP4056, approx. 5 cm',note:'Cut off the PH plug. Measure the polarity first and mark plus on both XH housings. The battery lead keeps its own colors; check them with the meter, do not trust them.',
+ left:{label:'battery lead, XH 2-pin',type:'xh',pins:['+','−']},
+ right:[{label:'XH 2-pin, wires to the TP4056',type:'xh',pins:['+ → B+','− → B−']}],
+ wires:[{from:0,c:'red',to:[0,0]},{from:1,c:'blk',to:[0,1]}]}
+];
+cables.forEach(cable);
+const pw=[['USB-C breakout V','TP4056 IN+','red','5 V from USB'],['USB-C breakout G','TP4056 IN−','blk','USB ground'],['TP4056 OUT+','switch, contact 1','red','battery plus before the switch'],['switch, contact 2','VBAT node: converter VIN, capacitor +, K3 VBAT','yel','VBAT'],['TP4056 OUT−','GND node: converter GND, capacitor −, K3 GND','blk','GND'],['converter VOUT','K3 3V3','red','3.3 V']];
+document.getElementById('pw').innerHTML='<tr><th>From</th><th>To</th><th>Color</th><th>Net</th></tr>'+pw.map(([a,b,c,n])=>`<tr><td>${a}</td><td>${b}</td><td><span class="sw" style="background:${C[c]}"></span>${CN[c]}</td><td>${n}</td></tr>`).join('');
+</script>
+</body>
+</html>

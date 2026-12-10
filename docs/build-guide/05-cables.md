@@ -8,6 +8,8 @@ The cables K1–K6 connect the main board with the lid, the power section, the U
 
 ![Wiring in the enclosure](../img/wiring-enclosure.png)
 
+![Cables, connectors and wire colors](../img/cables.png)
+
 ## You need
 
 - Crimper SN-28B, JST-XH contacts and housings (2-, 3- and 7-pin), Dupont contacts and housings (3-, 4- and 5-pin)

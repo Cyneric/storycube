@@ -73,6 +73,7 @@ docs/img/       drawings, each as PNG and as HTML for zooming
 | [wiring-enclosure.png](docs/img/wiring-enclosure.png) | All cables in the enclosure |
 | [board-checks.png](docs/img/board-checks.png) | Numbered continuity checks on the finished board |
 | [cable-k2.png](docs/img/cable-k2.png) | Cable K2 from J4 to the RC522 |
+| [cables.png](docs/img/cables.png) | All cables K1-K6 with connectors, pin order and wire colors |
 | [header-orientation.png](docs/img/header-orientation.png) | Which pin header goes on which side of each module |
 | [crimp.png](docs/img/crimp.png) | Crimping JST-XH and Dupont contacts |
 | [power-checks.png](docs/img/power-checks.png) | Multimeter checks before building the power section |
