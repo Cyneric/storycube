@@ -45,7 +45,7 @@ As of December 7, 2026. Prices are approximate Amazon prices at the time of orde
 | [x] | Wire | Fermerry silicone wire 26 AWG, 6 colors, 3 m each | ordered | 13.69 |
 | [x] | Heat shrink | Eventronic assortment, 600 pieces, 2:1 | ordered | 7.99 |
 | [x] | Foam | Connextion 9 sheets, self-adhesive, 1/2/3 mm. Use the 2 mm sheets for the speaker gasket | ordered | 8.54 |
-| [ ] | Damping wool | a handful inside the speaker chamber | `speaker damping wool` or `craft wadding` | 5 |
+| [x] | Damping wool | a handful inside the speaker chamber, loose, not packed | bought locally | 5 |
 
 What to check in the search results:
 
