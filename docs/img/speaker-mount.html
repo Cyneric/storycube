@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: mounting the speaker and its chamber</title>
+<style>
+:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--border:#3a3f47;--warning:#f5a524;--chart-1:#4c8dff;--chart-2:#30a46c;--font-sans:system-ui,"Segoe UI",sans-serif}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:780px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}h3{font-size:.95rem;margin:1em 0 .2em}
+svg{width:100%;height:auto;display:block}
+text{font-family:var(--font-sans);fill:var(--foreground)}
+.s{font-size:10px}.m{font-size:12px}.b{font-weight:700}
+p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<h1>Mounting the speaker and its chamber</h1>
+<h3>1 · Inside of the front wall (body lying on its front, seen from inside)</h3>
+<svg id="a" viewBox="0 0 720 380"></svg>
+<h3>2 · Side section, exploded</h3>
+<svg id="b" viewBox="0 0 720 330"></svg>
+<p>Dashed line = the screw goes into the heat-set insert in the front wall.</p>
+<script>
+const T=(x,y,t,c='m',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+const S=3.2,cx=250,cy=190,X=v=>cx+v*S,Y=v=>cy-v*S;
+let o=`<rect x='${X(-55)}' y='${Y(52)}' width='${110*S}' height='${100*S}' rx='6' style='fill:var(--muted);stroke:var(--border)'/>`;
+o+=T(X(0),Y(52)-8,'front wall, inside (thickened area)','s','middle','var(--muted-foreground)');
+for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=i*5.5+(j%2?2.75:0),z=j*4.76;if(Math.hypot(x,z)<=21.25)o+=`<circle cx='${X(x)}' cy='${Y(z)}' r='${1.75*S}' style='fill:var(--background)'/>`}
+o+=`<circle cx='${X(0)}' cy='${Y(0)}' r='${24*S}' style='fill:none;stroke:var(--muted-foreground);stroke-dasharray:4 3'/>`;
+o+=`<rect x='${X(-42.4)}' y='${Y(41.4)}' width='${84.8*S}' height='${82.8*S}' rx='3' style='fill:none;stroke:var(--chart-2);stroke-width:2;stroke-dasharray:7 4'/>`;
+o+=`<rect x='${X(-26.75)}' y='${Y(26.75)}' width='${53.5*S}' height='${53.5*S}' rx='8' style='fill:none;stroke:var(--chart-1);stroke-width:2.5'/>`;
+[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>{o+=`<circle cx='${X(a*21.75)}' cy='${Y(b*21.75)}' r='8' style='fill:#c9a227;stroke:var(--chart-1);stroke-width:2.5'/>`;o+=`<rect x='${X(a*41)-6*S}' y='${Y(b*25)-6*S}' width='${12*S}' height='${12*S}' style='fill:none;stroke:var(--chart-2);stroke-width:1.5'/><circle cx='${X(a*41)}' cy='${Y(b*25)}' r='8' style='fill:#c9a227;stroke:var(--chart-2);stroke-width:2.5'/>`});
+o+=T(X(0),Y(-30),'43.5 mm','s b','middle','var(--chart-1)');
+o+=`<circle cx='${X(26)}' cy='${Y(-30)}' r='6' style='fill:none;stroke:var(--warning);stroke-width:2'/>`;
+const lx=470;
+o+=`<circle cx='${lx}' cy='70' r='8' style='fill:#c9a227;stroke:var(--chart-1);stroke-width:2.5'/>`+T(lx+16,66,'4 inner inserts: speaker','m b','start','var(--chart-1)')+T(lx+16,82,'M3 × 6','s');
+o+=`<circle cx='${lx}' cy='115' r='8' style='fill:#c9a227;stroke:var(--chart-2);stroke-width:2.5'/>`+T(lx+16,111,'4 outer inserts: chamber','m b','start','var(--chart-2)')+T(lx+16,127,'M3 × 8 through the tabs','s');
+o+=`<line x1='${lx-10}' y1='158' x2='${lx+10}' y2='158' style='stroke:var(--muted-foreground);stroke-dasharray:4 3'/>`+T(lx+16,162,'recess Ø 48 mm for the surround','s');
+o+=`<circle cx='${lx}' cy='195' r='6' style='fill:none;stroke:var(--warning);stroke-width:2'/>`+T(lx+16,191,'chamber cable hole','m b','start','var(--warning)')+T(lx+16,207,'pointing down (towards the board)','s');
+o+=T(lx-10,250,'Speaker solder tabs','s b')+T(lx-10,264,'also pointing down,','s')+T(lx-10,278,'short way to the hole.','s');
+document.getElementById('a').innerHTML=o;
+const K=3.6,Z=v=>165-v*K;let p='';
+const R=(x,w,h,st)=>`<rect x='${x}' y='${Z(h/2)}' width='${w*K}' height='${h*K}' style='${st}'/>`;
+let x=40;
+p+=R(x,6,80,'fill:var(--muted);stroke:var(--border)');for(let z=-20;z<=20;z+=5)p+=`<rect x='${x}' y='${Z(z+1.75)}' width='${6*K}' height='${3.5*K}' style='fill:var(--background)'/>`;
+p+=T(x+3*K,Z(40)-8,'front wall','s b','middle');p+=T(x-4,Z(0),'outside','s','end','var(--muted-foreground)');
+[21.75,-21.75].forEach(z=>p+=`<rect x='${x+1*K}' y='${Z(z+2.5)}' width='${5*K}' height='${5*K}' style='fill:#c9a227'/>`);
+x+=6*K+30;
+p+=`<rect x='${x}' y='${Z(26.75)}' width='${2*K}' height='${5*K}' style='fill:#5a5f69'/><rect x='${x}' y='${Z(-21.75)}' width='${2*K}' height='${5*K}' style='fill:#5a5f69'/>`;p+=T(x+K,Z(-34),'foam ring','s b','middle')+T(x+K,Z(-34)+12,'2 mm','s b','middle');
+x+=2*K+20;
+p+=`<rect x='${x}' y='${Z(26.75)}' width='${1.2*K}' height='${53.5*K}' style='fill:var(--chart-1)'/>`;
+p+=`<path d='M${x+1.2*K} ${Z(23)} L${x+14*K} ${Z(9)} L${x+14*K} ${Z(-9)} L${x+1.2*K} ${Z(-23)} Z' style='fill:#2b2b2b;stroke:#555'/>`;
+p+=`<rect x='${x+14*K}' y='${Z(14)}' width='${16*K}' height='${28*K}' rx='3' style='fill:#3a3f47;stroke:#666'/>`;
+p+=`<rect x='${x+10*K}' y='${Z(-16)}' width='${5*K}' height='${4*K}' style='fill:#aaa'/>`+T(x+12*K,Z(-24),'solder tabs down','s','middle','var(--warning)');
+p+=T(x+15*K,Z(31),'speaker, cone towards the front','s b','middle','var(--chart-1)');
+[21.75,-21.75].forEach(z=>p+=`<line x1='${x-6}' y1='${Z(z)}' x2='${40+1*K}' y2='${Z(z)}' style='stroke:var(--chart-1);stroke-width:2;stroke-dasharray:5 3'/><rect x='${x+1.2*K}' y='${Z(z)-7}' width='8' height='14' style='fill:#bbb'/>`);
+p+=T(x-12,Z(21.75)-6,'M3×6','s b','end','var(--chart-1)');
+x+=30*K+24;
+p+=`<rect x='${x}' y='${Z(41.4)}' width='${2*K}' height='${8*K}' style='fill:#5a5f69'/><rect x='${x}' y='${Z(-33.4)}' width='${2*K}' height='${8*K}' style='fill:#5a5f69'/>`;p+=T(x+K,Z(-45),'foam frame','s b','middle');
+x+=2*K+16;
+const cw=47.4;
+p+=`<path d='M${x} ${Z(41.4)} L${x+3*K} ${Z(41.4)} L${x+3*K} ${Z(38.4)} L${x+cw*K} ${Z(38.4)} L${x+cw*K} ${Z(-38.4)} L${x+3*K} ${Z(-38.4)} L${x+3*K} ${Z(-41.4)} L${x} ${Z(-41.4)} L${x} ${Z(-36)} L${x+(cw-2.4)*K} ${Z(-36)} L${x+(cw-2.4)*K} ${Z(36)} L${x} ${Z(36)} Z' style='fill:var(--chart-2);fill-opacity:.35;stroke:var(--chart-2);stroke-width:1.5'/>`;
+for(let i=0;i<14;i++)p+=`<circle cx='${x+(8+((i*7)%30))*K}' cy='${Z(-28+((i*13)%56))}' r='${3+(i%3)}' style='fill:#e8e2d0;opacity:.35'/>`;
+p+=T(x+22*K,Z(2),'damping wool, loose','s','middle');
+p+=`<rect x='${x+(cw-2.4)*K}' y='${Z(-26)}' width='${2.4*K}' height='${4*K}' style='fill:var(--warning)'/>`+T(x+cw*K+6,Z(-28),'cable hole','s b','start','var(--warning)');
+p+=T(x+22*K,Z(41)-10,'chamber v2 (220 ml)','s b','middle','var(--chart-2)');
+[38,-38].forEach(z=>p+=`<line x1='${x+3*K+30}' y1='${Z(z)}' x2='${40+1*K}' y2='${Z(z)}' style='stroke:var(--chart-2);stroke-width:2;stroke-dasharray:5 3;opacity:.8'/><rect x='${x+3*K}' y='${Z(z)-7}' width='10' height='14' style='fill:#bbb'/>`);
+p+=T(x+3*K+34,Z(38)+22,'M3×8 through the tab','s b','start','var(--chart-2)');
+document.getElementById('b').innerHTML=p;
+</script>
+</body>
+</html>

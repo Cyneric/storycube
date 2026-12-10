@@ -12,18 +12,22 @@ Everything sits in the enclosure, the lid is closed, the bumpers are on.
 
 - Printed parts and inserts from step 1, main board from step 4, cables from step 5, power section from step 6
 - Foam 1 mm and 2 mm, damping wool
-- Screws: 4× M3 × 6–8 (speaker), 4× M3 × 8 (speaker chamber), 2× M3 × 8 max (RFID clamp), 4× M3 × 10 countersunk (lid), 4× M2.5 × 6 (main board), 2× M2 × 8 with nuts (USB-C breakout)
+- Screws: 4× M3 × 6 (speaker), 4× M3 × 8 (speaker chamber), 2× M3 × 8 max (RFID clamp), 4× M3 × 10 countersunk (lid), 4× M2.5 × 6 (main board), 2× M2 × 8 with nuts (USB-C breakout)
 - Allen keys, drill 2.7 mm
 
 ## Steps
 
 ### Speaker
 
-1. Cut a ring from 2 mm foam, about 53 mm outside and 48 mm inside, and stick it on the speaker frame.
-2. Lay the body on its front. Screw the speaker to the four inner inserts with M3 × 6–8 mm.
-3. Cut a frame from 2 mm foam matching the chamber flange and stick it on.
-4. Put a handful of damping wool into the chamber. Lead the speaker wires out through the cable hole and seal the hole with a dab of hot glue.
-5. Screw the chamber to the four outer inserts with M3 × 8 mm, using the short leg of the Allen key.
+![Mounting the speaker and its chamber](../img/speaker-mount.png)
+
+1. Take the speaker wires out of the amp's screw terminal. They have to go through the chamber's cable hole with free ends.
+2. Cut a ring from 2 mm foam, about 53 mm outside and 48 mm inside, and stick it on the front of the speaker frame (the cone side). Pierce the four screw holes.
+3. Lay the body on its front. Put the speaker cone down onto the four inner inserts, solder tabs towards the bottom of the body (towards the main board). Screw it down with **M3 × 6**, crosswise, until the foam is evenly compressed. Do not use 8 mm screws: the inserts sit in 5 mm blind holes with only 1 mm of wall in front, a longer screw can bottom out and bulge the front. With only M3 × 8 at hand, put a washer under each head.
+4. Cut a frame from 2 mm foam matching the chamber flange and stick it on, leaving the four tabs free.
+5. Thread the speaker wires from inside through the chamber's cable hole. Put a loose handful of damping wool into the chamber, do not pack it, and keep it off the back of the speaker. Seal the cable hole with a dab of hot glue.
+6. Set the chamber over the speaker with the cable hole pointing down. Screw it to the four outer inserts with M3 × 8 through the tabs, using the short leg of the Allen key.
+7. Wires back into the amp's terminal, run `test_tone`. A thin sound means the chamber leaks: check the foam frame and the cable hole.
 
 ### Back wall and floor
 

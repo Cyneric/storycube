@@ -78,3 +78,4 @@ docs/img/       drawings, each as PNG and as HTML for zooming
 | [power-checks.png](docs/img/power-checks.png) | Multimeter checks before building the power section |
 | [enclosure-preview.png](docs/img/enclosure-preview.png) | Enclosure with bumpers, open, and without bumpers |
 | [speaker-cup-v2.png](docs/img/speaker-cup-v2.png) | Speaker chamber with tabs |
+| [speaker-mount.png](docs/img/speaker-mount.png) | Mounting the speaker and its chamber |
