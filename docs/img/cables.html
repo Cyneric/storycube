@@ -11,12 +11,17 @@ text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}
 .s{font-size:10px}.m{font-size:12px}.l{font-size:14px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
 p{margin:.3em 0;font-size:.85rem;color:#9aa0a6}
 table{border-collapse:collapse;font-size:.8rem;margin-top:6px}td,th{border:1px solid #3a3f47;padding:3px 8px;text-align:left}
+#ori text{paint-order:stroke;stroke:#1f5a2e;stroke-width:4px;stroke-linejoin:round}
 .sw{display:inline-block;width:26px;height:7px;border-radius:4px;vertical-align:middle;margin-right:6px;outline:2px solid #000}
 </style>
 </head>
 <body>
 <h1>Cables, connectors and wire colors</h1>
 <p>XH pin 1 is the pin in the lowest-numbered column of its header (R4, R13, R19, C9). Mark it on the housing before filling it. Colors use the six silicone wire colors black, red, yellow, green, blue, white. Same color twice only where the ends cannot be mixed up.</p>
+<h2>Connector orientation on the board</h2>
+<p>Top view on the labelled side, "50X70MM" at the top. Each JST-XH header has one long wall with two slots (orange). The plug's locking nose (orange ramp) sits on that same side and snaps into the slots. On J1–J3 the nose points to the back wall, on J4 to the speaker side. The plug only goes in one way round; do not force it.</p>
+<svg id="ori" viewBox="0 0 720 485"></svg>
+<p>The cable drawings below show the housings schematically, pin 1 at the top. The nose side is not drawn there; use this top view.</p>
 <div id="out"></div>
 <h2>Power section (soldered, step 6)</h2>
 <table id="pw"></table>
@@ -76,6 +81,46 @@ const cables=[
  wires:[{from:0,c:'red',to:[0,0]},{from:1,c:'blk',to:[0,1]}]}
 ];
 cables.forEach(cable);
+(function(){
+  const X=c=>60+(c-1)*26, Y={R:110,Q:136,P:162,O:188,E:302,D:328,C:354,B:380,A:406};
+  const CR='#e8e2d0',ED='#b5ad94',OR='#f5a524';
+  let o=`<rect x='30' y='90' width='${X(24)+30-30}' height='345' rx='6' style='fill:#1f5a2e;stroke:#2f7d42;stroke-width:2'/>`;
+  for(const r of Object.keys(Y))for(let c=1;c<=24;c++)o+=`<circle cx='${X(c)}' cy='${Y[r]}' r='3.5' style='fill:none;stroke:#d4a07e;opacity:.4'/>`;
+  for(const r of Object.keys(Y))o+=T(18,Y[r]+4,r,'s b mono','middle');
+  for(let c=1;c<=24;c++)o+=T(X(c),452,c,'s b mono','middle');
+  o+=T(360,20,'↑ back wall','m','middle','#9aa0a6')+T(360,472,'↓ speaker chamber','m','middle','#9aa0a6');
+  ['O','E'].forEach(r=>o+=`<rect x='${X(2)-11}' y='${Y[r]-11}' width='${X(23)-X(2)+22}' height='22' style='fill:#0b0b0b;stroke:#444'/>`);
+  o+=T((X(2)+X(23))/2,(Y.O+Y.E)/2+4,'ESP32','l b','middle','#666');
+  // header with plug seen from above
+  function xh(r,a,b,name,pins,up,col){
+    const x0=X(a)-15,x1=X(b)+15,y0=Y[r]-17,h=34;
+    let s=`<rect x='${x0}' y='${y0}' width='${x1-x0}' height='${h}' rx='2' style='fill:${CR};stroke:${ED};stroke-width:1.5'/>`;
+    const wy=up?y0:y0+h-5;
+    s+=`<rect x='${x0}' y='${wy}' width='${x1-x0}' height='5' style='fill:${OR}'/>`;
+    const sl=[x0+(x1-x0)*.25,x0+(x1-x0)*.75];
+    sl.forEach(x=>s+=`<rect x='${x-5}' y='${wy}' width='10' height='5' style='fill:#7a4f00'/>`);
+    // plug inside, with nose ramp on the latch side
+    s+=`<rect x='${x0+4}' y='${y0+6}' width='${x1-x0-8}' height='${h-12}' rx='2' style='fill:#fffaf0;stroke:#c9c1a8'/>`;
+    const nx=(x0+x1)/2, ny=up?y0+6:y0+h-6;
+    s+=`<path d='M${nx-12} ${ny} L${nx+12} ${ny} L${nx} ${up?ny-12:ny+12} Z' style='fill:${OR};stroke:#000'/>`;
+    for(let i=a;i<=b;i++)s+=`<circle cx='${X(i)}' cy='${Y[r]}' r='4' style='fill:${col}'/>`;
+    s+=`<circle cx='${X(a)}' cy='${Y[r]}' r='7' style='fill:none;stroke:#fff;stroke-width:2'/>`;
+    pins.forEach((p,i)=>s+=T(X(a+i),up?Y[r]+30:Y[r]-24,p,'s mono b','middle',col));
+    s+=T((x0+x1)/2,up?y0-18:y0+h+28,name,'m b','middle',col);
+    s+=T((x0+x1)/2,up?y0-6:y0+h+16,up?'▲ nose to the back wall':'▼ nose to the speaker side','s b','middle',OR);
+    return s}
+  o+=xh('R',4,10,'J1',['GND','3V3','PREV','NEXT','SW','DT','CLK'],1,'#a78bfa');
+  o+=xh('R',13,15,'J2',['VBAT','3V3','GND'],1,'#ff6b70');
+  o+=xh('R',19,21,'J3',['GND','D+','D-'],1,'#22c3c3');
+  o+=xh('C',9,15,'J4',['SCK','MISO','MOSI','SDA','RST','GND','3V3'],0,'#30c46c');
+  // legend
+  const lx=470,ly=340;
+  o+=`<circle cx='${lx}' cy='${ly}' r='7' style='fill:none;stroke:#fff;stroke-width:2'/>`+T(lx+14,ly+4,'pin 1 (mark it on the plug)','s');
+  o+=`<path d='M${lx-9} ${ly+30} L${lx+9} ${ly+30} L${lx} ${ly+18} Z' style='fill:${OR};stroke:#000'/>`+T(lx+14,ly+28,'locking nose of the plug','s');
+  o+=`<rect x='${lx-10}' y='${ly+42}' width='20' height='5' style='fill:${OR}'/>`+T(lx+14,ly+48,'header wall with the slots','s');
+  o+=T(lx-10,ly+70,'Wires leave the plug upwards, out of the board.','s','start','#9aa0a6');
+  document.getElementById('ori').innerHTML=o;
+})();
 const pw=[['USB-C breakout V','TP4056 IN+','red','5 V from USB'],['USB-C breakout G','TP4056 IN−','blk','USB ground'],['TP4056 OUT+','switch, contact 1','red','battery plus before the switch'],['switch, contact 2','VBAT node: converter VIN, capacitor +, K3 VBAT','yel','VBAT'],['TP4056 OUT−','GND node: converter GND, capacitor −, K3 GND','blk','GND'],['converter VOUT','K3 3V3','red','3.3 V']];
 document.getElementById('pw').innerHTML='<tr><th>From</th><th>To</th><th>Color</th><th>Net</th></tr>'+pw.map(([a,b,c,n])=>`<tr><td>${a}</td><td>${b}</td><td><span class="sw" style="background:${C[c]}"></span>${CN[c]}</td><td>${n}</td></tr>`).join('');
 </script>
