@@ -37,7 +37,7 @@ Practice on a spare piece of wire first.
 
 | Cable | Length | Board side | Other end |
 |---|---|---|---|
-| K1 lid controls | approx. 20 cm | XH 7-pin on J1 | KY-040: Dupont 5-pin (CLK, DT, SW, +, GND). Buttons: soldered to PREV or NEXT and GND, heat shrink |
+| K1 lid controls | approx. 20 cm | XH 7-pin on J1 | KY-040: Dupont 5-pin (CLK, DT, SW, +, GND). Buttons: pre-wired red and black leads, red to PREV or NEXT, black into the GND splice |
 | K2 RC522 | approx. 20 cm | XH 7-pin on J4 | Dupont 4-pin (SDA, SCK, MOSI, MISO) and 3-pin (GND, RST, 3.3V), IRQ unused |
 | K3 power | approx. 10 cm | XH 3-pin on J2 | soldered in the power section, see [step 6](06-power-section.md) |
 | K4 USB data | approx. 10 cm | XH 3-pin on J3, only D+ and D- | soldered to D+ and D- of the USB-C breakout, wires twisted |
@@ -60,9 +60,10 @@ With silicone wire instead of jumpers: the insulation is thicker. If the rear ta
 ## Other cables
 
 1. K2 first, then K1. These are the longest cables with the most crimping. 20 cm lets you open the lid and lay it next to the box without unplugging anything.
-2. K1 carries a single GND wire to the lid. At the lid, split it to both buttons and the KY-040, solder the joint and cover it with heat shrink.
-3. K4: two twisted wires, D+ and D-. The GND pin of J3 stays unused.
-4. K3 and K6 come with the power section in step 6.
+2. K1 carries a single GND wire to the lid, because J1 has only one GND pin. At the lid it joins three ground wires (KY-040 GND and the black lead of each button): slide heat shrink onto the J1 wire, strip all four ends about 8 mm, twist them together, solder, shrink. The buttons come with red and black leads and have no polarity. Red goes to PREV (J1 pin 3) or NEXT (J1 pin 4); if the leads reach the board, crimp them straight into the XH housing, otherwise extend them and cover the joint with heat shrink. Both signal leads are red, so tape the NEXT one first. Swapped buttons are harmless: back and next just trade places.
+3. Before filling any XH housing: pin 1 is the lowest-numbered column of its header (J1 R4, J2 R13, J3 R19, J4 C9). In the drawings the housings are schematic, pin 1 at the top; the latch side shown there is not the real one.
+4. K4: two twisted wires, D+ and D-. The GND pin of J3 stays unused.
+5. K3 and K6 come with the power section in step 6.
 
 ## Check
 

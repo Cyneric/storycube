@@ -50,10 +50,10 @@ function cable(cb){
   out.insertAdjacentHTML('beforeend',`<h2>${cb.title}</h2><p>${cb.note}</p><svg viewBox='0 0 720 ${H+20+Math.floor((n-1)/5)*22}'>${o}${top_}${lg}</svg>`);
 }
 const cables=[
-{title:'K1 · J1 → lid controls (KY-040 and two buttons), approx. 20 cm',note:'XH side crimped, KY-040 side Dupont 5-pin (from cut jumpers). The buttons have no polarity: one lead to PREV or NEXT, the other to the GND splice. Both button wires are white; they go to different buttons, so put a piece of tape on the NEXT wire.',
+{title:'K1 · J1 → lid controls (KY-040 and two buttons), approx. 20 cm',note:'XH side crimped, KY-040 side Dupont 5-pin (from cut jumpers). The buttons come with a red and a black lead and have no polarity: red to PREV or NEXT, black into the GND splice. If the red leads reach the board, crimp them straight into the XH housing, otherwise extend them. Both signal leads are red, so tape the NEXT one before crimping.',
  left:{label:'XH 7-pin on J1',type:'xh',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
- right:[{label:'KY-040, Dupont 5-pin',type:'dup',pins:['CLK','DT','SW','+','GND']},{label:'Button "back" (soldered)',type:'sol',pins:['lead 1','lead 2']},{label:'Button "next" (soldered)',type:'sol',pins:['lead 1','lead 2']}],
- wires:[{from:0,c:'blk',to:[[0,4],[1,1],[2,1]]},{from:1,c:'red',to:[0,3]},{from:2,c:'wht',to:[1,0]},{from:3,c:'wht',to:[2,0],dash:1},{from:4,c:'blu',to:[0,2]},{from:5,c:'grn',to:[0,1]},{from:6,c:'yel',to:[0,0]}]},
+ right:[{label:'KY-040, Dupont 5-pin',type:'dup',pins:['CLK','DT','SW','+','GND']},{label:'Button "back" (pre-wired)',type:'sol',pins:['red lead','black lead']},{label:'Button "next" (pre-wired, tape)',type:'sol',pins:['red lead','black lead']}],
+ wires:[{from:0,c:'blk',to:[[0,4],[1,1],[2,1]]},{from:1,c:'red',to:[0,3]},{from:2,c:'red',to:[1,0]},{from:3,c:'red',to:[2,0],dash:1},{from:4,c:'blu',to:[0,2]},{from:5,c:'grn',to:[0,1]},{from:6,c:'yel',to:[0,0]}]},
 {title:'K2 · J4 → RC522, approx. 20 cm',note:'Details in cable-k2.png. IRQ on the RC522 stays free.',
  left:{label:'XH 7-pin on J4',type:'xh',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
  right:[{label:'RC522, Dupont 4-pin',type:'dup',pins:['SDA','SCK','MOSI','MISO']},{label:'RC522, Dupont 3-pin',type:'dup',pins:['GND','RST','3.3V']}],
