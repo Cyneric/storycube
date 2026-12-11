@@ -21,7 +21,11 @@ table{border-collapse:collapse;font-size:.8rem;margin-top:6px}td,th{border:1px s
 <h2>Connector orientation on the board</h2>
 <p>Top view on the labelled side, "50X70MM" at the top. Each JST-XH header has one long wall with two slots (orange). The plug's locking nose (orange ramp) sits on that same side and snaps into the slots. On J1–J3 the nose points to the back wall, on J4 to the speaker side. The plug only goes in one way round; do not force it.</p>
 <svg id="ori" viewBox="0 0 720 485"></svg>
-<p>The cable drawings below show the housings schematically, pin 1 at the top. The nose side is not drawn there; use this top view.</p>
+<p>Each dot shows the wire color that must end up over that hole. GND (black) of J1 sits over R4, the left end.</p>
+<h2>Check the plug before pushing it in</h2>
+<p>Front view: you stand at the speaker side and look at the board, the plug's wires point up, as in a photo of the plugged-in board. Left is the antenna side with the low column numbers. Hold the filled plug like this above its header and compare the colors from left to right. If they appear in the opposite order, the housing is filled mirrored: pull the contacts and refill it.</p>
+<svg id="front" viewBox="0 0 720 420"></svg>
+<p>The cable drawings below are schematic: housing upright, pin 1 at the top. They show which wire goes where, not which way the plug sits. For the physical order use the two views above.</p>
 <div id="out"></div>
 <h2>Power section (soldered, step 6)</h2>
 <table id="pw"></table>
@@ -56,19 +60,19 @@ function cable(cb){
 }
 const cables=[
 {title:'K1 · J1 → lid controls (KY-040 and two buttons), approx. 20 cm',note:'XH side crimped, KY-040 side Dupont 5-pin (from cut jumpers). The buttons come with a red and a black lead and have no polarity: red to PREV or NEXT, black into the GND splice. If the red leads reach the board, crimp them straight into the XH housing, otherwise extend them. Both signal leads are red, so tape the NEXT one before crimping.',
- left:{label:'XH 7-pin on J1',type:'xh',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
+ left:{label:'XH 7-pin on J1, pin 1 = R4',type:'xh',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
  right:[{label:'KY-040, Dupont 5-pin',type:'dup',pins:['CLK','DT','SW','+','GND']},{label:'Button "back" (pre-wired)',type:'sol',pins:['red lead','black lead']},{label:'Button "next" (pre-wired, tape)',type:'sol',pins:['red lead','black lead']}],
  wires:[{from:0,c:'blk',to:[[0,4],[1,1],[2,1]]},{from:1,c:'red',to:[0,3]},{from:2,c:'red',to:[1,0]},{from:3,c:'red',to:[2,0],dash:1},{from:4,c:'blu',to:[0,2]},{from:5,c:'grn',to:[0,1]},{from:6,c:'yel',to:[0,0]}]},
 {title:'K2 · J4 → RC522, approx. 20 cm',note:'Details in cable-k2.png. IRQ on the RC522 stays free.',
- left:{label:'XH 7-pin on J4',type:'xh',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
+ left:{label:'XH 7-pin on J4, pin 1 = C9',type:'xh',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
  right:[{label:'RC522, Dupont 4-pin',type:'dup',pins:['SDA','SCK','MOSI','MISO']},{label:'RC522, Dupont 3-pin',type:'dup',pins:['GND','RST','3.3V']}],
  wires:[{from:0,c:'yel',to:[0,1]},{from:1,c:'blu',to:[0,3]},{from:2,c:'grn',to:[0,2]},{from:3,c:'wht',to:[0,0]},{from:4,c:'wht',to:[1,1]},{from:5,c:'blk',to:[1,0]},{from:6,c:'red',to:[1,2]}]},
 {title:'K3 · J2 → power section, approx. 10 cm',note:'Soldered at the power section (step 6). Remove the test bridge VBAT–3V3 from J2 before plugging K3 in.',
- left:{label:'XH 3-pin on J2',type:'xh',pins:['VBAT','3V3','GND']},
+ left:{label:'XH 3-pin on J2, pin 1 = R13',type:'xh',pins:['VBAT','3V3','GND']},
  right:[{label:'VBAT node behind the switch',type:'sol',pins:['VBAT']},{label:'converter XL63070',type:'sol',pins:['VOUT','GND (input side)']}],
  wires:[{from:0,c:'yel',to:[0,0]},{from:1,c:'red',to:[1,0]},{from:2,c:'blk',to:[1,1]}]},
 {title:'K4 · J3 → USB-C breakout, approx. 10 cm',note:'Twist the two data wires. White/green follows the USB color convention. The GND pin of J3 stays empty: a second ground link would bypass the battery protection.',
- left:{label:'XH 3-pin on J3',type:'xh',pins:['GND','D+','D-']},
+ left:{label:'XH 3-pin on J3, pin 1 = R19',type:'xh',pins:['GND','D+','D-']},
  right:[{label:'USB-C breakout (soldered)',type:'sol',pins:['D+','D-']}],
  wires:[{from:0,to:null},{from:1,c:'grn',to:[0,0]},{from:2,c:'wht',to:[0,1]}]},
 {title:'K5 · speaker → MAX98357A',note:'Already built. Polarity does not matter.',
@@ -81,6 +85,30 @@ const cables=[
  wires:[{from:0,c:'red',to:[0,0]},{from:1,c:'blk',to:[0,1]}]}
 ];
 cables.forEach(cable);
+function colorsOf(i){const a=[];cables[i].wires.forEach(w=>a[w.from]=w.to==null?null:w.c);return a}
+// Front view: plug as seen from the speaker side, wires pointing up, low columns on the left
+(function(){
+  const P=40;let o='';
+  function plug(x,y,name,ci,row,col0){
+    const L=cables[ci].left,wc=colorsOf(ci),n=L.pins.length,w=n*P+12;
+    o+=T(x,y-78,name,'l b');
+    L.pins.forEach((p,i)=>{const px=x+6+P/2+i*P,c=wc[i];
+      if(c){o+=`<line x1='${px}' y1='${y}' x2='${px}' y2='${y-58}' style='stroke:${c=='blk'?'#8a9099':'#000'};stroke-width:10'/><line x1='${px}' y1='${y}' x2='${px}' y2='${y-58}' style='stroke:${C[c]};stroke-width:7'/>`+T(px,y-62,CN[c],'s b','middle')}
+      else o+=T(px,y-12,'empty','s b','middle','#ff8a8f')});
+    o+=`<rect x='${x}' y='${y}' width='${w}' height='30' rx='3' style='fill:#e8e2d0;stroke:#b5ad94;stroke-width:2'/>`;
+    L.pins.forEach((p,i)=>{const px=x+6+P/2+i*P;
+      o+=`<rect x='${px-6}' y='${y+9}' width='12' height='12' style='fill:#c9a227'/>`;
+      if(i==0)o+=`<circle cx='${px}' cy='${y+15}' r='12' style='fill:none;stroke:#fff;stroke-width:2.5'/>`;
+      o+=T(px,y+46,p,'s b mono','middle')+T(px,y+60,row+(col0+i),'s mono','middle','#9aa0a6')});
+    o+=T(x,y+80,`${CN[wc[0]]||'empty'} on the LEFT, over ${row}${col0}`,'m b','start','#f5a524');
+  }
+  plug(30,110,'J1 → K1 (row R)',0,'R',4);
+  plug(390,110,'J4 → K2 (row C)',1,'C',9);
+  plug(30,320,'J2 → K3 (row R)',2,'R',13);
+  plug(390,320,'J3 → K4 (row R)',3,'R',19);
+  o+=T(30,16,'← antenna side, column 1','m b','start','#9aa0a6')+T(690,16,'USB side, column 24 →','m b','end','#9aa0a6');
+  document.getElementById('front').innerHTML=o;
+})();
 (function(){
   const X=c=>60+(c-1)*26, Y={R:110,Q:136,P:162,O:188,E:302,D:328,C:354,B:380,A:406};
   const CR='#e8e2d0',ED='#b5ad94',OR='#f5a524';
@@ -92,7 +120,7 @@ cables.forEach(cable);
   ['O','E'].forEach(r=>o+=`<rect x='${X(2)-11}' y='${Y[r]-11}' width='${X(23)-X(2)+22}' height='22' style='fill:#0b0b0b;stroke:#444'/>`);
   o+=T((X(2)+X(23))/2,(Y.O+Y.E)/2+4,'ESP32','l b','middle','#666');
   // header with plug seen from above
-  function xh(r,a,b,name,pins,up,col){
+  function xh(r,a,b,name,pins,up,col,ci){
     const x0=X(a)-15,x1=X(b)+15,y0=Y[r]-17,h=34;
     let s=`<rect x='${x0}' y='${y0}' width='${x1-x0}' height='${h}' rx='2' style='fill:${CR};stroke:${ED};stroke-width:1.5'/>`;
     const wy=up?y0:y0+h-5;
@@ -103,16 +131,17 @@ cables.forEach(cable);
     s+=`<rect x='${x0+4}' y='${y0+6}' width='${x1-x0-8}' height='${h-12}' rx='2' style='fill:#fffaf0;stroke:#c9c1a8'/>`;
     const nx=(x0+x1)/2, ny=up?y0+6:y0+h-6;
     s+=`<path d='M${nx-12} ${ny} L${nx+12} ${ny} L${nx} ${up?ny-12:ny+12} Z' style='fill:${OR};stroke:#000'/>`;
-    for(let i=a;i<=b;i++)s+=`<circle cx='${X(i)}' cy='${Y[r]}' r='4' style='fill:${col}'/>`;
+    const wc=colorsOf(ci);
+    for(let i=a;i<=b;i++){const c=wc[i-a];s+=c?`<circle cx='${X(i)}' cy='${Y[r]}' r='5' style='fill:${C[c]};stroke:${c=='blk'?'#8a9099':'#000'};stroke-width:1.5'/>`:`<circle cx='${X(i)}' cy='${Y[r]}' r='5' style='fill:none;stroke:#999;stroke-dasharray:2 2'/>`}
     s+=`<circle cx='${X(a)}' cy='${Y[r]}' r='7' style='fill:none;stroke:#fff;stroke-width:2'/>`;
     pins.forEach((p,i)=>s+=T(X(a+i),up?Y[r]+30:Y[r]-24,p,'s mono b','middle',col));
     s+=T((x0+x1)/2,up?y0-18:y0+h+28,name,'m b','middle',col);
     s+=T((x0+x1)/2,up?y0-6:y0+h+16,up?'▲ nose to the back wall':'▼ nose to the speaker side','s b','middle',OR);
     return s}
-  o+=xh('R',4,10,'J1',['GND','3V3','PREV','NEXT','SW','DT','CLK'],1,'#a78bfa');
-  o+=xh('R',13,15,'J2',['VBAT','3V3','GND'],1,'#ff6b70');
-  o+=xh('R',19,21,'J3',['GND','D+','D-'],1,'#22c3c3');
-  o+=xh('C',9,15,'J4',['SCK','MISO','MOSI','SDA','RST','GND','3V3'],0,'#30c46c');
+  o+=xh('R',4,10,'J1 · K1',['GND','3V3','PREV','NEXT','SW','DT','CLK'],1,'#a78bfa',0);
+  o+=xh('R',13,15,'J2 · K3',['VBAT','3V3','GND'],1,'#ff6b70',2);
+  o+=xh('R',19,21,'J3 · K4',['GND','D+','D-'],1,'#22c3c3',3);
+  o+=xh('C',9,15,'J4 · K2',['SCK','MISO','MOSI','SDA','RST','GND','3V3'],0,'#30c46c',1);
   // legend
   const lx=470,ly=340;
   o+=`<circle cx='${lx}' cy='${ly}' r='7' style='fill:none;stroke:#fff;stroke-width:2'/>`+T(lx+14,ly+4,'pin 1 (mark it on the plug)','s');
