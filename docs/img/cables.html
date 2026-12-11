@@ -25,7 +25,7 @@ table{border-collapse:collapse;font-size:.8rem;margin-top:6px}td,th{border:1px s
 <h2>Check the plug before pushing it in</h2>
 <p>Front view: you stand at the speaker side and look at the board, the plug's wires point up, as in a photo of the plugged-in board. Left is the antenna side with the low column numbers. Hold the filled plug like this above its header and compare the colors from left to right. If they appear in the opposite order, the housing is filled mirrored: pull the contacts and refill it.</p>
 <svg id="front" viewBox="0 0 720 420"></svg>
-<p>The cable drawings below are schematic: housing upright, pin 1 at the top. They show which wire goes where, not which way the plug sits. For the physical order use the two views above.</p>
+<p>In the cable drawings below, each board-side XH housing is drawn as you see it when you look at its locking nose (orange), with the wires leaving to the right and the plugging end on the left. Hold the housing the same way, nose towards you, and fill it in the order shown. Pin 1 is circled. Because the nose of J1–J3 points to the back wall and that of J4 to the speaker side, pin 1 is at the bottom for J1–J3 and at the top for J4.</p>
 <div id="out"></div>
 <h2>Power section (soldered, step 6)</h2>
 <table id="pw"></table>
@@ -41,12 +41,20 @@ function cable(cb){
   const hl=L.pins.length*P+10;
   const [f,s,pc,tc]=HOUS[L.type];
   o+=T(lx-20,top-18,L.label,'m b');
-  o+=`<rect x='${lx}' y='${top}' width='56' height='${hl}' rx='4' style='fill:${f};stroke:${s};stroke-width:2'/>`;
-  L.pins.forEach((n,i)=>{const y=top+20+i*P;pos['L'+i]=[lx+56,y];o+=`<rect x='${lx+18}' y='${y-7}' width='20' height='14' style='fill:${pc}'/>`+T(lx+10,y+4,i+1,'s b mono','middle',L.type=='xh'?'#333':'#bbb')+T(lx-8,y+4,n,'s b mono','end')});
+  const nL=L.pins.length,W=L.nose?76:56,slot=i=>L.flip?nL-1-i:i;
+  o+=`<rect x='${lx}' y='${top}' width='${W}' height='${hl}' rx='4' style='fill:${f};stroke:${s};stroke-width:2'/>`;
+  if(L.nose){
+    // face view on the locking side: the nose sits near the mating end (left), the wires leave on the right
+    const nh=Math.min(44,hl-24),ny=top+(hl-nh)/2;
+    o+=`<path d='M${lx+5} ${ny} L${lx+22} ${ny+6} L${lx+22} ${ny+nh-6} L${lx+5} ${ny+nh} Z' style='fill:#f5a524;stroke:#000;stroke-width:1.5'/>`;
+    o+=T(lx+W/2,top+hl+16,'▲ nose faces you','s b','middle','#f5a524')+T(lx+W/2,top+hl+30,`← plugs onto ${L.hdr}`,'s b','middle','#9aa0a6');
+  }
+  L.pins.forEach((n,i)=>{const y=top+20+slot(i)*P;pos['L'+i]=[lx+W,y];const cx=L.nose?lx+40:lx+18;o+=`<rect x='${cx}' y='${y-7}' width='20' height='14' style='fill:${pc}'/>`+T(L.nose?lx+67:lx+10,y+4,i+1,'s b mono','middle',L.type=='xh'?'#333':'#bbb')+T(lx-8,y+4,n,'s b mono','end')});
+  if(L.nose)o+=`<circle cx='${lx+67}' cy='${top+20+slot(0)*P}' r='8' style='fill:none;stroke:#fff;stroke-width:2'/>`;
   let y=top;
   cb.right.forEach((g,gi)=>{const [f,s,pc]=HOUS[g.type];const h=g.pins.length*P-4;o+=T(rx,y-6,g.label,'s b');o+=`<rect x='${rx}' y='${y}' width='44' height='${h}' rx='3' style='fill:${f};stroke:${s}'/>`;
     g.pins.forEach((n,i)=>{const py=y+13+i*P;pos[gi+'_'+i]=[rx,py];o+=`<rect x='${rx+14}' y='${py-5}' width='16' height='10' style='fill:${pc}'/>`+T(rx+52,py+4,n,'s b mono','start')});y+=h+34});
-  const H=Math.max(top+hl,y)+20;
+  const H=Math.max(top+hl+(L.nose?34:0),y)+20;
   cb.wires.forEach(w=>{const [x1,y1]=pos['L'+w.from];
     if(w.to==null){o+=`<path d='M${x1+6} ${y1-6} l12 12 M${x1+18} ${y1-6} l-12 12' style='stroke:#ff5c63;stroke-width:3'/>`+T(x1+26,y1+4,'leave free','s b','start','#ff8a8f');return}
     const tos=Array.isArray(w.to[0])?w.to:[w.to];
@@ -60,19 +68,19 @@ function cable(cb){
 }
 const cables=[
 {title:'K1 · J1 → lid controls (KY-040 and two buttons), approx. 20 cm',note:'XH side crimped, KY-040 side Dupont 5-pin (from cut jumpers). The buttons come with a red and a black lead and have no polarity: red to PREV or NEXT, black into the GND splice. If the red leads reach the board, crimp them straight into the XH housing, otherwise extend them. Both signal leads are red, so tape the NEXT one before crimping.',
- left:{label:'XH 7-pin on J1, pin 1 = R4',type:'xh',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
+ left:{label:'XH 7-pin on J1, nose side',type:'xh',nose:1,flip:1,hdr:'J1',pins:['GND','3V3','PREV','NEXT','SW','DT','CLK']},
  right:[{label:'KY-040, Dupont 5-pin',type:'dup',pins:['CLK','DT','SW','+','GND']},{label:'Button "back" (pre-wired)',type:'sol',pins:['red lead','black lead']},{label:'Button "next" (pre-wired, tape)',type:'sol',pins:['red lead','black lead']}],
  wires:[{from:0,c:'blk',to:[[0,4],[1,1],[2,1]]},{from:1,c:'red',to:[0,3]},{from:2,c:'red',to:[1,0]},{from:3,c:'red',to:[2,0],dash:1},{from:4,c:'blu',to:[0,2]},{from:5,c:'grn',to:[0,1]},{from:6,c:'yel',to:[0,0]}]},
 {title:'K2 · J4 → RC522, approx. 20 cm',note:'Details in cable-k2.png. IRQ on the RC522 stays free.',
- left:{label:'XH 7-pin on J4, pin 1 = C9',type:'xh',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
+ left:{label:'XH 7-pin on J4, nose side',type:'xh',nose:1,hdr:'J4',pins:['SCK','MISO','MOSI','SDA','RST','GND','3V3']},
  right:[{label:'RC522, Dupont 4-pin',type:'dup',pins:['SDA','SCK','MOSI','MISO']},{label:'RC522, Dupont 3-pin',type:'dup',pins:['GND','RST','3.3V']}],
  wires:[{from:0,c:'yel',to:[0,1]},{from:1,c:'blu',to:[0,3]},{from:2,c:'grn',to:[0,2]},{from:3,c:'wht',to:[0,0]},{from:4,c:'wht',to:[1,1]},{from:5,c:'blk',to:[1,0]},{from:6,c:'red',to:[1,2]}]},
 {title:'K3 · J2 → power section, approx. 10 cm',note:'Soldered at the power section (step 6). Remove the test bridge VBAT–3V3 from J2 before plugging K3 in.',
- left:{label:'XH 3-pin on J2, pin 1 = R13',type:'xh',pins:['VBAT','3V3','GND']},
+ left:{label:'XH 3-pin on J2, nose side',type:'xh',nose:1,flip:1,hdr:'J2',pins:['VBAT','3V3','GND']},
  right:[{label:'VBAT node behind the switch',type:'sol',pins:['VBAT']},{label:'converter XL63070',type:'sol',pins:['VOUT','GND (input side)']}],
  wires:[{from:0,c:'yel',to:[0,0]},{from:1,c:'red',to:[1,0]},{from:2,c:'blk',to:[1,1]}]},
 {title:'K4 · J3 → USB-C breakout, approx. 10 cm',note:'Twist the two data wires. White/green follows the USB color convention. The GND pin of J3 stays empty: a second ground link would bypass the battery protection.',
- left:{label:'XH 3-pin on J3, pin 1 = R19',type:'xh',pins:['GND','D+','D-']},
+ left:{label:'XH 3-pin on J3, nose side',type:'xh',nose:1,flip:1,hdr:'J3',pins:['GND','D+','D-']},
  right:[{label:'USB-C breakout (soldered)',type:'sol',pins:['D+','D-']}],
  wires:[{from:0,to:null},{from:1,c:'grn',to:[0,0]},{from:2,c:'wht',to:[0,1]}]},
 {title:'K5 · speaker → MAX98357A',note:'Already built. Polarity does not matter.',
