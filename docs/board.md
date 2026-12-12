@@ -123,7 +123,7 @@ The cable side always carries the XH housing with crimped contacts, which plugs 
 
 | Cable | Length | Board side | Other end |
 |---|---|---|---|
-| K1 lid controls | approx. 20 cm | XH 7-pin on J1 | KY-040: Dupont 5-pin in header order (CLK, DT, SW, +, GND). Buttons: soldered to PREV or NEXT and GND, heat shrink |
+| K1 lid controls | approx. 20 cm | XH 7-pin on J1 | KY-040: Dupont 5-pin in header order (CLK, DT, SW, +, GND). Buttons: pre-wired red and black leads, red to PREV or NEXT, black into the GND splice |
 | K2 RC522 | approx. 20 cm | XH 7-pin on J4 | Dupont 4-pin (SDA, SCK, MOSI, MISO) and Dupont 3-pin (GND, RST, 3.3V), IRQ unused |
 | K3 power | approx. 10 cm | XH 3-pin on J2 | soldered: VBAT to the node behind the switch, 3V3 to the converter output, GND to the converter ground |
 | K4 USB data | approx. 10 cm | XH 3-pin on J3, only D+ and D- used | soldered to D+ and D- of the USB-C breakout, wires twisted |

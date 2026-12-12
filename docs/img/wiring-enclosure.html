@@ -4,142 +4,166 @@
 <meta charset="utf-8">
 <title>Storycube: wiring inside the enclosure</title>
 <style>
-:root{--background:#16181d;--foreground:#e6e8eb;--muted:#22252b;--muted-foreground:#9aa0a6;--card:#1c1f24;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
-body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:1100px;margin:24px auto;padding:0 16px}
+:root{--background:#16181d;--foreground:#e6e8eb;--muted-foreground:#9aa0a6;--border:#3a3f47;--warning:#f5a524;--destructive:#e5484d;--font-sans:system-ui,"Segoe UI",sans-serif;--font-mono:Consolas,monospace}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);max-width:1200px;margin:24px auto;padding:0 16px}
 h1{font-size:1.2rem}
 svg{width:100%;height:auto;display:block}
 text{font-family:var(--font-sans);fill:var(--foreground)}
-.s{font-size:10px}.m{font-size:12px}.l{font-size:14px}.xl{font-size:16px}.b{font-weight:700}.mono{font-family:var(--font-mono)}
+.xs{font-size:8px}.s{font-size:10px}.m{font-size:12px}.l{font-size:14px}.xl{font-size:16px}.b{font-weight:700}.mono{font-family:var(--font-mono)}
 p{margin:.4em 0;font-size:.85rem;color:var(--muted-foreground)}
 </style>
 </head>
 <body>
 <h1>Storycube: wiring inside the enclosure</h1>
-<p>Schematic, not to scale. Where the connectors sit on the board is shown in <code>board.png</code>. Cable list and power section as a table: <code>docs/board.md</code>.</p>
-<svg id="v" viewBox="0 0 1240 1050"></svg>
+<p>Schematic, not to scale. The main board is drawn as the top view with "50X70MM" at the top: row R faces the back wall, row A the speaker chamber, antenna on the left. Every wire is drawn in its real color, the same as in <code>cables.png</code>. Exact hole positions: <code>board.png</code>. Cable list and power section as a table: <code>docs/board.md</code>.</p>
+<svg id="v" viewBox="0 0 1320 990"></svg>
 <script>
-const CREAM='#e8e2d0', PAD='#d9b44a';
-const GND='#a0a6ad',V33='#e5484d',VBAT='#f5a524';
-const PINK='#f472b6',LIL='#a78bfa',CYA='#22c3c3',GRN='#30a46c',BLU='#4c8dff';
-let o='';
+const C={blk:'#141414',red:'#e5262e',yel:'#ffd400',grn:'#30c46c',blu:'#2f6fff',wht:'#f4f4f4'};
+const CREAM='#e8e2d0', PAD='#d9b44a', OR='#f5a524';
+let o='', ov='';
 const rect=(x,y,w,h,st,rx=0)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${rx}' style='${st}'/>`;
 const T=(x,y,t,cls='m',a='start',fill='')=>`<text class='${cls}' x='${x}' y='${y}' text-anchor='${a}' ${fill?`style='fill:${fill}'`:''}>${t}</text>`;
 const dot=(x,y,col='#fff',r=5)=>`<circle cx='${x}' cy='${y}' r='${r}' style='fill:${col};stroke:#000;stroke-width:1'/>`;
-function W(x1,y1,d1,x2,y2,d2,col,w=3.5,dash=''){return `<path d='M${x1} ${y1} C${x1+d1[0]} ${y1+d1[1]} ${x2+d2[0]} ${y2+d2[1]} ${x2} ${y2}' style='fill:none;stroke:${col};stroke-width:${w};stroke-linecap:round${dash?';stroke-dasharray:'+dash:''}'/>`}
-const V=(x1,y1,x2,y2,col)=>W(x1,y1,[0,(y2-y1)/2],x2,y2,[0,(y1-y2)/2],col);
-const P=(pts,col,w=3.5)=>`<polyline points='${pts.map(p=>p.join(',')).join(' ')}' style='fill:none;stroke:${col};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round'/>`;
+const edge=c=>c=='blk'?'#8a9099':'#000';
+// wire with a contrasting outline, so black and white stay visible and crossings read as overpasses
+const wp=(d,c,dash)=>`<path d='${d}' style='fill:none;stroke:${edge(c)};stroke-width:6.5;stroke-linejoin:round;stroke-linecap:round'/><path d='${d}' style='fill:none;stroke:${C[c]};stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round${dash?';stroke-dasharray:7 5':''}'/>`;
+const cv=(x1,y1,x2,y2)=>{const m=(y1+y2)/2;return `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`};
+const pl=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
 const tag=(x,y,t,col)=>{const w=t.length*6.4+16;return rect(x-w/2,y-11,w,21,`fill:var(--background);stroke:${col};stroke-width:1.5`,4)+T(x,y+4,t,'s b','middle',col)};
-function xhH(xs,y,labels,title){const x=xs[0]-15,w=(xs.length-1)*24+30;let s=rect(x,y-30,w,30,`fill:${CREAM};stroke:#b5ad94`,3)+rect(x+4,y-26,w-8,22,'fill:#f6f2e6;stroke:#d0c8b0',2);xs.forEach((px,i)=>{s+=dot(px,y-30,PAD,3.5)+T(px,y-11,labels[i],'s mono b','middle','#333')});return s+T(x+w/2,y+18,title,'s b','middle','#e8e2d0')}
-function xhV(x,ys,labels,title){const y=ys[0]-15,h=(ys.length-1)*24+30;let s=rect(x,y,30,h,`fill:${CREAM};stroke:#b5ad94`,3)+rect(x+4,y+4,22,h-8,'fill:#f6f2e6;stroke:#d0c8b0',2);ys.forEach((py,i)=>{s+=dot(x+30,py,PAD,3.5)+T(x-6,py+4,labels[i],'s mono b','end')});return s+T(x-6,y-6,title,'s b','end','#e8e2d0')}
 const dup=(x0,y,n,step)=>rect(x0-step/2+2,y,n*step-4,20,'fill:#111;stroke:#666',2);
 
+// ---------- board geometry (top view, printed labels) ----------
+const X=c=>258+(c-1)*20.5;
+const Y={R:352,O:398,E:492,C:570,A:614};
+
 // ---------- zones ----------
-o+=rect(20,20,960,200,'fill:#1b1e24;stroke:var(--border);stroke-dasharray:6 4',8)+T(36,42,'LID (inside)','m b','start','#9aa0a6');
-o+=rect(790,250,440,790,'fill:#1b1e24;stroke:var(--border);stroke-dasharray:6 4',8)+T(806,1028,'POWER SECTION (on the back wall, all soldered)','m b','start','#9aa0a6');
+o+=rect(20,20,700,205,'fill:#1b1e24;stroke:var(--border);stroke-dasharray:6 4',8)+T(36,42,'LID (inside)','m b','start','#9aa0a6');
+o+=rect(790,240,510,730,'fill:#1b1e24;stroke:var(--border);stroke-dasharray:6 4',8)+T(806,958,'POWER SECTION (on the back wall, all soldered)','m b','start','#9aa0a6');
 
 // ---------- lid ----------
-o+=rect(60,50,250,120,'fill:#1f4fa0;stroke:#4c8dff',6)+T(185,90,'RC522','xl b','middle')+T(185,108,'flat side towards the lid','s','middle','#cfe0ff');
-o+=T(120,140,'Dupont 4-pin ↓','s b','middle','#fff')+T(195,128,'IRQ','s b','middle','#ffb3b3')+T(195,140,'unused','s b','middle','#ffb3b3')+T(260,140,'Dupont 3-pin ↓','s b','middle','#fff');
-const rc={SDA:75,SCK:105,MOSI:135,MISO:165,IRQ:195,GND:225,RST:255,'3.3V':285};
-Object.entries(rc).forEach(([n,x])=>{o+=rect(x-1.5,170,3,8,'fill:#ccc')+T(x,164,n,'s mono','middle','#e6eeff')});
-o+=dup(75,178,4,30)+dup(225,178,3,30);
-[[460,'Back',PINK],[600,'Next',LIL]].forEach(([x,n,c])=>{o+=`<circle cx='${x}' cy='95' r='30' style='fill:#b8bcc2;stroke:#888'/><circle cx='${x}' cy='95' r='16' style='fill:#d9dde3;stroke:#999'/>`+T(x,52,'Button "'+n+'"','m b','middle');o+=V(x-10,125,x-10,192,c)+V(x+10,125,x+10,192,GND)+dot(x-10,192,'#fff',4.5)+dot(x+10,192,'#fff',4.5)});
-o+=T(530,150,'solder wires on','s b','middle','#bbb')+T(530,164,'+ heat shrink','s b','middle','#bbb');
-o+=rect(720,50,190,110,'fill:#111;stroke:#555',6)+`<circle cx='815' cy='76' r='20' style='fill:#333;stroke:#666'/><circle cx='815' cy='76' r='7' style='fill:#999'/>`+T(815,114,'KY-040','l b','middle')+T(815,130,'Dupont 5-pin ↓','s b','middle','#fff');
-const ky={CLK:740,DT:775,SW:810,'+':845,GND:880};
-Object.entries(ky).forEach(([n,x])=>{o+=rect(x-1.5,160,3,8,'fill:#ccc')+T(x,153,n,'s mono b','middle')});
-o+=dup(740,168,5,35);
+const rc={SDA:55,SCK:85,MOSI:115,MISO:145,IRQ:175,GND:205,RST:235,'3.3V':265};
+o+=rect(35,50,250,120,'fill:#1f4fa0;stroke:#4c8dff',6)+T(160,88,'RC522','xl b','middle')+T(160,106,'flat side towards the lid','s','middle','#cfe0ff');
+o+=T(100,140,'Dupont 4-pin ↓','s b','middle','#fff')+T(175,128,'IRQ','s b','middle','#ffb3b3')+T(175,140,'unused','s b','middle','#ffb3b3')+T(235,140,'Dupont 3-pin ↓','s b','middle','#fff');
+Object.entries(rc).forEach(([n,x])=>{o+=rect(x-1.5,170,3,8,'fill:#ccc')+T(x,164,n,'xs mono','middle','#e6eeff')});
+o+=dup(55,178,4,30)+dup(205,178,3,30);
+const btn={back:340,next:420};
+[[btn.back,'Back'],[btn.next,'Next']].forEach(([x,n])=>{o+=`<circle cx='${x}' cy='95' r='30' style='fill:#b8bcc2;stroke:#888'/><circle cx='${x}' cy='95' r='16' style='fill:#d9dde3;stroke:#999'/>`+T(x,55,'Button "'+n+'"','s b','middle')});
+const ky={CLK:500,DT:535,SW:570,'+':605,GND:640};
+o+=rect(480,50,190,110,'fill:#111;stroke:#555',6)+`<circle cx='575' cy='76' r='20' style='fill:#333;stroke:#666'/><circle cx='575' cy='76' r='7' style='fill:#999'/>`+T(575,114,'KY-040','l b','middle')+T(575,130,'Dupont 5-pin ↓','s b','middle','#fff');
+Object.entries(ky).forEach(([n,x])=>{o+=rect(x-1.5,160,3,8,'fill:#ccc')+T(x,154,n,'s mono b','middle')});
+o+=dup(500,168,5,35);
 
-// ---------- PCB ----------
-o+=rect(300,330,400,260,'fill:#1f3a2b;stroke:#3d6b52;stroke-width:2',8);
-o+=rect(470,400,170,90,'fill:#111;stroke:#555',4)+T(555,440,'ESP32-S3','l b','middle')+T(555,460,'on the board','s','middle','#9aa0a6');
-o+=T(320,420,'BOARD','m b','start','#7fbf9a')+T(320,436,'(schematic)','s','start','#7fbf9a');
-const j4x=[330,354,378,402,426,450,474], j1x=[520,544,568,592,616,640,664];
-o+=xhH(j4x,330,['SCK','MISO','MOSI','SDA','RST','GND','3V3'],'J4 · XH 7-pin');
-o+=xhH(j1x,330,['GND','3V3','PREV','NEXT','SW','DT','CLK'],'J1 · XH 7-pin');
-const j3={'D-':370,'D+':394,GND:418}, j2={GND:480,'3V3':504,VBAT:528};
-o+=xhV(700,Object.values(j3),Object.keys(j3),'J3 · XH 3');
-o+=xhV(700,Object.values(j2),Object.keys(j2),'J2 · XH 3');
-o+=`<path d='M736 412 l12 12 M748 412 l-12 12' style='stroke:var(--destructive);stroke-width:3'/>`+T(754,422,'unused!','s b','start','var(--destructive)');
-o+=rect(330,500,110,46,'fill:#6b3fa0;stroke:#000',4)+T(385,527,'MAX98357A','s b','middle','#fff');
-o+=rect(345,546,80,30,'fill:#3fa34d;stroke:#1d6b2a',3)+`<circle cx='365' cy='561' r='8' style='fill:#ccc;stroke:#666'/><circle cx='405' cy='561' r='8' style='fill:#ccc;stroke:#666'/>`+T(450,566,'screw terminal','s b','start','#8fd19e');
+// ---------- main board ----------
+o+=rect(242,330,504,302,'fill:#1f3a2b;stroke:#3d6b52;stroke-width:2',8);
+Object.entries(Y).forEach(([r,y])=>o+=T(X(1),y+4,r,'s b mono','middle','#7fbf9a'));
+o+=rect(X(2)-9,Y.O-8,X(23)-X(2)+18,Y.E-Y.O+16,'fill:#0d0d0d;stroke:#444',3);
+['O','E'].forEach(r=>{for(let c=2;c<=23;c++)o+=`<circle cx='${X(c)}' cy='${Y[r]}' r='2.5' style='fill:#777'/>`});
+o+=T((X(2)+X(23))/2,442,'ESP32-S3','l b','middle')+T((X(2)+X(23))/2,460,'header rows O and E','s','middle','#9aa0a6');
+o+=T(X(2)+6,449,'◂ antenna','s','start','#9aa0a6')+T(X(23)-6,449,'USB ▸','s','end','#9aa0a6');
+// upright modules in row A
+o+=rect(X(2)-10,606,X(8)-X(2)+20,16,'fill:#6b3fa0;stroke:#000',2)+T((X(2)+X(8))/2,617,'U2 MAX98357A (upright)','xs b','middle','#fff');
+o+=rect(X(16)-10,606,X(21)-X(16)+20,16,'fill:#2b5d8a;stroke:#000',2)+T((X(16)+X(21))/2,617,'U3 microSD (upright)','xs b','middle','#fff');
+o+=rect(300,632,60,20,'fill:#3fa34d;stroke:#1d6b2a',3)+`<circle cx='315' cy='642' r='6' style='fill:#ccc;stroke:#666'/><circle cx='345' cy='642' r='6' style='fill:#ccc;stroke:#666'/>`+T(366,646,'screw terminal  + / −','s b','start','#8fd19e');
+o+=T(736,626,'top view','s','end','#7fbf9a');
 
-// ---------- K2 ----------
-[['SCK',BLU],['MISO',CYA],['MOSI',LIL],['SDA',GRN],['RST',PINK],['GND',GND],['3.3V',V33]].forEach(([n,c],i)=>o+=V(j4x[i],300,rc[n],198,c));
-o+=tag(170,262,'K2 · approx. 20 cm','#4c8dff');
+// ---------- K2: J4 (C9–C15) → RC522, runs over the board to the left and up ----------
+const K2=[['SCK','yel'],['MISO','blu'],['MOSI','grn'],['SDA','wht'],['RST','wht'],['GND','blk'],['3.3V','red']];
+K2.forEach(([n,c],i)=>{const px=X(9+i),ly=548-i*6.3,lx=196+i*6;o+=wp(pl([[px,Y.C],[px,ly],[lx,ly],[lx,262]])+' '+cv(lx,262,rc[n],198).replace('M','L'),c)});
+ov+=tag(125,262,'K2 · approx. 20 cm','#30c46c');
 
-// ---------- K1 ----------
-const sp=[500,258];
-o+=V(j1x[0],300,sp[0],sp[1],GND);
-o+=W(sp[0],sp[1],[-20,-30],470,192,[0,30],GND)+W(sp[0],sp[1],[60,-20],610,192,[0,30],GND)+W(sp[0],sp[1],[160,0],ky.GND,188,[0,50],GND);
-o+=dot(sp[0],sp[1],'#fff',7)+T(sp[0]-12,sp[1]+4,'split GND ▸','s b','end',GND);
-o+=V(j1x[1],300,ky['+'],188,V33)+V(j1x[2],300,450,192,PINK)+V(j1x[3],300,590,192,LIL)+V(j1x[4],300,ky.SW,188,CYA)+V(j1x[5],300,ky.DT,188,GRN)+V(j1x[6],300,ky.CLK,188,BLU);
-o+=tag(960,236,'K1 · approx. 20 cm','#a78bfa');
+// ---------- K1: J1 (R4–R10) → lid ----------
+const j1=[4,5,6,7,8,9,10].map(X), sp=[300,258];
+o+=wp(cv(j1[0],Y.R,sp[0],sp[1]),'blk');
+o+=wp(cv(sp[0],sp[1],btn.back+8,125),'blk')+wp(cv(sp[0],sp[1],btn.next+8,125),'blk')+wp(cv(sp[0],sp[1],ky.GND,188),'blk');
+o+=wp(cv(j1[1],Y.R,ky['+'],188),'red');
+o+=wp(cv(j1[2],Y.R,btn.back-8,125),'red');
+o+=wp(cv(j1[3],Y.R,btn.next-8,125),'red',1);
+o+=wp(cv(j1[4],Y.R,ky.SW,188),'blu')+wp(cv(j1[5],Y.R,ky.DT,188),'grn')+wp(cv(j1[6],Y.R,ky.CLK,188),'yel');
+ov+=dot(sp[0],sp[1],'#fff',7)+T(sp[0]-10,sp[1]+22,'GND splice','s b','end','#cfd3d8');
+ov+=T(btn.next+26,140,'tape','s b','start',OR);
+ov+=tag(650,236,'K1 · approx. 20 cm','#a78bfa');
 
-// ---------- speaker K5 ----------
-o+=`<circle cx='150' cy='760' r='80' style='fill:#222;stroke:#555;stroke-width:2'/><circle cx='150' cy='760' r='45' style='fill:#2c2c2c;stroke:#444'/><circle cx='150' cy='760' r='18' style='fill:#444'/>`+T(150,868,'Speaker','l b','middle');
-o+=dot(120,690,'#ddd',5)+dot(180,690,'#ddd',5);
-o+=W(365,570,[0,80],120,690,[0,-70],V33)+W(405,570,[0,100],180,690,[0,-60],'#666');
-o+=tag(150,900,'K5 · existing, polarity irrelevant','#4c8dff');
-
-// ---------- power ----------
-// USB-C breakout
-o+=rect(880,264,100,22,'fill:#9aa0a6;stroke:#ccc',4)+T(930,279,'USB-C','s b','middle','#111');
-o+=rect(860,286,180,50,'fill:#1f7a3a;stroke:#2fa356',4)+T(950,312,'USB-C breakout','s b','middle','#fff');
-o+=T(1050,284,'outside on the back wall','s','start','#9aa0a6')+T(1050,300,'measure CC1/CC2 to G:','s','start','#9aa0a6')+T(1050,314,'approx. 5.1 kΩ, else add resistors','s','start','#9aa0a6');
-const ub={V:880,'D-':920,'D+':960,G:1000};
-Object.entries(ub).forEach(([n,x])=>o+=dot(x,336,PAD,4)+T(x,330,n,'s mono b','middle','#fff'));
-// K4 D lines
-o+=W(ub['D-'],336,[0,30],730,j3['D-'],[90,0],BLU)+W(ub['D+'],336,[0,50],730,j3['D+'],[110,0],CYA);
-o+=tag(818,350,'K4 · twisted','#22c3c3');
-// TP4056
-o+=rect(860,430,300,70,'fill:#1f4fa0;stroke:#4c8dff',4)+T(1010,462,'TP4056 charger module','m b','middle')+T(1010,480,'its own USB port stays unused','s','middle','#cfe0ff');
-o+=dot(880,430,PAD,4)+T(880,446,'IN+','s mono b','middle')+dot(940,430,PAD,4)+T(940,446,'IN-','s mono b','middle');
-const tb={'OUT-':880,'B-':970,'B+':1030,'OUT+':1140};
-Object.entries(tb).forEach(([n,x])=>o+=dot(x,500,PAD,4)+T(x,494,n,'s mono b','middle'));
-o+=V(ub.V,336,880,430,VBAT)+P([[ub.G,336],[ub.G,400],[940,400],[940,430]],GND);
-// battery
-o+=rect(945,880,110,56,'fill:#2f6fb5;stroke:#1d4a80',6)+T(1000,905,'Battery','m b','middle','#fff')+T(1000,921,'18650 1S2P','s','middle','#fff');
-o+=rect(945,800,110,22,`fill:${CREAM};stroke:#b5ad94`,3)+rect(945,822,110,22,`fill:#f6f2e6;stroke:#b5ad94`,3);
-o+=T(1062,816,'K6 · XH 2-pin','s b','start','#e8e2d0')+T(1062,830,'battery swappable','s','start','#9aa0a6')+T(1062,844,'check polarity first!','s b','start','var(--warning)');
-o+=V(tb['B-'],500,970,800,GND)+V(tb['B+'],500,1030,800,V33)+V(970,844,970,880,GND)+V(1030,844,1030,880,V33);
-o+=T(962,660,'B−','s b','end',GND)+T(1038,660,'B+','s b','start',V33);
-// switch
-o+=rect(1165,560,60,60,'fill:#111;stroke:#555',6)+rect(1179,572,32,36,'fill:#2a2a2a;stroke:#666',3)+T(1195,595,'I/O','s b','middle')+T(1158,595,'switch','s b','end');
-o+=V(tb['OUT+'],500,1195,560,VBAT)+dot(1195,560,'#ddd',4)+dot(1195,620,'#ddd',4);
-// VBAT bus under the battery
-const busY=985;
-o+=P([[1195,620],[1195,busY],[760,busY]],VBAT);
-o+=W(760,busY,[0,-200],730,j2.VBAT,[40,0],VBAT);
-const vbn=[925,busY];
-o+=P([[925,busY],[925,716]],VBAT)+dot(vbn[0],vbn[1],'#fff',7)+T(925,busY+20,'VBAT','s b','middle',VBAT);
-o+=tag(1080,busY-18,'route VBAT under the battery','#f5a524');
+// ---------- power section parts ----------
 // converter
-o+=rect(800,660,140,56,'fill:#c0392b;stroke:#e5484d',4)+T(870,692,'3.3 V converter','m b','middle','#fff');
-o+=dot(815,660,PAD,4)+T(815,676,'OUT+','s mono','middle','#fff')+dot(850,660,PAD,4)+T(850,676,'OUT-','s mono','middle','#fff')+dot(895,660,PAD,4)+T(895,676,'IN-','s mono','middle','#fff')+dot(925,716,PAD,4)+T(925,710,'IN+','s mono','middle','#fff');
-o+=T(858,740,'connect only after','s b','middle','var(--warning)')+T(858,754,'measuring 3.2 to 3.4 V','s b','middle','var(--warning)');
-o+=T(850,650,'unused','s','middle','#9aa0a6');
-// GND node
-const gn=[895,590];
-o+=V(tb['OUT-'],500,gn[0],gn[1],GND)+V(gn[0],gn[1],895,660,GND)+dot(gn[0],gn[1],'#fff',7)+T(gn[0]+12,gn[1]+4,'GND','s b','start',GND);
-o+=W(gn[0],gn[1],[-80,0],730,j2.GND,[60,0],GND);
-// 3V3
-o+=W(815,660,[-30,-60],730,j2['3V3'],[50,0],V33);
-o+=tag(800,452,'K3 · approx. 10 cm','#f5a524');
-// elko note
-o+=rect(796,780,120,78,'fill:none;stroke:var(--warning);stroke-dasharray:4 3',6)+T(856,798,'470 µF electrolytic','s b','middle','var(--warning)')+T(856,812,'capacitor (later)','s b','middle','var(--warning)')+T(856,830,'+ to VBAT, − to GND','s','middle','var(--warning)')+T(856,846,'e.g. on the J2 cable','s','middle','var(--warning)');
+o+=rect(870,330,160,60,'fill:#c0392b;stroke:#e5484d',4)+T(950,362,'3.3 V converter XL63070','s b','middle','#fff');
+const cvp={VOUT:[870,345],VIN:[1000,330],GND:[960,390],OUTm:[1010,390]};
+o+=T(876,349,'VOUT','xs mono b','start','#fff')+T(1000,343,'VIN','xs mono b','middle','#fff')+T(958,384,'GND','xs mono b','middle','#fff')+T(1012,384,'OUT−','xs mono','middle','#fff')+T(1012,404,'unused','xs','middle','#9aa0a6');
+o+=T(800,304,'connect K3 only after measuring','s b','start','var(--warning)')+T(800,318,'3.2 to 3.4 V at VOUT','s b','start','var(--warning)');
+// capacitor note
+o+=rect(1048,300,140,78,'fill:none;stroke:var(--warning);stroke-dasharray:4 3',6)+T(1118,318,'470 µF electrolytic','s b','middle','var(--warning)')+T(1118,332,'capacitor (later)','s b','middle','var(--warning)')+T(1118,350,'+ to VBAT, − to GND','s','middle','var(--warning)')+T(1118,366,'e.g. on the J2 cable','s','middle','var(--warning)');
+// switch
+o+=rect(1210,330,60,60,'fill:#111;stroke:#555',6)+rect(1224,342,32,36,'fill:#2a2a2a;stroke:#666',3)+T(1240,365,'I/O','s b','middle')+T(1250,318,'switch','s b','start');
+// TP4056
+o+=rect(900,520,300,70,'fill:#1f4fa0;stroke:#4c8dff',4)+T(1060,552,'TP4056 charger module','m b','middle')+T(1060,570,'its own USB port stays unused','s','middle','#cfe0ff');
+const tp={INp:[900,540],INm:[900,570],OUTm:[960,520],OUTp:[1160,520],Bm:[1020,590],Bp:[1080,590]};
+o+=T(906,544,'IN+','xs mono b','start')+T(906,574,'IN−','xs mono b','start')+T(960,533,'OUT−','xs mono b','middle')+T(1160,533,'OUT+','xs mono b','middle')+T(1020,584,'B−','xs mono b','middle')+T(1080,584,'B+','xs mono b','middle');
+// USB-C breakout
+o+=rect(810,600,90,90,'fill:#1f7a3a;stroke:#2fa356',4)+T(862,668,'USB-C','s b','middle','#fff')+T(862,680,'breakout','s b','middle','#fff')+rect(832,690,50,14,'fill:#9aa0a6;stroke:#ccc',3);
+const ub={V:[860,600],G:[880,600],Dp:[810,620],Dm:[810,645]};
+o+=T(860,614,'V','xs mono b','middle','#fff')+T(880,614,'G','xs mono b','middle','#fff')+T(816,623,'D+','xs mono b','start','#fff')+T(816,648,'D−','xs mono b','start','#fff');
+o+=T(810,722,'outside on the back wall','s','start','#9aa0a6')+T(810,736,'measure CC1/CC2 to G:','s','start','#9aa0a6')+T(810,750,'approx. 5.1 kΩ, else add resistors','s','start','#9aa0a6');
+// battery and K6
+o+=rect(995,760,110,22,`fill:${CREAM};stroke:#b5ad94`,3)+rect(995,782,110,22,`fill:#f6f2e6;stroke:#b5ad94`,3);
+o+=rect(995,840,110,56,'fill:#2f6fb5;stroke:#1d4a80',6)+T(1050,865,'Battery','m b','middle','#fff')+T(1050,881,'18650 1S2P','s','middle','#fff');
+o+=T(1112,776,'K6 · XH 2-pin','s b','start','#e8e2d0')+T(1112,790,'battery swappable','s','start','#9aa0a6')+T(1112,804,'check polarity first!','s b','start','var(--warning)');
+
+// power wires
+o+=wp(pl([ub.V,[860,540],tp.INp]),'red')+wp(pl([ub.G,[880,570],tp.INm]),'blk');
+o+=wp(pl([tp.OUTp,[1160,450],[1240,450],[1240,390]]),'red');
+const NV=[1000,280], NG=[960,450];
+o+=wp(pl([[1240,330],[1240,280],NV]),'yel')+wp(pl([NV,cvp.VIN]),'yel');
+o+=wp(pl([cvp.GND,NG]),'blk')+wp(pl([tp.OUTm,NG]),'blk');
+o+=wp(pl([tp.Bm,[1020,760]]),'blk')+wp(pl([tp.Bp,[1080,760]]),'red')+wp(pl([[1020,804],[1020,840]]),'blk')+wp(pl([[1080,804],[1080,840]]),'red');
+o+=T(1012,690,'B−','s b','end','#cfd3d8')+T(1088,690,'B+','s b','start','#ff8a8f');
+
+// ---------- K3: J2 (R13–R15) → power section ----------
+const j2={VBAT:X(13),V33:X(14),GND:X(15)};
+o+=wp(pl([[j2.VBAT,Y.R],[j2.VBAT,280],NV]),'yel');
+o+=wp(pl([[j2.V33,Y.R],[j2.V33,290],[784,290],[784,345],cvp.VOUT]),'red');
+o+=wp(pl([[j2.GND,Y.R],[j2.GND,300],[774,300],[774,450],NG]),'blk');
+ov+=dot(NV[0],NV[1],'#fff',7)+T(NV[0],NV[1]-12,'VBAT node','s b','middle','#ffe066');
+ov+=dot(NG[0],NG[1],'#fff',7)+T(NG[0]+12,NG[1]+4,'GND node','s b','start','#cfd3d8');
+ov+=tag(860,258,'K3 · approx. 10 cm','#ff6b70');
+
+// ---------- K4: J3 (R19–R21) → USB-C breakout ----------
+o+=wp(pl([[X(20),Y.R],[X(20),315],[764,315],[764,620],ub.Dp]),'grn');
+o+=wp(pl([[X(21),Y.R],[X(21),325],[756,325],[756,645],ub.Dm]),'wht');
+ov+=`<path d='M${X(19)-5} 317 l10 10 M${X(19)+5} 317 l-10 10' style='stroke:var(--destructive);stroke-width:2.5'/>`+T(X(19)-10,326,'unused','s b','end','var(--destructive)');
+ov+=tag(705,660,'K4 · twisted','#22c3c3');
+
+// ---------- K5: speaker ----------
+o+=`<circle cx='130' cy='800' r='75' style='fill:#222;stroke:#555;stroke-width:2'/><circle cx='130' cy='800' r='42' style='fill:#2c2c2c;stroke:#444'/><circle cx='130' cy='800' r='17' style='fill:#444'/>`+T(130,900,'Speaker','l b','middle');
+o+=wp(cv(315,648,105,732),'red')+wp(cv(345,648,155,732),'blk');
+ov+=dot(105,732,'#ddd',4)+dot(155,732,'#ddd',4);
+ov+=tag(130,930,'K5 · existing, polarity irrelevant','#9aa0a6');
+
+// ---------- XH housings on the board (drawn over the wire ends) ----------
+function hous(a,b,row,labels,name,col,up){
+  const y=Y[row],x0=X(a)-11,x1=X(b)+11,y0=y-14,w=x1-x0,cx=(x0+x1)/2;
+  let s=rect(x0,y0,w,28,`fill:${CREAM};stroke:#b5ad94;stroke-width:1.5`,3);
+  s+=rect(x0,up?y0:y0+24,w,4,`fill:${OR}`);
+  s+=`<path d='M${cx-9} ${up?y0:y0+28} L${cx+9} ${up?y0:y0+28} L${cx} ${up?y0-10:y0+38} Z' style='fill:${OR};stroke:#000'/>`;
+  for(let c=a;c<=b;c++)s+=dot(X(c),y,PAD,3.5);
+  s+=`<circle cx='${X(a)}' cy='${y}' r='7.5' style='fill:none;stroke:#fff;stroke-width:2'/>`;
+  labels.forEach((t,i)=>s+=T(X(a+i),y+26,t,'xs mono b','middle','#d7e6dc'));
+  return s+T(x0-5,y+4,name,'m b','end',col);
+}
+ov+=hous(4,10,'R',['GND','3V3','PREV','NEXT','SW','DT','CLK'],'J1','#a78bfa',1);
+ov+=hous(13,15,'R',['VBAT','3V3','GND'],'J2','#ff6b70',1);
+ov+=hous(19,21,'R',['GND','D+','D−'],'J3','#22c3c3',1);
+ov+=hous(9,15,'C',['SCK','MISO','MOSI','SDA','RST','GND','3V3'],'J4','#30c46c',0);
 
 // ---------- legend ----------
-const lx=300,ly=640;
-o+=rect(lx,ly,440,300,'fill:#1b1e24;stroke:var(--border)',8)+T(lx+16,ly+24,'Legend','m b');
-o+=rect(lx+20,ly+40,40,18,`fill:${CREAM};stroke:#b5ad94`,3)+T(lx+72,ly+54,'JST-XH, crimped (at the board, at the battery)','s');
-o+=rect(lx+20,ly+70,40,18,'fill:#111;stroke:#666',2)+T(lx+72,ly+84,'Dupont, crimped, onto the module pin header','s');
-o+=dot(lx+40,ly+110,'#fff',6)+T(lx+72,ly+114,'solder joint, wires are connected here','s');
-o+=dot(lx+40,ly+138,PAD,4)+T(lx+72,ly+142,'pin or solder pad','s');
-[[GND,'GND (grey)'],[V33,'3.3 V and battery plus (red)'],[VBAT,'VBAT after the switch, USB 5 V (yellow)'],[BLU,'signals (various colours)']].forEach(([c,t],i)=>o+=`<line x1='${lx+20}' y1='${ly+166+i*24}' x2='${lx+60}' y2='${ly+166+i*24}' style='stroke:${c};stroke-width:4'/>`+T(lx+72,ly+170+i*24,t,'s'));
-o+=T(lx+20,ly+268,'Crossing lines without a dot are NOT connected.','s b','start','var(--warning)');
-o+=T(lx+20,ly+286,'Before assembly, mark pin 1 of the XH housing on the shrouded header.','s','start','#9aa0a6');
-document.getElementById('v').innerHTML=o;
+const lx=280,ly=690;
+let g=rect(lx,ly,460,270,'fill:#1b1e24;stroke:var(--border)',8)+T(lx+16,ly+24,'Legend','m b');
+g+=rect(lx+20,ly+40,40,18,`fill:${CREAM};stroke:#b5ad94`,3)+rect(lx+20,ly+40,40,4,`fill:${OR}`)+`<path d='M${lx+31} ${ly+40} L${lx+49} ${ly+40} L${lx+40} ${ly+31} Z' style='fill:${OR};stroke:#000'/>`+T(lx+72,ly+54,'JST-XH, crimped. Orange = side of the locking nose','s');
+g+=`<circle cx='${lx+40}' cy='${ly+76}' r='7.5' style='fill:none;stroke:#fff;stroke-width:2'/>`+dot(lx+40,ly+76,PAD,3.5)+T(lx+72,ly+80,'pin 1 of the XH housing (lowest column)','s');
+g+=rect(lx+20,ly+92,40,16,'fill:#111;stroke:#666',2)+T(lx+72,ly+104,'Dupont, crimped, onto the module pin header','s');
+g+=dot(lx+40,ly+124,'#fff',6)+T(lx+72,ly+128,'solder joint, wires are connected here','s');
+const use=[['blk','black: GND'],['red','red: 3V3, battery +, USB 5 V, buttons'],['yel','yellow: VBAT after the switch, SCK, CLK'],['grn','green: MOSI, DT, D+'],['blu','blue: MISO, SW'],['wht','white: SDA, RST, D−']];
+use.forEach(([c,t],i)=>{const yy=ly+150+i*17;g+=wp(`M${lx+20} ${yy} L${lx+60} ${yy}`,c)+T(lx+72,yy+4,t,'s')});
+g+=T(lx+20,ly+262,'Crossing lines without a dot are NOT connected. Dashed red: NEXT lead, tape it.','s b','start','var(--warning)');
+document.getElementById('v').innerHTML=o+ov+g;
 </script>
 </body>
 </html>
