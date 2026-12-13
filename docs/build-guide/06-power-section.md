@@ -24,7 +24,7 @@ The box runs from its battery, charges through the USB-C socket on the back wall
 
 1. **Battery polarity.** DC voltage mode, probes on the two contacts of the PH plug. With red on plus the meter shows 3.6–4.2 V, a minus sign means the probes are swapped. Mark plus on the plug.
 2. **CC resistors.** Resistance mode on the USB-C breakout: CC1 to G and CC2 to G. About 5.1 kΩ on both means fine. If the meter shows open (OL), solder a 5.1 kΩ resistor from CC1 to G and one from CC2 to G.
-3. **Converter output jumper.** Look at the solder jumpers marked `9V`, `5V`, `3V3` under a magnifier. Only `3V3` may be closed. If `9V` or `5V` is bridged from the factory, open it with desoldering braid and close `3V3` with a dot of solder. 9 V on the 3V3 pin destroys the ESP32.
+3. **Converter output jumper.** Look at the solder jumpers marked `9V`, `5V`, `3V3` under a magnifier. Only `3V3` may be closed. If `9V` or `5V` is bridged from the factory, open it with desoldering braid and close `3V3` with a dot of solder. 9 V on the 3V3 pin destroys the ESP32. The modules bought for this build were sold as "9V" and came with `9V` bridged, so expect to rework this jumper.
 4. **Converter at 5 V.** Connect `VIN` and `GND` to 5V and GND of the expansion board, nothing on the output. `VOUT` to `GND` must read 3.2–3.4 V. If it reads nothing, the `EN` pad may need a bridge to `VIN`. Anything else: do not use this module.
 
 ## Steps
