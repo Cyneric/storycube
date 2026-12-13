@@ -33,7 +33,7 @@ The box runs from its battery, charges through the USB-C socket on the back wall
 
 Every pad of the XL63070 has two holes. Use one hole per wire: the switch wire and the K3 VBAT wire both go onto `VIN`, TP4056 `OUT-` and the K3 GND wire both onto the input `GND`. That forms the VBAT and GND nodes without splices.
 
-5. Cut the PH plug off the battery lead and crimp an XH 2-pin housing onto the battery side and a matching one onto two wires for the charger (cable K6). Keep the polarity from check 1 and mark plus on both housings.
+5. Cut the PH plug off the battery lead, one wire at a time. Solder the battery lead to the pins of an XH 2-pin header and cover each joint with heat shrink (done this way on both batteries). The charger side gets a crimped XH 2-pin housing on two wires (cable K6). Keep the polarity from check 1, mark plus on header and housing, and measure at the free charger-side wires before soldering them: about 3.7 V with no minus sign. The header pins of an unplugged battery are live: keep it away from metal.
 6. Solder the charger side of K6 to `B+` and `B-` of the TP4056.
 7. USB-C breakout `V` to TP4056 `IN+`, breakout `G` to TP4056 `IN-`. The TP4056's own USB socket stays unused.
 8. TP4056 `OUT+` to switch contact 1.
