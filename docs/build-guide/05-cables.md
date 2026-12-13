@@ -1,6 +1,6 @@
 # Step 5: Cables
 
-K1 and K2 are built on both boxes and `test_rfid` reads a card through the lid on both boards. With the `storycube` firmware on the second board, knob, knob press and both buttons work (check in the serial console: `Volume`, `Paused`, `Track n/m`); the buttons only react while a card with MP3s in `/cards/<UID>/` lies on the reader. K1 on the first board is not yet tested with the firmware. K3, K4 and K6 are written from the plan, not yet carried out.
+K1 and K2 are built on both boxes and `test_rfid` reads a card through the lid on both boards. With the `storycube` firmware, knob, knob press and both buttons work on both boards (check in the serial console: `Volume`, `Paused`/`Resumed`, `Track n/m`). The buttons only react while a card with MP3s in `/cards/<UID>/` lies on the reader. K3, K4 and K6 are written from the plan, not yet carried out.
 
 A common mistake with K1: the XH housing filled mirrored, black on R10 instead of R4. Compare every filled plug with the front view in `cables.png` before plugging it in.
 
