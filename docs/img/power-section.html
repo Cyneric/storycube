@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: power section wiring</title>
+<style>
+body{background:#16181d;color:#e6e8eb;font-family:system-ui,"Segoe UI",sans-serif;max-width:1200px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}
+svg{width:100%;height:auto;display:block}
+text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}
+.xs{font-size:9px}.s{font-size:11px}.m{font-size:13px}.l{font-size:15px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
+p{margin:.4em 0;font-size:.85rem;color:#9aa0a6}
+</style>
+</head>
+<body>
+<h1>Power section: what goes where</h1>
+<p>Step 6 of the build guide. The numbers in the orange circles are the step numbers there. Wires in their real colors. Pad layouts of the TP4056 and the breakout differ between sellers: go by the labels printed on your board, not by the position in this drawing. Every pad of the XL63070 has two holes; use one hole per wire, so no splices are needed.</p>
+<svg id="v" viewBox="0 0 1220 720"></svg>
+<script>
+const C={blk:'#141414',red:'#e5262e',yel:'#ffd400',grn:'#30c46c',wht:'#f4f4f4'};
+const OR='#f5a524',PAD='#d9b44a',CREAM='#e8e2d0';
+let o='',ov='';
+const R=(x,y,w,h,st,rx=0)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${rx}' style='${st}'/>`;
+const T=(x,y,t,c='s',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+const pad=(x,y)=>`<circle cx='${x}' cy='${y}' r='5' style='fill:${PAD};stroke:#000'/>`;
+const W=(pts,c)=>{const d='M'+pts.map(p=>p.join(' ')).join(' L');return `<path d='${d}' style='fill:none;stroke:${c=='blk'?'#8a9099':'#000'};stroke-width:7;stroke-linejoin:round;stroke-linecap:round'/><path d='${d}' style='fill:none;stroke:${C[c]};stroke-width:4;stroke-linejoin:round;stroke-linecap:round'/>`};
+const N=(x,y,n)=>`<circle cx='${x}' cy='${y}' r='11' style='fill:${OR};stroke:#000'/>`+T(x,y+4,n,'s b','middle','#111');
+
+// zones
+o+=R(20,20,1180,500,'fill:#1b1e24;stroke:#3a3f47;stroke-dasharray:6 4',8)+T(36,40,'POWER SECTION, on the back wall','m b','start','#9aa0a6');
+o+=R(20,540,1180,160,'fill:#1b1e24;stroke:#3a3f47;stroke-dasharray:6 4',8)+T(300,560,'TO THE MAIN BOARD (board side of the cables already crimped)','m b','start','#9aa0a6');
+
+// USB-C breakout
+o+=R(42,145,22,60,'fill:#9aa0a6;stroke:#ccc',3)+R(60,110,160,130,'fill:#1f7a3a;stroke:#2fa356',5);
+o+=T(140,95,'USB-C breakout','m b','middle')+T(140,262,'sits in the back wall pocket','xs','middle','#9aa0a6')+T(140,275,'CC resistors present (5.1 kΩ)','xs','middle','#8fd19e');
+[['V',135],['G',165],['D+',200],['D−',225]].forEach(([n,y])=>o+=T(208,y+4,n,'s mono b','end','#fff'));
+ov+=pad(220,135)+pad(220,165)+pad(220,200)+pad(220,225);
+
+// TP4056
+o+=R(340,100,300,150,'fill:#1f4fa0;stroke:#4c8dff',5)+T(490,160,'TP4056 (6 pads)','l b','middle')+T(490,180,'its own USB socket stays unused','xs','middle','#cfe0ff');
+o+=T(350,139,'IN+','s mono b')+T(350,219,'IN−','s mono b')+T(630,139,'OUT+','s mono b','end')+T(630,219,'OUT−','s mono b','end')+T(450,240,'B+','s mono b','middle')+T(530,240,'B−','s mono b','middle');
+ov+=pad(340,135)+pad(340,215)+pad(640,135)+pad(640,215)+pad(450,250)+pad(530,250);
+
+// K6 and battery
+o+=R(410,330,140,24,`fill:${CREAM};stroke:#b5ad94`,3)+R(410,354,140,24,'fill:#f6f2e6;stroke:#b5ad94',3);
+o+=T(436,346,'+','m b','middle','#c00')+T(436,370,'+','m b','middle','#c00');
+o+=T(560,346,'K6 · XH 2-pin, charger side','s b')+T(560,370,'battery side (PH plug cut off)','s')+T(560,390,'mark + on both, photo first!','s b','start',OR);
+o+=R(410,420,140,70,'fill:#2f6fb5;stroke:#1d4a80',6)+T(480,452,'18650 battery','m b','middle','#fff')+T(480,470,'3.7 V','s','middle','#fff');
+o+=T(262,455,'cut one wire at a time,','s b','start',OR)+T(262,469,'never both together','s','start',OR);
+o+=W([[450,250],[450,330]],'red')+W([[530,250],[530,330]],'blk')+W([[450,378],[450,420]],'red')+W([[530,378],[530,420]],'blk');
+ov+=N(395,342,5)+N(470,290,6);
+
+// switch
+o+=R(690,40,100,64,'fill:#111;stroke:#555',6)+R(722,50,36,40,'fill:#2a2a2a;stroke:#666',3)+T(740,75,'I/O','s b','middle')+T(800,62,'rocker switch','s b')+T(800,76,'2 contacts, either way','xs','start','#9aa0a6');
+ov+=pad(720,110)+pad(760,110);
+
+// XL63070
+o+=R(920,240,220,130,'fill:#c0392b;stroke:#e5484d',5)+T(1030,300,'XL63070','l b','middle','#fff')+T(1030,318,'3V3 bridged, 9V/5V open','xs b','middle','#ffe0a0');
+o+=T(930,276,'VIN','s mono b','start','#fff')+T(930,346,'GND','s mono b','start','#fff')+T(1130,276,'VOUT','s mono b','end','#fff')+T(1130,346,'GND','s mono b','end','#fff');
+o+=T(1030,362,'EN, PS: leave open','xs','middle','#ffd0d0');
+ov+=pad(920,262)+pad(920,282)+pad(920,332)+pad(920,352)+pad(1140,262)+pad(1140,282)+pad(1140,332)+pad(1140,352);
+ov+=`<path d='M1150 336 l12 12 M1162 336 l-12 12' style='stroke:#ff5c63;stroke-width:3'/>`+T(1168,346,'unused','s b','start','#ff8a8f');
+
+// power wires
+o+=W([[220,135],[340,135]],'red')+W([[220,165],[280,165],[280,215],[340,215]],'blk');
+o+=W([[640,135],[720,135],[720,110]],'red');
+o+=W([[760,110],[760,262],[920,262]],'yel');
+o+=W([[640,215],[690,215],[690,332],[920,332]],'blk');
+ov+=N(280,120,7)+N(680,150,8)+N(840,250,9)+N(740,332,10);
+o+=T(840,236,'VBAT','s b','middle','#ffe066')+T(740,314,'GND','s b','middle','#cfd3d8');
+
+// K3 to J2
+o+=R(790,600,110,28,`fill:${CREAM};stroke:#b5ad94`,3);
+[[810,'VBAT'],[840,'3V3'],[870,'GND']].forEach(([x,n])=>{ov+=pad(x,614);o+=T(x,645,n,'xs mono b','middle')});
+ov+=`<circle cx='810' cy='614' r='9' style='fill:none;stroke:#fff;stroke-width:2'/>`;
+o+=T(790,664,'K3 · XH 3-pin → J2','s b','start','#ff6b70')+T(790,678,'pin 1 = VBAT (circled)','xs','start','#9aa0a6')+T(790,690,'cut off the Dupont plug','xs','start','#9aa0a6');
+o+=W([[920,282],[810,282],[810,600]],'yel');
+o+=W([[920,352],[870,352],[870,600]],'blk');
+o+=W([[1140,272],[1170,272],[1170,520],[840,520],[840,600]],'red');
+ov+=N(1185,420,11);
+o+=T(802,450,'K3 yellow','xs b','end','#ffe066')+T(878,450,'K3 black','xs b','start','#cfd3d8');
+
+// measure box
+o+=R(940,570,250,116,'fill:none;stroke:'+OR+';stroke-dasharray:4 3',6);
+ov+=N(958,590,13);
+o+=T(976,594,'Before plugging K3 in:','s b','start',OR)+T(952,616,'battery on, switch on, K3 NOT on J2','s')+T(952,634,'yellow–black: 3.6–4.2 V','s mono')+T(952,652,'red–black: 3.2–3.4 V','s mono')+T(952,672,'only then plug K3 into J2','s b','start',OR);
+ov+=N(915,614,14);
+
+// K4 to J3
+o+=R(160,600,100,28,`fill:${CREAM};stroke:#b5ad94`,3);
+[[180,'GND'],[210,'D+'],[240,'D−']].forEach(([x,n])=>{ov+=pad(x,614);o+=T(x,645,n,'xs mono b','middle')});
+ov+=`<path d='M174 608 l12 12 M186 608 l-12 12' style='stroke:#ff5c63;stroke-width:2.5'/>`;
+o+=T(150,612,'K4 · XH 3-pin → J3','s b','end','#22c3c3')+T(160,662,'GND pin stays empty','xs','start','#ff8a8f')+T(160,676,'twist the two wires','xs','start','#9aa0a6');
+o+=W([[220,200],[232,200],[232,580],[210,580],[210,600]],'grn');
+o+=W([[220,225],[245,225],[245,590],[240,590],[240,600]],'wht');
+
+// mount note
+ov+=N(50,305,12);
+o+=T(66,300,'screw the breakout into the','xs')+T(66,312,'wall pocket (2× M2 × 8), switch','xs')+T(66,324,'into its hole. Solder the breakout','xs')+T(66,336,'wires only after it sits.','xs');
+
+// legend
+o+=T(340,600,'Order of work: 5 → 14. Steps 5, 6: battery unplugged while soldering on the TP4056.','s','start','#9aa0a6');
+o+=T(340,618,'The 470 µF capacitor is optional: + on VIN, − on GND of the XL63070, can come later.','s','start','#9aa0a6');
+o+=T(340,636,'Crossing lines are NOT connected. Dots are pads or holes.','s b','start',OR);
+
+document.getElementById('v').innerHTML=o+ov;
+</script>
+</body>
+</html>

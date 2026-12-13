@@ -71,6 +71,7 @@ docs/img/       drawings, each as PNG and as HTML for zooming
 | [board.png](docs/img/board.png) | Perfboard: top side with parts, underside with wiring |
 | [board-assembled.png](docs/img/board-assembled.png) | Assembled board, top view and side view in the enclosure |
 | [wiring-enclosure.png](docs/img/wiring-enclosure.png) | All cables in the enclosure |
+| [power-section.png](docs/img/power-section.png) | Power section: charger, switch, converter, K3/K4/K6, step by step |
 | [board-checks.png](docs/img/board-checks.png) | Numbered continuity checks on the finished board |
 | [cable-k2.png](docs/img/cable-k2.png) | Cable K2 from J4 to the RC522 |
 | [cables.png](docs/img/cables.png) | All cables K1-K6 with connectors, pin order and wire colors |
