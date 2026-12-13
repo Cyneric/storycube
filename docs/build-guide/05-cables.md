@@ -1,6 +1,8 @@
 # Step 5: Cables
 
-Written from the plan, not yet carried out. Correct it while building. K2 is the first cable being built.
+K1 and K2 are built on both boxes and `test_rfid` reads a card through the lid on both boards. K1 is not yet tested with the firmware. K3, K4 and K6 are written from the plan, not yet carried out.
+
+A common mistake with K1: the XH housing filled mirrored, black on R10 instead of R4. Compare every filled plug with the front view in `cables.png` before plugging it in.
 
 ## Goal
 
