@@ -35,7 +35,7 @@ Every pad of the XL63070 has two holes. Use one hole per wire: the switch wire a
 
 5. Cut the PH plug off the battery lead, one wire at a time. Solder the battery lead to the pins of an XH 2-pin header and cover each joint with heat shrink (done this way on both batteries). The charger side gets a crimped XH 2-pin housing on two wires (cable K6). Keep the polarity from check 1, mark plus on header and housing, and measure at the free charger-side wires before soldering them: about 3.7 V with no minus sign. The header pins of an unplugged battery are live: keep it away from metal.
 6. Solder the charger side of K6 to `B+` and `B-` of the TP4056.
-7. USB-C breakout `V` to TP4056 `IN+`, breakout `G` to TP4056 `IN-`. The TP4056's own USB socket stays unused.
+7. USB-C breakout `V` to TP4056 `IN+`, breakout `G` to TP4056 `IN-`. The breakout pads are printed `V`, `D-`, `D+`, `G` in that order; `D+`/`D-` take the K4 wires. Details and wire lengths: `docs/img/breakout-wiring.png`. The TP4056's own USB socket stays unused.
 8. TP4056 `OUT+` to switch contact 1.
 9. Switch contact 2 is the VBAT node. Connect converter `VIN`, the capacitor's plus lead and the VBAT wire of cable K3 there.
 10. TP4056 `OUT-` is the GND node. Connect converter `GND` (input side), the capacitor's minus lead and the GND wire of K3 there.

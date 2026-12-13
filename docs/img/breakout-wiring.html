@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storycube: USB-C breakout wiring</title>
+<style>
+body{background:#16181d;color:#e6e8eb;font-family:system-ui,"Segoe UI",sans-serif;max-width:1000px;margin:24px auto;padding:0 16px}
+h1{font-size:1.2rem}
+svg{width:100%;height:auto;display:block}
+text{font-family:system-ui,"Segoe UI",sans-serif;fill:#e6e8eb}
+.xs{font-size:10px}.s{font-size:12px}.m{font-size:14px}.l{font-size:17px}.b{font-weight:700}.mono{font-family:Consolas,monospace}
+p{margin:.4em 0;font-size:.85rem;color:#9aa0a6}
+</style>
+</head>
+<body>
+<h1>USB-C breakout: which wire goes where</h1>
+<p>Breakout seen from inside the box, pads facing you, after it is screwed into the back wall pocket. Pad order as printed on the board: V, D−, D+, G. Lengths are guide values: lay the parts into the box first and cut each wire to fit, plus about 2 cm slack.</p>
+<svg id="v" viewBox="0 0 980 660"></svg>
+<script>
+const C={blk:'#141414',red:'#e5262e',grn:'#30c46c',wht:'#f4f4f4'};
+const OR='#f5a524',PAD='#d9b44a',CREAM='#e8e2d0';
+let o='',ov='';
+const R=(x,y,w,h,st,rx=0)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${rx}' style='${st}'/>`;
+const T=(x,y,t,c='s',a='start',f='')=>`<text class='${c}' x='${x}' y='${y}' text-anchor='${a}' ${f?`style="fill:${f}"`:''}>${t}</text>`;
+const W=(pts,c)=>{const d='M'+pts.map(p=>p.join(' ')).join(' L');return `<path d='${d}' style='fill:none;stroke:${c=='blk'?'#8a9099':'#000'};stroke-width:9;stroke-linejoin:round;stroke-linecap:round'/><path d='${d}' style='fill:none;stroke:${C[c]};stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round'/>`};
+
+// back wall and breakout
+o+=R(20,30,360,40,'fill:#2a2d33;stroke:#555',4)+T(200,55,'back wall (inside face)','s b','middle','#9aa0a6');
+o+=R(70,70,260,26,'fill:#1c1c1c;stroke:#555',3);
+[100,300].forEach(x=>o+=`<circle cx='${x}' cy='83' r='7' style='fill:#888;stroke:#333'/>`);
+o+=T(100,113,'M2','xs','middle','#9aa0a6')+T(300,113,'M2','xs','middle','#9aa0a6');
+o+=R(140,96,120,40,'fill:#b9bcc0;stroke:#777',4)+T(200,121,'USB-C socket','xs b','middle','#222');
+o+=R(130,136,140,110,'fill:#1f7a3a;stroke:#2fa356',4)+T(200,160,'R1   R2','xs','middle','#cfe8d5');
+const px={V:150,'D−':183,'D+':216,G:249};
+Object.entries(px).forEach(([n,x])=>{o+=R(x-12,200,24,40,`fill:#d8d8d8;stroke:#999`,2)+T(x,190,n,'s b mono','middle','#fff')});
+
+// wires
+const yEnd=246;
+o+=W([[px.V,yEnd],[px.V,330],[560,330]],'red');
+o+=W([[px.G,yEnd],[px.G,290],[560,290]],'blk');
+o+=W([[px['D−'],yEnd],[px['D−'],470],[611,470],[611,500]],'wht');
+o+=W([[px['D+'],yEnd],[px['D+'],440],[581,440],[581,500]],'grn');
+
+// TP4056
+o+=R(560,250,250,120,'fill:#1f4fa0;stroke:#4c8dff',5)+T(735,296,'TP4056 (HW-373)','m b','middle')+T(735,316,'input pads by its USB-C','xs','middle','#cfe0ff');
+ov+=`<circle cx='566' cy='290' r='6' style='fill:${PAD};stroke:#000'/><circle cx='566' cy='330' r='6' style='fill:${PAD};stroke:#000'/>`;
+o+=T(578,294,'IN− (−)','s mono b')+T(578,334,'IN+ (+)','s mono b');
+o+=R(810,280,40,60,'fill:#b9bcc0;stroke:#777',3)+T(830,356,'unused','xs','middle','#9aa0a6');
+
+// length labels
+o+=T(400,323,'red · approx. 6 cm','s b','middle','#ff8a8f')+T(400,283,'black · approx. 6 cm','s b','middle','#cfd3d8');
+o+=T(400,433,'green · K4 · approx. 10 cm','s b','middle','#6fe0a0')+T(400,463,'white · K4 · approx. 10 cm','s b','middle','#fff');
+o+=T(400,490,'twist green and white together','xs','middle','#9aa0a6');
+
+// K4 housing, front view like cables.png: pin 1 left
+o+=R(520,500,150,34,`fill:${CREAM};stroke:#b5ad94;stroke-width:2`,3);
+[['GND',551],['D+',581],['D−',611]].forEach(([n,x],i)=>{o+=R(x-6,511,12,12,'fill:#c9a227')+T(x,552,n,'xs mono b','middle')});
+ov+=`<circle cx='551' cy='517' r='11' style='fill:none;stroke:#fff;stroke-width:2.5'/>`;
+ov+=`<path d='M543 466 l16 16 M559 466 l-16 16' style='stroke:#ff5c63;stroke-width:3'/>`+T(536,480,'empty','xs b','end','#ff8a8f');
+o+=T(690,512,'K4 · XH 3-pin → J3','s b','start','#22c3c3')+T(690,528,'crimped already, wires up,','xs','start','#9aa0a6')+T(690,542,'pin 1 (circled, empty) left = R19','xs','start','#9aa0a6');
+
+// notes
+const nx=20,ny=520;
+o+=T(nx,ny+0,'Before soldering','s b','start',OR);
+['1. Screw the breakout in first.','2. Strip 2 mm, tin pad and wire,','    lay the wire flat, solder briefly.','3. Continuity, must NOT beep:','    V–D−, D−–D+, D+–G.','    (V on D− puts 5 V on IO19)','4. Then a drop of hot glue','    over the four joints.'].forEach((t,i)=>o+=T(nx,ny+20+i*16,t,'xs','start','#cfd3d8'));
+
+document.getElementById('v').innerHTML=o+ov;
+</script>
+</body>
+</html>
