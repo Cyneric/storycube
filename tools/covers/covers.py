@@ -37,8 +37,11 @@ CACHE = OUT / "cache"
 
 DPI = 300
 MM = DPI / 25.4
-# ISO card is 85.6 x 54 mm; the sticker is a bit smaller so no vinyl overhangs.
-CARD_W, CARD_H = round(84.5 * MM), round(53 * MM)
+# Sticker in the full ISO card size (85.6 x 54 mm); round the corners with a corner punch.
+# Each cover carries 1 mm bleed on every side, so a slightly off cut leaves no white edge.
+TRIM_W, TRIM_H = round(85.6 * MM), round(54 * MM)
+BLEED = round(1 * MM)
+CARD_W, CARD_H = TRIM_W + 2 * BLEED, TRIM_H + 2 * BLEED
 
 API = "https://api.themoviedb.org/3"
 IMG = "https://image.tmdb.org/t/p/original"
@@ -134,7 +137,7 @@ def compose(backdrop: Image.Image, logo: Image.Image | None, focus: float) -> Im
     scale = min(CARD_W * 0.78 / logo.width, CARD_H * 0.36 / logo.height)
     logo = logo.resize((round(logo.width * scale), round(logo.height * scale)), Image.LANCZOS)
     x = (CARD_W - logo.width) // 2
-    y = CARD_H - logo.height - round(CARD_H * 0.07)
+    y = CARD_H - BLEED - logo.height - round(TRIM_H * 0.07)
 
     # Dark logos get a light glow, light ones a dark shadow, so both read on the gradient.
     dark = logo_luma(logo) < 90
@@ -156,12 +159,12 @@ def slug(text: str) -> str:
 
 def contact_sheet(cards: list[tuple[str, Path]]) -> Path:
     cols, tw = 4, 480
-    th = round(tw * CARD_H / CARD_W)
+    th = round(tw * TRIM_H / TRIM_W)
     rows = (len(cards) + cols - 1) // cols
     pad = 24
     sheet = Image.new("RGB", (cols * (tw + pad) + pad, rows * (th + pad) + pad), (22, 24, 29))
     for i, (_, f) in enumerate(cards):
-        im = Image.open(f).resize((tw, th), Image.LANCZOS)
+        im = Image.open(f).crop((BLEED, BLEED, BLEED + TRIM_W, BLEED + TRIM_H)).resize((tw, th), Image.LANCZOS)
         m = Image.new("L", (tw, th), 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, tw - 1, th - 1), radius=round(3.18 / 85.6 * tw), fill=255)
         x, y = pad + (i % cols) * (tw + pad), pad + (i // cols) * (th + pad)
@@ -172,23 +175,23 @@ def contact_sheet(cards: list[tuple[str, Path]]) -> Path:
 
 
 def print_sheets(cards: list[tuple[str, Path]]) -> Path:
-    """A4 pages, 2 x 5 cards, 4 mm gaps, crop marks in the page margin."""
+    """A4 pages, 2 x 5 cards, 3 mm gaps between trim lines, crop marks in the page margin."""
     a4w, a4h = round(210 * MM), round(297 * MM)
-    gap = round(4 * MM)
+    gap = round(3 * MM)
     cols, rows = 2, 5
-    gw, gh = cols * CARD_W + (cols - 1) * gap, rows * CARD_H + (rows - 1) * gap
+    gw, gh = cols * TRIM_W + (cols - 1) * gap, rows * TRIM_H + (rows - 1) * gap
     ox, oy = (a4w - gw) // 2, (a4h - gh) // 2
-    mark, off = round(5 * MM), round(1.5 * MM)
+    mark, off = round(3.5 * MM), round(2 * MM)
     pages = []
     for start in range(0, len(cards), cols * rows):
         page = Image.new("RGB", (a4w, a4h), "white")
         d = ImageDraw.Draw(page)
         for i, (_, f) in enumerate(cards[start:start + cols * rows]):
-            x = ox + (i % cols) * (CARD_W + gap)
-            y = oy + (i // cols) * (CARD_H + gap)
-            page.paste(Image.open(f), (x, y))
-        xs = sorted({ox + c * (CARD_W + gap) + e for c in range(cols) for e in (0, CARD_W)})
-        ys = sorted({oy + r * (CARD_H + gap) + e for r in range(rows) for e in (0, CARD_H)})
+            x = ox + (i % cols) * (TRIM_W + gap)
+            y = oy + (i // cols) * (TRIM_H + gap)
+            page.paste(Image.open(f), (x - BLEED, y - BLEED))
+        xs = sorted({ox + c * (TRIM_W + gap) + e for c in range(cols) for e in (0, TRIM_W)})
+        ys = sorted({oy + r * (TRIM_H + gap) + e for r in range(rows) for e in (0, TRIM_H)})
         for x in xs:
             d.line((x, oy - off - mark, x, oy - off), fill="black", width=2)
             d.line((x, oy + gh + off, x, oy + gh + off + mark), fill="black", width=2)
