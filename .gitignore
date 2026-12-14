@@ -4,4 +4,4 @@ cad/out/
 *.log
 __pycache__/
 # card covers built from TMDB artwork, private printing only
-covers/
+/covers/
