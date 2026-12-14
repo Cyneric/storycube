@@ -111,7 +111,8 @@ def logo_luma(logo: Image.Image) -> float:
     rgb = logo.convert("RGB").resize((64, 32))
     a = logo.getchannel("A").resize((64, 32))
     total = n = 0
-    for (r, g, b), alpha in zip(rgb.getdata(), a.getdata()):
+    flat = lambda im: im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()
+    for (r, g, b), alpha in zip(flat(rgb), flat(a)):
         if alpha > 128:
             total += 0.299 * r + 0.587 * g + 0.114 * b
             n += 1
@@ -200,9 +201,44 @@ def print_sheets(cards: list[tuple[str, Path]]) -> Path:
     return path
 
 
+def labelled_grid(tiles: list[tuple[str, Image.Image]], path: Path, tw: int = 400) -> None:
+    cols, pad = 4, 16
+    th = max(round(tw * t.height / t.width) for _, t in tiles) + 22
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * (tw + pad) + pad, rows * (th + pad) + pad), (22, 24, 29))
+    d = ImageDraw.Draw(sheet)
+    for i, (label, t) in enumerate(tiles):
+        t = t.resize((tw, round(tw * t.height / t.width)), Image.LANCZOS)
+        x, y = pad + (i % cols) * (tw + pad), pad + (i // cols) * (th + pad)
+        sheet.paste(t, (x, y + 22), t if t.mode == "RGBA" else None)
+        d.text((x, y + 4), label, fill=(240, 240, 240))
+    sheet.save(path, quality=88)
+
+
+def options(s, e, m, backdrops, logos) -> None:
+    """Write sheets with backdrop and logo candidates for one title."""
+    out = OUT / "options"
+    out.mkdir(parents=True, exist_ok=True)
+    l = pick(logos, e.get("logo", 0))
+    logo = image(s, l["file_path"]) if l else None
+    tiles = [(f"backdrop {i}", compose(image(s, b["file_path"]), logo, e.get("focus", 0.5)))
+             for i, b in enumerate(backdrops[:12])]
+    labelled_grid(tiles, out / f"{slug(e['title'])}-backdrops.jpg")
+    tiles = []
+    for i, lg in enumerate(logos[:12]):
+        im = image(s, lg["file_path"]).convert("RGBA")
+        bg = Image.new("RGBA", (im.width + 40, im.height + 40), (90, 90, 96, 255))
+        bg.alpha_composite(im, (20, 20))
+        tiles.append((f"logo {i} [{lg['iso_639_1']}]", bg.convert("RGB")))
+    if tiles:
+        labelled_grid(tiles, out / f"{slug(e['title'])}-logos.jpg", tw=300)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", help="comma-separated titles to build")
+    ap.add_argument("--options", action="store_true",
+                    help="write candidate sheets to covers/options/ instead of building cards")
     args = ap.parse_args()
 
     entries = json.loads(TITLES.read_text(encoding="utf-8"))
@@ -223,6 +259,10 @@ def main() -> None:
         lang = {"de": 0, "en": 1, None: 2}
         logos = sorted([l for l in imgs["logos"] if l["file_path"].endswith(".png")],
                        key=lambda l: (lang.get(l["iso_639_1"], 3),) + rank(l))
+        if args.options:
+            options(s, e, m, backdrops, logos)
+            print(f"options written for {e['title']}")
+            continue
         b = pick(backdrops, e.get("backdrop", 0))
         l = pick(logos, e.get("logo", 0))
         if b is None:
@@ -236,7 +276,7 @@ def main() -> None:
         print(f"{e['title']:<30} tmdb {m['id']:<7} {m.get('title')} ({year})  "
               f"backdrops {len(backdrops)}  logos {len(logos)} [{l['iso_639_1'] if l else '-'}]")
 
-    if built:
+    if built and not args.only:
         print("preview:", contact_sheet(built))
         print("print:  ", print_sheets(built))
 
