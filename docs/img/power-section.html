@@ -33,8 +33,8 @@ o+=R(20,540,1180,160,'fill:#1b1e24;stroke:#3a3f47;stroke-dasharray:6 4',8)+T(300
 // USB-C breakout
 o+=R(42,145,22,60,'fill:#9aa0a6;stroke:#ccc',3)+R(60,110,160,130,'fill:#1f7a3a;stroke:#2fa356',5);
 o+=T(140,95,'USB-C breakout','m b','middle')+T(140,262,'sits in the back wall pocket','xs','middle','#9aa0a6')+T(140,275,'CC resistors present (5.1 kΩ)','xs','middle','#8fd19e');
-[['V',135],['G',165],['D+',200],['D−',225]].forEach(([n,y])=>o+=T(208,y+4,n,'s mono b','end','#fff'));
-ov+=pad(220,135)+pad(220,165)+pad(220,200)+pad(220,225);
+[['V',135],['D−',165],['D+',195],['G',225]].forEach(([n,y])=>o+=T(208,y+4,n,'s mono b','end','#fff'));
+ov+=pad(220,135)+pad(220,165)+pad(220,195)+pad(220,225);
 
 // TP4056
 o+=R(340,100,300,150,'fill:#1f4fa0;stroke:#4c8dff',5)+T(490,160,'TP4056 (6 pads)','l b','middle')+T(490,180,'its own USB socket stays unused','xs','middle','#cfe0ff');
@@ -62,7 +62,7 @@ ov+=pad(920,262)+pad(920,282)+pad(920,332)+pad(920,352)+pad(1140,262)+pad(1140,2
 ov+=`<path d='M1150 336 l12 12 M1162 336 l-12 12' style='stroke:#ff5c63;stroke-width:3'/>`+T(1168,346,'unused','s b','start','#ff8a8f');
 
 // power wires
-o+=W([[220,135],[340,135]],'red')+W([[220,165],[280,165],[280,215],[340,215]],'blk');
+o+=W([[220,135],[340,135]],'red')+W([[220,225],[290,225],[290,215],[340,215]],'blk');
 o+=W([[640,135],[720,135],[720,110]],'red');
 o+=W([[760,110],[760,262],[920,262]],'yel');
 o+=W([[640,215],[690,215],[690,332],[920,332]],'blk');
@@ -91,8 +91,8 @@ o+=R(160,600,100,28,`fill:${CREAM};stroke:#b5ad94`,3);
 [[180,'GND'],[210,'D+'],[240,'D−']].forEach(([x,n])=>{ov+=pad(x,614);o+=T(x,645,n,'xs mono b','middle')});
 ov+=`<path d='M174 608 l12 12 M186 608 l-12 12' style='stroke:#ff5c63;stroke-width:2.5'/>`;
 o+=T(150,612,'K4 · XH 3-pin → J3','s b','end','#22c3c3')+T(160,662,'GND pin stays empty','xs','start','#ff8a8f')+T(160,676,'twist the two wires','xs','start','#9aa0a6');
-o+=W([[220,200],[232,200],[232,580],[210,580],[210,600]],'grn');
-o+=W([[220,225],[245,225],[245,590],[240,590],[240,600]],'wht');
+o+=W([[220,195],[232,195],[232,580],[210,580],[210,600]],'grn');
+o+=W([[220,165],[245,165],[245,590],[240,590],[240,600]],'wht');
 
 // mount note
 ov+=N(50,305,12);

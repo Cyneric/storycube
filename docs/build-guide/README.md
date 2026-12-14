@@ -24,8 +24,8 @@ Pin assignments, wire lists and dimensions are not repeated here. The steps link
 | [2. Pin headers](02-pin-headers.md) | solder headers to the modules, speaker wires | yes |
 | [3. Breadboard test](03-breadboard-test.md) | test every module, run the firmware | yes, without the encoder |
 | [4. Main board](04-main-board.md) | headers, connectors, jumpers, wires on the perfboard | yes, on two boards, including `test_tone` and `test_sd` |
-| [5. Cables](05-cables.md) | crimp the cables to the lid, power section and USB socket | in progress: K1 and K2 done and tested on both boards, K3/K4/K6 with the power section |
-| [6. Power section](06-power-section.md) | battery, charger, converter, switch | no |
+| [5. Cables](05-cables.md) | crimp the cables to the lid, power section and USB socket | yes, all six cables; K1 and K2 tested with the firmware on both boards |
+| [6. Power section](06-power-section.md) | battery, charger, converter, switch | mostly: charging works, the ESP32 boots from the battery; voltage check and sound on battery still open |
 | [7. Assembly](07-assembly.md) | everything into the enclosure | no |
 | [8. Final test](08-final-test.md) | checklist before handing the box over | no |
 

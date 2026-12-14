@@ -43,8 +43,8 @@ The enclosure was printed on an Elegoo Centauri Carbon 2, but any printer with a
 |---|---|
 | Breadboard prototype | works: cards play their folders, pause and resume, the position is saved per card, the buttons work. The rotary encoder is not tested yet |
 | Enclosure | body, lid and small parts printed, heat-set inserts set. Speaker chamber v2 and the TPU bumpers still to print |
-| Main board | two boards built and checked. Amp and SD module play on both (`test_tone`, `test_sd`), the RC522 waits for cable K2 |
-| Power section | parts on hand, not built |
+| Main board | two boards built and checked. Amp and SD module play on both (`test_tone`, `test_sd`). With cables K1 and K2, the RC522 reads cards through the lid and knob and buttons work in the `storycube` firmware on both boards |
+| Power section | built on both boxes: charging through the back wall socket works, the ESP32 boots from the battery. Voltage check and sound on battery still open |
 | Firmware still open | USB drive mode, voice prompts, auto power-off, low battery warning |
 
 ## Known risks
