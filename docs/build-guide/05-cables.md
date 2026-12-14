@@ -4,6 +4,8 @@ K1 and K2 are built on both boxes and `test_rfid` reads a card through the lid o
 
 A common mistake with K1: the XH housing filled mirrored, black on R10 instead of R4. Compare every filled plug with the front view in `cables.png` before plugging it in.
 
+K1 and K2 both end in a 7-pin XH plug and fit both J1 and J4. Swapped, the RC522 sits on the controls header and the board's 3V3 rail collapses as soon as the reader is attached; the knob does nothing. This happened on both boxes. Mark the plugs (tape or paint: K1 → J1 in row R at the back wall, K2 → J4 in row C at the speaker side) and only plug or unplug them with the box switched off and USB disconnected.
+
 ## Goal
 
 The cables K1–K6 connect the main board with the lid, the power section, the USB socket and the battery. Each one is checked wire by wire with the multimeter.
