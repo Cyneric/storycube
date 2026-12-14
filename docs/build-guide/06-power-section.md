@@ -1,6 +1,6 @@
 # Step 6: Power section
 
-Written from the plan, not yet carried out. Correct it while building.
+In progress. Checks 1–3 and steps 5–7 are done: K6 is built, the converter jumper is reworked to 3V3, and charging through the back wall socket works (about 4 W from a USB-C charger, red LED on the TP4056). Steps 8–14 are written from the plan, not yet carried out.
 
 ## Goal
 
