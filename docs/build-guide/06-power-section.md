@@ -1,6 +1,6 @@
 # Step 6: Power section
 
-In progress. Checks 1–3 and steps 5–7 are done: K6 is built, the converter jumper is reworked to 3V3, and charging through the back wall socket works (about 4 W from a USB-C charger, red LED on the TP4056). Steps 8–12 and 14 are done as well: with the switch on, the ESP32 boots from the battery. Step 13 (measuring 3V3 and VBAT before plugging K3 in) was skipped and is still to be done, and sound from the battery is not tested yet.
+In progress. Checks 1–3 and steps 5–7 are done: K6 is built, the converter jumper is reworked to 3V3, and charging through the back wall socket works (about 4 W from a USB-C charger, red LED on the TP4056). Steps 8–12 and 14 are done as well: with the switch on, the ESP32 boots from the battery. Step 13 (measuring 3V3 and VBAT before plugging K3 in) was skipped and is still to be done. On battery the box plays a card through the speaker, and the buttons and the knob work.
 
 On this build the wire from the switch to `VIN` is black, not yellow. Mark it (tape or yellow heat shrink) so it cannot end up on `GND`: there the switch would short the battery. Check with continuity before the first switch-on: `VIN` beeps against `OUT+` only with the switch on, never against `OUT-`; converter `GND` beeps against `OUT-`.
 
