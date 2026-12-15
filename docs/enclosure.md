@@ -71,6 +71,23 @@ With both bumpers the box measures 134.4 × 134.4 × 135 mm.
 
 ![Speaker chamber v2](img/speaker-cup-v2.png)
 
+## Card rack
+
+Written from the plan, not yet printed.
+
+`cad/card_rack.py` builds a stand for the cards. The cards lie like roof tiles, each on its own ledge, so the bottom 26 mm of every cover stays visible; the generated covers put the title there. The ledge of the next card lies across the card's face, so a card cannot tip out when the rack is shaken or carried. Cards slide in from the right and stick out 8 mm there to grab them; the left side is closed.
+
+```
+uv run --with build123d --with matplotlib python cad/card_rack.py --preview
+```
+
+| File | Content | Size standing |
+|---|---|---|
+| `card_rack.stl` | Module for 8 cards, three of them hold 24 | 84 × 137 × 229 mm, about 110 cm³ |
+| `card_rack_test.stl` | Two slots, to check the card fit first | 84 × 47 × 73 mm |
+
+Print lying on the closed left wall, no supports, PETG. The right rail bridges 26 mm between the ledges. `CARD_T` (0.95 mm, card plus vinyl cover) sets every slot: measure a covered card and print the test part before a full module. If cards jam, raise `CLEAR`; if they rattle, lower it.
+
 ## Heat-set inserts
 
 | Where | Count | Insert (Bolatus kit) |
