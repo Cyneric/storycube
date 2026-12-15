@@ -3,7 +3,7 @@
 Resolves the system presets of the installed ElegooSlicer into flat JSON files,
 applies the overrides below and calls the slicer CLI. Run after storycube.py:
 
-    uv run python cad/slice.py
+    uv run python cad/slice.py [plate ...]
 
 Output: cad/out/print/*.3mf, open them in ElegooSlicer and send from there.
 """
@@ -65,6 +65,9 @@ PLATES = {
     "5_bumper_top_tpu": (TPU, TPU_PROCESS, ["bumper_top"]),
     "4b_speaker_cup_v2_petg": (PETG, PETG_PROCESS, ["speaker_cup"]),
     "6_bumper_bottom_tpu": (TPU, TPU_PROCESS, ["bumper_bottom"]),
+    # Card rack from card_rack.py, lying on its closed left wall.
+    "7_card_rack_test_petg": (PETG, {**PETG_PROCESS, **BRIM}, ["card_rack_test"]),
+    "8_card_rack_petg": (PETG, {**PETG_PROCESS, **BRIM}, ["card_rack"]),
 }
 
 
@@ -105,7 +108,10 @@ def main():
     machine = write_preset(presets, MACHINE, {}, work / "machine.json")
 
     failed = False
+    only = sys.argv[1:]  # optional plate names, default all
     for plate, (filament, overrides, parts) in PLATES.items():
+        if only and plate not in only:
+            continue
         process = write_preset(presets, PROCESS, overrides, work / f"{plate}_process.json")
         fil = write_preset(presets, filament, {}, work / f"{plate}_filament.json")
         cmd = [
