@@ -18,10 +18,18 @@
 
 namespace {
 
-// 21 is the library maximum. On the breadboard 21 was just right with GAIN at
-// 9 dB; lower this once the speaker sits in its sealed chamber and gets louder.
-constexpr int kMaxVolume = 21;
-constexpr int kStartVolume = 14;
+// 21 is the library maximum. From the battery the amp (GAIN 9 dB) clips at the
+// top steps and the 5 cm speaker rattles, so the knob stops below that.
+constexpr int kMaxVolume = 18;
+constexpr int kStartVolume = 12;
+
+// Equalizer in dB: low shelf at 500 Hz, peak at 1.8 kHz, high shelf at 6 kHz.
+// The small speaker cannot play deep bass, it only makes the cone flap and
+// distort; less bass and a little more midrange make voices fuller. The
+// library lowers the overall level by the largest boost, so this cannot clip.
+constexpr float kEqLow = -6.0f;
+constexpr float kEqMid = 3.0f;
+constexpr float kEqHigh = 0.0f;
 
 constexpr uint32_t kSaveEveryMs = 30000;  // while playing; worst case after power off
 constexpr uint32_t kRewindOnResume = 3;   // seconds of context when a card comes back
@@ -212,6 +220,7 @@ void setup() {
   Audio::audio_info_callback = onAudioInfo;
   audio.setPinout(PIN_I2S_BCLK, PIN_I2S_LRC, PIN_I2S_DIN);
   audio.setVolume(volume);
+  audio.setTone(kEqLow, kEqMid, kEqHigh);
 
   progress::begin();
   cards::begin();
