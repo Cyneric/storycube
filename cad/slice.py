@@ -21,6 +21,7 @@ MACHINE = "Elegoo Centauri Carbon 2 0.4 nozzle"
 PROCESS = "0.20mm Standard @Elegoo CC2 0.4 nozzle"
 PETG = "Elegoo PETG @ECC2"
 TPU = "Elegoo TPU 95A @ECC2"
+PLA = "Elegoo PLA @ECC2"
 
 PETG_PROCESS = {
     "curr_bed_type": "Textured PEI Plate",
@@ -68,6 +69,9 @@ PLATES = {
     # Card rack from card_rack.py, lying on its closed left wall.
     "7_card_rack_test_petg": (PETG, {**PETG_PROCESS, **BRIM}, ["card_rack_test"]),
     "8_card_rack_petg": (PETG, {**PETG_PROCESS, **BRIM}, ["card_rack"]),
+    # The rack stays indoors and takes no load, so PLA works as well.
+    "7_card_rack_test_pla": (PLA, PETG_PROCESS, ["card_rack_test"]),
+    "8_card_rack_pla": (PLA, PETG_PROCESS, ["card_rack"]),
 }
 
 
