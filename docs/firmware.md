@@ -62,6 +62,8 @@ The SD card holds one folder per card:
 
 When an unknown card is placed, the box creates `/cards/<UID>/`. Copy the MP3s into that folder on a PC. Tracks play in alphabetical order, so number the files.
 
+Strip embedded cover pictures from the copies on the SD card: `uv run tools/strip_covers.py <SD drive>/cards`. Audio book chapters often carry a 0.5–1 MB cover in every file, and the box reads the whole tag from the card before it plays, which put 1.5 s of silence between chapters (measured with 1 MB covers; without them the gap is the file switch only).
+
 ## Saved position
 
 The box stores the file name and the second per card in the ESP32's NVS flash. It saves when the card is removed, on every track change, when another card is placed, and every 30 seconds during playback, so a power cut loses at most 30 seconds. On resume it goes back 3 seconds. Because the file name is stored and not its number, adding files to the folder does not shift the position. If the saved file is gone, the card starts from the beginning. After the last track the position is cleared.
