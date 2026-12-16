@@ -72,6 +72,8 @@ PLATES = {
     # The rack stays indoors and takes no load, so PLA works as well.
     "7_card_rack_test_pla": (PLA, PETG_PROCESS, ["card_rack_test"]),
     "8_card_rack_pla": (PLA, PETG_PROCESS, ["card_rack"]),
+    # Card box from card_box.py: box on its floor, lid on its top.
+    "9_card_box_pla": (PLA, PETG_PROCESS, ["card_box", "card_box_lid"]),
 }
 
 

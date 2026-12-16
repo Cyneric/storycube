@@ -88,6 +88,24 @@ uv run --with build123d --with matplotlib python cad/card_rack.py --preview
 
 Print lying on the closed left wall, no supports, PETG. The right rail bridges 26 mm between the ledges. `CARD_T` (0.95 mm, card plus vinyl cover) sets every slot: measure a covered card and print the test part before a full module. If cards jam, raise `CLEAR`; if they rattle, lower it.
 
+## Card box
+
+Written from the plan, not yet printed.
+
+`cad/card_box.py` builds a small box with a magnetic lid to carry and store the cards. Up to 30 cards stand on their long edge one behind the other and stick out 12 mm above the rim to grab them; the lid covers that part. The thick end walls carry four 8 × 2 mm neodymium magnets in the box rim and four in the lid.
+
+```
+uv run --with build123d --with matplotlib python cad/card_box.py --preview
+uv run python cad/slice.py 9_card_box_pla
+```
+
+| File | Content | Size |
+|---|---|---|
+| `card_box.stl` | Box, printed on its floor | 112 × 38 × 44 mm |
+| `card_box_lid.stl` | Lid, printed on its top | 112 × 38 × 16 mm |
+
+Closed: 112 × 38 × 60 mm. Glue the magnets flush with a drop of superglue. Check the polarity first: put each lid magnet on the box magnet it will face so they attract, mark the outer side, then glue. If a magnet does not fit the 8.25 mm pocket, change `MAG_D`.
+
 ## Heat-set inserts
 
 | Where | Count | Insert (Bolatus kit) |
