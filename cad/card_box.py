@@ -55,6 +55,9 @@ MAG_D = 8.25  # 8 mm magnet, press fit plus glue
 MAG_DEPTH = 2.3  # 2 mm magnet, sits a little below the rim
 MAG_Y = 9.0  # magnet centre from the middle, along the end wall
 
+GRIP_R = 16.0  # radius of the thumb notch at the parting line
+GRIP_DEPTH = 2.5  # notch height in the box and in the lid, 5 mm together
+
 IN_X = CARD_W + CLEAR_W
 IN_Y = CARDS * CARD_T + SLACK
 OUT_X = IN_X + 2 * END_WALL
@@ -81,14 +84,23 @@ def shell(height, cavity_z0, cavity_h, pocket_z0):
     return part.part
 
 
+def grip(rim_z, below):
+    """Shallow arch through both long walls at the parting line, for a thumb
+    to push the lid off against the magnets. Box and lid each get half."""
+    z = rim_z - (GRIP_R - GRIP_DEPTH) if below else rim_z + (GRIP_R - GRIP_DEPTH)
+    return Pos(0, 0, z) * Rot(90, 0, 0) * Cylinder(GRIP_R, OUT_Y + 2)
+
+
 def make_box():
     # Cavity open at the top, pockets open at the rim.
-    return shell(BOX_H, FLOOR, BOX_H, BOX_H - MAG_DEPTH)
+    box = shell(BOX_H, FLOOR, BOX_H, BOX_H - MAG_DEPTH)
+    return box - grip(BOX_H, below=False)
 
 
 def make_lid():
     # Assembly orientation: open side down, rim at z = 0.
-    return shell(LID_H, 0, LID_H - LID_TOP, 0)
+    lid = shell(LID_H, 0, LID_H - LID_TOP, 0)
+    return lid - grip(0, below=True)
 
 
 def make_cards(cards=CARDS):

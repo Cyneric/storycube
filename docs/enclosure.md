@@ -104,7 +104,7 @@ uv run python cad/slice.py 9_card_box_pla
 | `card_box.stl` | Box, printed on its floor | 112 × 38 × 44 mm |
 | `card_box_lid.stl` | Lid, printed on its top | 112 × 38 × 16 mm |
 
-Closed: 112 × 38 × 60 mm. Glue the magnets flush with a drop of superglue. Check the polarity first: put each lid magnet on the box magnet it will face so they attract, mark the outer side, then glue. If a magnet does not fit the 8.25 mm pocket, change `MAG_D`.
+Closed: 112 × 38 × 60 mm. A shallow arch on both long sides at the parting line (5 mm high, box and lid half each) takes a thumb to push the lid off against the magnets. Up to four boxes with lids fit on one plate; `9_card_box_x2_pla` holds two, one per Storycube. Glue the magnets flush with a drop of superglue. Check the polarity first: put each lid magnet on the box magnet it will face so they attract, mark the outer side, then glue. If a magnet does not fit the 8.25 mm pocket, change `MAG_D`.
 
 ## Heat-set inserts
 
