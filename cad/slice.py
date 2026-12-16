@@ -76,6 +76,7 @@ PLATES = {
     "9_card_box_pla": (PLA, PETG_PROCESS, ["card_box", "card_box_lid"]),
     # Two sets on one plate, one box per Storycube. Up to four fit.
     "9_card_box_x2_pla": (PLA, PETG_PROCESS, ["card_box", "card_box_lid"] * 2),
+    "9_card_box_x4_pla": (PLA, PETG_PROCESS, ["card_box", "card_box_lid"] * 4),
 }
 
 
