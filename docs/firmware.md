@@ -64,9 +64,13 @@ When an unknown card is placed, the box creates `/cards/<UID>/`. Copy the MP3s i
 
 Strip embedded cover pictures from the copies on the SD card: `uv run tools/strip_covers.py <SD drive>/cards`. Audio book chapters often carry a 0.5–1 MB cover in every file, and the box reads the whole tag from the card before it plays, which put 1.5 s of silence between chapters (measured with 1 MB covers; without them the gap is the file switch only).
 
+### Gapless chapters
+
+`tools/patch_audio.py` patches ESP32-audioI2S before each `storycube` build. The stock library restarts the I2S output at the first frame of every file and drops up to 186 ms of sound still in the DMA buffer, which cuts off the end of a chapter. The patch restarts it only when the sample rate changes, and reads less from the SD card while parsing the header, so the next chapter can start before the buffer runs empty. All files on a card should share one sample rate. Measured on the box with stripped covers: the next file is ready 120–122 ms after the last frame of the old one, inside the 186 ms buffer.
+
 ## Saved position
 
-The box stores the file name and the second per card in the ESP32's NVS flash. It saves when the card is removed, on every track change, when another card is placed, and every 30 seconds during playback, so a power cut loses at most 30 seconds. On resume it goes back 3 seconds. Because the file name is stored and not its number, adding files to the folder does not shift the position. If the saved file is gone, the card starts from the beginning. After the last track the position is cleared.
+The box stores the file name and the second per card in the ESP32's NVS flash. It saves when the card is removed, 2 seconds after every track change, when another card is placed, and every 30 seconds during playback, so a power cut loses at most 30 seconds. On resume it goes back 3 seconds. Because the file name is stored and not its number, adding files to the folder does not shift the position. If the saved file is gone, the card starts from the beginning. After the last track the position is cleared.
 
 The volume is not saved yet. After a restart it is 14 of 21.
 

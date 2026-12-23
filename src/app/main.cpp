@@ -32,6 +32,8 @@ constexpr float kEqMid = 3.0f;
 constexpr float kEqHigh = 0.0f;
 
 constexpr uint32_t kSaveEveryMs = 30000;  // while playing; worst case after power off
+constexpr uint32_t kFirstSaveMs = 2000;    // after a track starts; a flash write at the switch would cost time
+constexpr uint32_t kDrainMs = 200;         // the I2S buffer still holds up to 186 ms after the last frame
 constexpr uint32_t kRewindOnResume = 3;   // seconds of context when a card comes back
 
 SPIClass sdSpi(HSPI);
@@ -91,6 +93,7 @@ void playTrack(size_t index, uint32_t startSeconds = 0) {
   if (index >= tracks.size()) {
     Serial.println("[box] End of list");
     audio.stopSong();
+    delay(kDrainMs);
     amp(false);
     trackIndex = 0;
     paused = false;
@@ -105,8 +108,7 @@ void playTrack(size_t index, uint32_t startSeconds = 0) {
                 static_cast<unsigned>(tracks.size()), static_cast<unsigned>(startSeconds),
                 tracks[index].c_str());
   audio.connecttoFS(SD, tracks[index].c_str(), startSeconds > 0 ? startSeconds : -1);
-  progress::save(loadedUid, tracks[index], startSeconds);
-  lastSave = millis();
+  lastSave = millis() - kSaveEveryMs + kFirstSaveMs;  // loop() saves the new track shortly
 }
 
 // Starts the loaded folder where it stopped last time, or at the beginning.
@@ -167,6 +169,8 @@ void onCardChanged(const String &uid) {
 
 void onInput(input::Event e) {
   using input::Event;
+  if (e == Event::PlayPause || e == Event::Next || e == Event::Prev)
+    Serial.printf("[box] Button %s\n", e == Event::PlayPause ? "knob" : e == Event::Next ? "next" : "back");
   switch (e) {
     case Event::VolumeUp:
     case Event::VolumeDown:
