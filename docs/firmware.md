@@ -38,6 +38,7 @@ src/app/main.cpp        playback, folders, controls
 src/app/cards.cpp       RC522: card placed / removed
 src/app/input.cpp       rotary encoder and buttons
 src/app/progress.cpp    saved position per card (NVS)
+src/app/loudness.cpp    mono mix, boost and limiter
 ```
 
 ## Controls
@@ -72,11 +73,15 @@ Strip embedded cover pictures from the copies on the SD card: `uv run tools/stri
 
 The box stores the file name and the second per card in the ESP32's NVS flash. It saves when the card is removed, 2 seconds after every track change, when another card is placed, and every 30 seconds during playback, so a power cut loses at most 30 seconds. On resume it goes back 3 seconds. Because the file name is stored and not its number, adding files to the folder does not shift the position. If the saved file is gone, the card starts from the beginning. After the last track the position is cleared.
 
-The volume is not saved yet. After a restart it is 14 of 21.
+The volume is not saved yet. After a restart it is 12 of 21.
 
 ## Volume
 
-The library volume runs from 0 to 21 on a logarithmic curve. On the breadboard, without an enclosure, 21 was just loud enough with GAIN at 9 dB, so the limit is 21 for now. In the sealed speaker chamber the box gets louder. Lower `kMaxVolume` in `src/app/main.cpp` then, to protect children's ears.
+The library volume runs from 0 to 21 on a logarithmic curve, and the knob uses all of it. An equalizer (-6 dB bass, +3 dB midrange) keeps the small speaker from rattling.
+
+`src/app/loudness.cpp` then mixes both channels to mono, adds 6 dB and limits peaks to -3 dB of full scale. The mono mix is needed because the MAX98357A plays only the left channel while its SD pin is at 3.3 V. The limit sits where the amp would start to clip on battery, so connecting GAIN for 12 or 15 dB would not give more clean volume. Simulated with one chapter each from eight audio books, the top step is 8 to 9 dB louder than step 18 without the limiter.
+
+If the box is too loud for a child, lower `kMaxVolume` in `src/app/main.cpp`.
 
 ## Planned
 

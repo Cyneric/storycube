@@ -18,9 +18,9 @@
 
 namespace {
 
-// 21 is the library maximum. From the battery the amp (GAIN 9 dB) clips at the
-// top steps and the 5 cm speaker rattles, so the knob stops below that.
-constexpr int kMaxVolume = 18;
+// 21 is the library maximum. The limiter in loudness.cpp keeps the amp from
+// clipping on battery, so the whole range can be used.
+constexpr int kMaxVolume = 21;
 constexpr int kStartVolume = 12;
 
 // Equalizer in dB: low shelf at 500 Hz, peak at 1.8 kHz, high shelf at 6 kHz.
