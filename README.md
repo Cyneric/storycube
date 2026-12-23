@@ -10,22 +10,31 @@ It is a custom build, neither TonUINO nor ESPuino. Both projects served as inspi
 
 - An ESP32-S3 reads the card with an RC522 RFID reader and plays MP3s from a microSD card through a MAX98357A amplifier and a 5 cm speaker.
 - Every card has its own folder on the SD card, `/cards/<card UID>/`. Placing an unknown card creates its folder. Copy MP3s into it and the card is ready.
-- A knob sets the volume and pauses, two buttons skip chapters. The box remembers the position in every story, also after switching off.
+- A knob sets the volume and pauses, two buttons skip chapters. Chapters follow each other without a gap. The box remembers the position in every story, also after switching off.
 - An 18650 battery pack lasts an estimated 20 hours and charges over a USB-C socket on the back.
 - The enclosure is a 3D-printed PETG cube of 13 cm with TPU bumpers on the edges.
 
-For now, MP3s go onto the SD card with a card reader. Copying them over USB with the box showing up as a drive is planned.
+## Status
+
+Two boxes are built, closed and working from the battery.
+
+Not done yet:
+
+- **USB drive mode.** The data wires from the back socket to the ESP32 are in place but untested, and the firmware part is missing. Until then, MP3s go onto the SD card with a card reader, and both the SD card and the flashing socket are inside the box.
+- Voice prompts, auto power-off, low battery warning, saving the volume.
+- Measured values for current draw and runtime. The 20 hours are an estimate.
 
 ## Where to start
 
 | You want to | Read |
 |---|---|
 | build a box | [Build guide](docs/build-guide/README.md), step by step from printing to the final test |
-| use the box | [User manual](docs/user-manual.md), one page to print and put in with the box |
 | order parts | [Parts list](docs/parts-list.md) |
-| change the firmware | [Firmware](docs/firmware.md): build, flash, card folders |
+| fill cards with stories, print covers | [Cards and stories](docs/cards.md) |
+| use the box | [User manual](docs/user-manual.md), one page to print and put in with the box |
+| change the firmware | [Firmware](docs/firmware.md): build, flash, controls, sound |
 | look up a pin or a wire | [Hardware](docs/hardware.md) and [Main board](docs/board.md) |
-| change the enclosure | [Enclosure](docs/enclosure.md): 3D model, print files, inserts |
+| change the enclosure | [Enclosure](docs/enclosure.md): 3D model, print files, inserts, card box |
 
 Quick commands, from the repository root:
 
@@ -37,20 +46,14 @@ python cad/slice.py                                # slice it for the Elegoo Cen
 
 The enclosure was printed on an Elegoo Centauri Carbon 2, but any printer with at least 135 × 135 mm of build plate that handles PETG and TPU works. Load the STL files into your own slicer, see [Enclosure](docs/enclosure.md#print).
 
-## Status
+## Safety
 
-| Part | Status |
-|---|---|
-| Breadboard prototype | works: cards play their folders, pause and resume, the position is saved per card, the buttons work. The rotary encoder is not tested yet |
-| Enclosure | body, lid and small parts printed, heat-set inserts set, speaker chamber v2 and TPU bumpers printed |
-| Main board | two boards built and checked. Amp and SD module play on both (`test_tone`, `test_sd`). With cables K1 and K2, the RC522 reads cards through the lid and knob and buttons work in the `storycube` firmware on both boards |
-| Power section | built on both boxes: charging through the back wall socket works, the box plays from the battery with card, buttons and knob working. Still open: voltage check, and the knob press does nothing |
-| Firmware still open | USB drive mode, voice prompts, auto power-off, low battery warning |
+This is a hobby project, not a certified toy. You build and use it at your own risk.
 
-## Known risks
-
-- The amplifier may hum or be too quiet on battery power. That only shows once the box runs from the battery.
-- The SD card is connected over SPI, so USB drive mode will copy slowly, an estimated 0.5 to 1 MB/s. Enough for a few audio books.
+- The box contains a lithium-ion battery without a fuse of its own beyond the protection circuit on the charger module. Check the polarity and the converter voltage as described in [step 6](docs/build-guide/06-power-section.md) before you connect anything. A short circuit gets hot within seconds.
+- Children should not open the box. Four screws under the top bumper hold the lid.
+- Do not leave the box charging unattended until you have watched a full charge.
+- The card box has small, strong magnets. They are dangerous when swallowed. Glue them in firmly and keep the box away from small children if one comes loose.
 
 ## Repository layout
 
@@ -58,9 +61,10 @@ The enclosure was printed on an Elegoo Centauri Carbon 2, but any printer with a
 src/app/        firmware
 src/tests/      test programs for the single modules
 include/pins.h  pin assignment
-cad/            enclosure model (build123d) and slicing script
+cad/            3D models (build123d) and slicing script
+tools/          cover builder, MP3 cleanup, library patch for the build
 docs/           documentation, build guide, user manual
-docs/img/       drawings, each as PNG and as HTML for zooming
+docs/img/       drawings, each as PNG and most as HTML for zooming
 ```
 
 ## Drawings
@@ -68,16 +72,25 @@ docs/img/       drawings, each as PNG and as HTML for zooming
 | File | Content |
 |---|---|
 | [wiring-breadboard.png](docs/img/wiring-breadboard.png) | Breadboard prototype on the expansion board |
+| [header-orientation.png](docs/img/header-orientation.png) | Which pin header goes on which side of each module |
 | [board.png](docs/img/board.png) | Perfboard: top side with parts, underside with wiring |
 | [board-assembled.png](docs/img/board-assembled.png) | Assembled board, top view and side view in the enclosure |
-| [wiring-enclosure.png](docs/img/wiring-enclosure.png) | All cables in the enclosure |
-| [power-section.png](docs/img/power-section.png) | Power section: charger, switch, converter, K3/K4/K6, step by step |
 | [board-checks.png](docs/img/board-checks.png) | Numbered continuity checks on the finished board |
-| [cable-k2.png](docs/img/cable-k2.png) | Cable K2 from J4 to the RC522 |
+| [wiring-enclosure.png](docs/img/wiring-enclosure.png) | All cables in the enclosure |
 | [cables.png](docs/img/cables.png) | All cables K1-K6 with connectors, pin order and wire colors |
-| [header-orientation.png](docs/img/header-orientation.png) | Which pin header goes on which side of each module |
+| [cable-k2.png](docs/img/cable-k2.png) | Cable K2 from J4 to the RC522 |
 | [crimp.png](docs/img/crimp.png) | Crimping JST-XH and Dupont contacts |
 | [power-checks.png](docs/img/power-checks.png) | Multimeter checks before building the power section |
-| [enclosure-preview.png](docs/img/enclosure-preview.png) | Enclosure with bumpers, open, and without bumpers |
-| [speaker-cup-v2.png](docs/img/speaker-cup-v2.png) | Speaker chamber with tabs |
+| [power-section.png](docs/img/power-section.png) | Power section: charger, switch, converter, K3/K4/K6, step by step |
+| [breakout-wiring.png](docs/img/breakout-wiring.png) | USB-C breakout with wire lengths |
 | [speaker-mount.png](docs/img/speaker-mount.png) | Mounting the speaker and its chamber |
+| [speaker-cup-v2.png](docs/img/speaker-cup-v2.png) | Speaker chamber with tabs |
+| [enclosure-preview.png](docs/img/enclosure-preview.png) | Enclosure with bumpers, open, and without bumpers |
+
+## License
+
+The source code, 3D models, drawings and documentation in this repository are under the [MIT License](LICENSE), except `tools/patch_audio.py`.
+
+The firmware links [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S), which is under GPL-3.0. PlatformIO downloads it during the build, it is not part of this repository. A compiled firmware contains that library, so anyone who passes on a compiled firmware has to follow the GPL-3.0 for it. `tools/patch_audio.py` quotes and changes lines of that library and is under GPL-3.0 as well.
+
+The cover builder downloads artwork from TMDB. That artwork belongs to its rights holders and is not part of this repository, see [Cards and stories](docs/cards.md#covers).

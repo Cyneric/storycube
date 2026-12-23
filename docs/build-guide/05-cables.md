@@ -1,6 +1,8 @@
 # Step 5: Cables
 
-K1 and K2 are built on both boxes and `test_rfid` reads a card through the lid on both boards. With the `storycube` firmware, knob, knob press and both buttons work on both boards (check in the serial console: `Volume`, `Paused`/`Resumed`, `Track n/m`). The buttons only react while a card with MP3s in `/cards/<UID>/` lies on the reader. K3, K4 and K6 are built with the power section (step 6): K6 with a soldered XH header on the battery side, K4 soldered to the breakout pads `D+`/`D-`, K3 soldered to the converter.
+Carried out on two boxes. Only the data transfer over K4 is untested, because the firmware has no USB drive mode yet.
+
+Build K1 and K2 now. K3, K4 and K6 get their other end in the power section (step 6): K3 on the converter, K4 on the breakout pads `D+`/`D-`, K6 with a soldered XH header on the battery side.
 
 A common mistake with K1: the XH housing filled mirrored, black on R10 instead of R4. Compare every filled plug with the front view in `cables.png` before plugging it in.
 
@@ -74,7 +76,7 @@ With silicone wire instead of jumpers: the insulation is thicker. If the rear ta
 - Each cable, wire by wire: continuity from the XH pin to the right pin at the other end, matching the table in [board.md](../board.md).
 - No continuity between neighboring wires.
 - K2 plugged into the board with the RC522 attached, `test_rfid` reads a card.
-- K1 plugged in, the firmware reacts to both buttons and the knob.
+- K1 plugged in, the `storycube` firmware reacts to both buttons and the knob. The serial console shows `Volume`, `Button` and `Track n/m`. The buttons only react while a card with MP3s in `/cards/<UID>/` lies on the reader.
 
 ## Common mistakes
 

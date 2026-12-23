@@ -15,21 +15,24 @@ Pin assignments, wire lists and dimensions are not repeated here. The steps link
 - [Main board](../board.md)
 - [Enclosure](../enclosure.md)
 - [Firmware](../firmware.md)
+- [Cards and stories](../cards.md)
 
 ## Steps
 
-| Step | Content | Tested on the first build |
+| Step | Content | Carried out on two boxes |
 |---|---|---|
 | [1. Enclosure](01-enclosure.md) | print the parts, set the heat-set inserts | yes |
 | [2. Pin headers](02-pin-headers.md) | solder headers to the modules, speaker wires | yes |
-| [3. Breadboard test](03-breadboard-test.md) | test every module, run the firmware | yes, without the encoder |
-| [4. Main board](04-main-board.md) | headers, connectors, jumpers, wires on the perfboard | yes, on two boards, including `test_tone` and `test_sd` |
-| [5. Cables](05-cables.md) | crimp the cables to the lid, power section and USB socket | yes, all six cables; K1 and K2 tested with the firmware on both boards |
-| [6. Power section](06-power-section.md) | battery, charger, converter, switch | mostly: charging works, the box plays from the battery; voltage check still open |
-| [7. Assembly](07-assembly.md) | everything into the enclosure | no |
-| [8. Final test](08-final-test.md) | checklist before handing the box over | no |
+| [3. Breadboard test](03-breadboard-test.md) | test every module, run the firmware | yes, on one breadboard |
+| [4. Main board](04-main-board.md) | headers, connectors, jumpers, wires on the perfboard | yes |
+| [5. Cables](05-cables.md) | crimp the cables to the lid, power section and USB socket | yes, except the data transfer over K4 |
+| [6. Power section](06-power-section.md) | battery, charger, converter, switch | yes |
+| [7. Assembly](07-assembly.md) | everything into the enclosure | yes |
+| [8. Final test](08-final-test.md) | checklist before handing the box over | partly, see there |
 
-Step 4 is done, step 5 is in progress, steps 6 to 8 are written from the plan and have not been carried out yet. Correct them while building.
+Do the steps in this order. The breadboard test finds faulty modules before they are soldered in, and everything has to work before the lid goes on: the SD card and the flashing socket are inside.
+
+The box contains a lithium-ion battery. Read the [safety notes](../../README.md#safety) first.
 
 ## Tools
 
@@ -44,4 +47,4 @@ Step 4 is done, step 5 is in progress, steps 6 to 8 are written from the plan an
 
 ## For the people using the box
 
-The [user manual](../user-manual.md) explains the box to its users: switching on, cards, volume, charging, adding stories. Print it and put it in with the box.
+The [user manual](../user-manual.md) explains the box to its users: switching on, cards, volume and charging. Print it and put it in with the box.

@@ -1,6 +1,6 @@
 # Firmware
 
-Current state: three test programs and the main firmware. The main firmware recognizes cards, plays their folders, and saves the position per card. Not yet done: USB drive mode, voice prompts, auto power-off and the low battery warning.
+The repository has the main firmware and three test programs. The main firmware recognizes cards, plays their folders without gaps and saves the position per card. USB drive mode, voice prompts, auto power-off and the low battery warning are planned.
 
 ## Platform
 
@@ -8,13 +8,13 @@ Current state: three test programs and the main firmware. The main firmware reco
 - Wi-Fi and Bluetooth stay off
 - Libraries:
   - [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S) 3.4.7 for MP3 playback over I2S
-  - [MFRC522](https://github.com/miguelbalboa/rfid) 1.4.12 for the RC522. PlatformIO fetches it from GitHub, not from the PlatformIO registry, because the registry was unreachable here.
+  - [MFRC522](https://github.com/miguelbalboa/rfid) 1.4.12 for the RC522. PlatformIO fetches it from GitHub, pinned to a tag.
   - KY-040 without a library, read by interrupt and a state table (`src/app/input.cpp`)
   - TinyUSB (part of the Arduino core) for the planned drive mode
 
 ## Build and flash
 
-Install PlatformIO, for example as the VS Code extension, or run it through `uvx platformio`. Connect the board at the socket labeled "COM".
+Install PlatformIO, for example as the VS Code extension, or run it through `uvx platformio`. Connect the board at the socket labeled "COM". In a finished box, switch the box off first: the ESP32 must not get power from USB and the battery at the same time.
 
 ```
 uvx platformio run -e test_tone -t upload -t monitor
@@ -39,6 +39,7 @@ src/app/cards.cpp       RC522: card placed / removed
 src/app/input.cpp       rotary encoder and buttons
 src/app/progress.cpp    saved position per card (NVS)
 src/app/loudness.cpp    mono mix, boost and limiter
+tools/patch_audio.py    patches the audio library before the build
 ```
 
 ## Controls
@@ -63,7 +64,7 @@ The SD card holds one folder per card:
 
 When an unknown card is placed, the box creates `/cards/<UID>/`. Copy the MP3s into that folder on a PC. Tracks play in alphabetical order, so number the files.
 
-Strip embedded cover pictures from the copies on the SD card: `uv run tools/strip_covers.py <SD drive>/cards`. Audio book chapters often carry a 0.5–1 MB cover in every file, and the box reads the whole tag from the card before it plays, which put 1.5 s of silence between chapters (measured with 1 MB covers; without them the gap is the file switch only).
+Remove embedded cover pictures from the MP3s, otherwise there are 1.5 seconds of silence between chapters. [Cards and stories](cards.md) explains this and the whole way from MP3 to finished card.
 
 ### Gapless chapters
 

@@ -64,7 +64,6 @@ PLATES = {
         ["lid", "speaker_cup", "rfid_clamp"],
     ),
     "5_bumper_top_tpu": (TPU, TPU_PROCESS, ["bumper_top"]),
-    "4b_speaker_cup_v2_petg": (PETG, PETG_PROCESS, ["speaker_cup"]),
     "6_bumper_bottom_tpu": (TPU, TPU_PROCESS, ["bumper_bottom"]),
     # Card rack from card_rack.py, lying on its closed left wall.
     "7_card_rack_test_petg": (PETG, {**PETG_PROCESS, **BRIM}, ["card_rack_test"]),

@@ -37,12 +37,15 @@ python cad/slice.py
 |---|---|---|---|---|
 | `1_test_petg.3mf` | Test parts: top corner, lid corner, back wall, lid strip, standoff | Elegoo PETG | 1.2 h | 30 g |
 | `2_test_tpu.3mf` | Corner of the top bumper | Elegoo TPU 95A | 0.4 h | 5 g |
-| `3_body_petg.3mf` | Body | Elegoo PETG | 7.8 h | 280 g |
-| `4_lid_cup_clamp_petg.3mf` | Lid, speaker chamber (v1), RFID clamp | Elegoo PETG | 3.4 h | 111 g |
-| `4b_speaker_cup_v2_petg.3mf` | Speaker chamber with tabs, replaces the chamber from plate 4 | Elegoo PETG | 1.6 h | 60 g |
+| `3_body_petg.3mf` | Body | Elegoo PETG | 7.8 h | 284 g |
+| `4_lid_cup_clamp_petg.3mf` | Lid, speaker chamber, RFID clamp | Elegoo PETG | 3.1 h | 110 g |
 | `5_bumper_top_tpu.3mf` | Top bumper | Elegoo TPU 95A | 2.4 h | 32 g |
 | `6_bumper_bottom_tpu.3mf` | Bottom bumper | Elegoo TPU 95A | 2.3 h | 31 g |
+| `9_card_box_pla.3mf` | One card box with lid | Elegoo PLA | 1.9 h | 75 g |
+| `9_card_box_x2_pla.3mf` | Two card boxes with lids | Elegoo PLA | 3.8 h | 149 g |
+| `9_card_box_x4_pla.3mf` | Four card boxes with lids | Elegoo PLA | 7.6 h | 297 g |
 
+The card box and the card rack have their own model scripts, see below. Run them first, or name the plates you want: `python cad/slice.py 3_body_petg`.
 PETG: 4 walls, 15 % gyroid, no supports, brim on the test parts and the body. TPU: 3 walls, 20 % gyroid. Times and weights are the slicer's estimates. The slicer warns that the bed temperature is too high for the filament on every plate. That warning comes from Elegoo's own profiles.
 
 ## Parts
@@ -69,11 +72,11 @@ With both bumpers the box measures 134.4 × 134.4 × 135 mm.
 - **Floor.** A cradle for the battery pack, above it four standoffs for a 70 × 50 mm perfboard with the ESP32, amp and SD module.
 - **Back wall.** USB-C breakout on the left, rocker switch on the right (seen from the front).
 
-![Speaker chamber v2](img/speaker-cup-v2.png)
+![Speaker chamber with tabs](img/speaker-cup-v2.png)
 
 ## Card rack
 
-Written from the plan, not yet printed.
+An alternative to the card box for a shelf. Written from the plan, never printed.
 
 `cad/card_rack.py` builds a stand for the cards. The cards lie like roof tiles, each on its own ledge, so the bottom 26 mm of every cover stays visible; the generated covers put the title there. The ledge of the next card lies across the card's face, so a card cannot tip out when the rack is shaken or carried. Cards slide in from the right and stick out 8 mm there to grab them; the left side is closed.
 
@@ -90,7 +93,7 @@ Print lying on the closed left wall, no supports, PETG. The right rail bridges 2
 
 ## Card box
 
-Written from the plan, not yet printed.
+Printed in PLA. Cards, magnets and lid fit.
 
 `cad/card_box.py` builds a small box with a magnetic lid to carry and store the cards. Up to 30 cards stand on their long edge one behind the other and stick out 12 mm above the rim to grab them; the lid covers that part. The thick end walls carry four 8 × 2 mm neodymium magnets in the box rim and four in the lid.
 
@@ -121,15 +124,14 @@ The screw in the RFID clamp may be at most M3 × 8, a longer one pushes through 
 
 Speaker hole spacing 43.5 mm, USB-C breakout hole spacing 16 mm, battery pack 70 × 37.5 × 19 mm including the cable exit (cradle 71 mm with a cable cut-out), perfboard hole spacing 66 × 46 mm, antenna 10 mm off the board center. Inserts, switch and KY-040 match the assumed values.
 
-## Open
+## Notes and open points
 
 - The perfboard has 2 mm holes. Drill the four corner holes to 2.7 mm for M2.5 screws.
 - Depending on the model, the rocker switch only latches in walls up to about 2 mm. With the 3 mm wall, relieve the hole from the inside if needed.
-- A larger printed knob is still missing.
-- Check the fit of the bumpers on the test print. If they are loose, increase `BEAD` or scale the rings down by 0.5 %. The bead in the top bumper prints as a 0.8 mm overhang in TPU.
+- The bumpers fit on the first two boxes. Check them on your own test print. If they are loose, increase `BEAD` or scale the rings down by 0.5 %. The bead in the top bumper prints as a 0.8 mm overhang in TPU.
 - At the top edge the groove leaves the body wall only 1.2 mm thick over 3.5 mm height. If that is too soft on the test print, increase `WALL`.
-- The power section (charger, converter) has no holder in the enclosure yet. For now, use double-sided tape or hot glue on the back wall.
-- The ESP32's COM socket is inside the box. Until USB drive mode works through the box socket, the box has to be opened to flash it.
+- The power section (charger, converter) has no holder in the enclosure. Use double-sided tape or hot glue on the back wall.
+- The ESP32's COM socket is inside the box. The box has to be opened to flash it or to change the SD card.
 
 ## Requirements
 

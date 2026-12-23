@@ -8,7 +8,7 @@ All modules have pin headers in the right orientation and the speaker has wires.
 
 ## You need
 
-- ESP32-S3 DevKitC-1 (for the box: one from the pack of 3), MAX98357A, RC522, microSD module, each with its pin headers
+- ESP32-S3 DevKitC-1, MAX98357A, RC522, microSD module, each with its pin headers
 - Straight and right-angle pin headers (RC522 kit and Miuzei kit)
 - Breadboard, soldering iron, side cutters, flat-nose pliers
 - Two pieces of silicone wire for the speaker

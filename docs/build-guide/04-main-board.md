@@ -60,7 +60,7 @@ Check these on the bare board before any wire goes on:
 13. Insulated wires last, in this order: G1–G3 (GND), V1, V2 (3V3), B1 (VBAT), S1, S2 (signals). Strip about 3 mm at each end, solder only the ends, lay the wire along its route and fix it with a dab of hot glue or Kapton tape at the white squares.
 14. Trim protruding pin ends and wire ends on the underside. The board sits 7 mm above the battery.
 
-R1 and R2 for the battery measurement come later, when the resistors have arrived. Their holes stay free.
+R1 and R2 for the battery measurement are optional and the firmware does not use them yet. Leave their holes free.
 
 ## Check
 

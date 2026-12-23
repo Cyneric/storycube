@@ -1,6 +1,6 @@
 # Main board
 
-The main board is a 50 × 70 mm perfboard (18 × 24 holes, double-sided) from the Miuzei kit. It sits on the four standoffs above the battery. The power section (TP4056, 3.3 V converter, switch, USB-C breakout, 470 µF capacitor) is not on this board. It sits at the back wall and connects through J2 and J3.
+The main board is a 50 × 70 mm perfboard (18 × 24 holes, double-sided) from the Miuzei kit. It sits on the four standoffs above the battery. The power section (TP4056, 3.3 V converter, switch, USB-C breakout) is not on this board. It sits at the back wall and connects through J2 and J3.
 
 ![Layout and wiring](img/board.png)
 
@@ -30,7 +30,7 @@ The ESP32 clone used here (HW678) has its pin rows 25.4 mm apart, 10 holes. The 
 | J4 RC522, JST-XH 7-pin | C9–C15 | SCK, MISO, MOSI, SDA, RST, GND, 3V3 |
 | U2 MAX98357A, female header 7-pin, module stands | A2–A8 | LRC, BCLK, DIN, GAIN, SD, GND, Vin |
 | U3 microSD, female header 6-pin, module stands | A16–A21 | 3V3, CS, MOSI, CLK, MISO, GND |
-| R1, R2 100 kΩ (later) | R1 L4–H4, R2 L6–H6, lying under the ESP32 | |
+| R1, R2 100 kΩ (optional) | R1 L4–H4, R2 L6–H6, lying under the ESP32 | |
 
 The ESP32 sits with the antenna on the left and the USB sockets on the right. Columns 1 and 24 stay free in rows O and E.
 
@@ -102,7 +102,9 @@ Insulated wires cross the bare runs. They are soldered only at their two ends an
 
 Unused: A5 U2 GAIN, E22 ESP 5V. O2, O22 (GND) and E3 (3V3) stay unconnected on the board; the ESP32 joins them internally.
 
-### Later: battery measurement
+### Optional: battery measurement
+
+Not built on the first two boxes, and the firmware does not read it yet.
 
 | No. | From | To |
 |---|---|---|
@@ -142,8 +144,8 @@ For K4 the GND pin of J3 stays unused. The ground of the USB-C breakout is tied 
 | USB-C breakout `G` | TP4056 `IN-` |
 | Battery (through K6) | TP4056 `B+` / `B-` |
 | TP4056 `OUT+` | switch, contact 1 |
-| switch, contact 2 | VBAT node: converter `IN+`, capacitor 470 µF (+), K3 VBAT |
-| TP4056 `OUT-` | GND node: converter `IN-`/`GND`, capacitor (−), K3 GND |
+| switch, contact 2 | VBAT node: converter `IN+`, K3 VBAT, optional capacitor 470 µF (+) |
+| TP4056 `OUT-` | GND node: converter `IN-`/`GND`, K3 GND, optional capacitor (−) |
 | converter `OUT+` | K3 3V3 |
 
 Only connect the converter once it measures 3.2–3.4 V.

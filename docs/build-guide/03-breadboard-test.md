@@ -79,7 +79,7 @@ Check:
 19. Put the multimeter in series into the 5 V supply line, red lead in the "A" socket. Note the current while playing at room volume and at full volume.
 20. Move the red lead back to "V" right away. In the "A" socket a voltage measurement shorts the source and blows the fuse.
 
-Expected is roughly 150–500 mA. The number decides the battery runtime and is not measured yet. Enter it in [hardware.md](../hardware.md).
+Expected is roughly 150–500 mA. The number decides the battery runtime. It was not measured on the first build, so [hardware.md](../hardware.md) only has an estimate.
 
 ![Multimeter checks](../img/power-checks.png)
 

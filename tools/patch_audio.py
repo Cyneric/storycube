@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """PlatformIO pre-build script: patch ESP32-audioI2S 3.4.7 for gapless tracks.
 
 1. The library restarts the I2S output at the first frame of every file. That
