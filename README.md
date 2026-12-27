@@ -6,7 +6,10 @@ It is a custom build, neither TonUINO nor ESPuino. Both projects served as inspi
 
 ![Finished Storycube with a card on top, next to the open card box](docs/img/storycube-photo.jpg)
 
-![Enclosure drawings: front, back, open and without bumpers](docs/img/enclosure-preview.png)
+<p>
+  <img src="docs/img/storycube.jpg" width="63%" alt="Rendered Storycube with a card on top, next to a card box with more cards">
+  <img src="docs/img/enclosure-preview.png" width="35.4%" alt="Enclosure drawings: front, back, open and without bumpers">
+</p>
 
 ## How it works
 
