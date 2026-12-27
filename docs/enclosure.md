@@ -15,7 +15,9 @@ The script writes to `cad/out/`: one STEP and one STL file per part (STL in prin
 
 ## Product image
 
-`cad/render.py` renders the picture in the README with Blender Cycles. It uses the real body, lid, bumpers and card box, and adds simple models of the knob, buttons and speaker. The pictures on the cards are drawn by `cad/render_cards.py`.
+![Rendered Storycube with a card on top, next to a card box](img/storycube.jpg)
+
+`cad/render.py` renders this picture with Blender Cycles. It uses the real body, lid, bumpers and card box, and adds simple models of the knob, buttons and speaker. The pictures on the cards are drawn by `cad/render_cards.py`.
 
 ```
 uv run --python 3.13 --with build123d --with bpy --with pillow python cad/render.py --draft
