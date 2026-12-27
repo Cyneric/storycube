@@ -6,7 +6,7 @@ It is a custom build, neither TonUINO nor ESPuino. Both projects served as inspi
 
 ![Storycube with a card on top, next to a card box with more cards](docs/img/storycube.jpg)
 
-*Rendered from the CAD model, see [Enclosure](docs/enclosure.md#product-image).*
+![Enclosure drawings: front, back, open and without bumpers](docs/img/enclosure-preview.png)
 
 ## How it works
 
