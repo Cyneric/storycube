@@ -13,6 +13,17 @@ uv run --with build123d --with matplotlib python cad/storycube.py --preview
 
 The script writes to `cad/out/`: one STEP and one STL file per part (STL in print orientation), small test parts, `assembly.step` with every part in place, and with `--preview` a preview image.
 
+## Product image
+
+`cad/render.py` renders the picture in the README with Blender Cycles. It uses the real body, lid, bumpers and card box, and adds simple models of the knob, buttons and speaker. The pictures on the cards are drawn by `cad/render_cards.py`.
+
+```
+uv run --python 3.13 --with build123d --with bpy --with pillow python cad/render.py --draft
+uv run --python 3.13 --with build123d --with bpy --with pillow python cad/render.py
+```
+
+`--draft` writes a small, noisy version to `cad/out/render-draft.jpg`. The full render runs on the CPU for several minutes and writes `docs/img/storycube.jpg`. The filament colors are constants at the top of the script.
+
 ## Print
 
 The enclosure was printed on an Elegoo Centauri Carbon 2. Any other printer works too if it has:

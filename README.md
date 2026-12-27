@@ -4,7 +4,9 @@ Storycube is a homemade audio box for kids. Put an RFID card on top and it plays
 
 It is a custom build, neither TonUINO nor ESPuino. Both projects served as inspiration, but the box runs its own, smaller firmware.
 
-![Enclosure](docs/img/enclosure-preview.png)
+![Storycube with a card on top, next to a card box with more cards](docs/img/storycube.jpg)
+
+*Rendered from the CAD model, see [Enclosure](docs/enclosure.md#product-image).*
 
 ## How it works
 
